@@ -1,6 +1,6 @@
 {
-  "name": "শাহ সুলতান হসপিটাল – কেবিন শিট",
-  "short_name": "কেবিন শিট",
+  "name": "SSH Cabin",
+  "short_name": "SSH Cabin",
   "description": "কেবিন ও ওয়ার্ড ডেইলি শিট",
   "lang": "bn",
   "start_url": "./",
