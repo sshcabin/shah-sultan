@@ -1,0 +1,17 @@
+{
+  "name": "শাহ সুলতান হসপিটাল – কেবিন শিট",
+  "short_name": "কেবিন শিট",
+  "description": "কেবিন ও ওয়ার্ড ডেইলি শিট",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f5",
+  "theme_color": "#0f6b52",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
