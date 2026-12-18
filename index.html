@@ -77,12 +77,13 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 .lb h2{margin:0 0 4px;font-size:17px}.lb p{margin:0 0 14px;color:var(--mut);font-size:13px}
 .lb input{margin-bottom:10px;padding:11px 12px;font-size:15px}.lb .btn{width:100%;padding:12px}
 #lerr{color:var(--rel);font-size:13px;min-height:18px;margin-bottom:6px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}.gc{background:var(--occS);border:1px solid var(--bd);border-radius:10px;padding:8px 2px;text-align:center}.gc b{display:block;font-size:19px;line-height:1.2}.gc span{font-size:11px;font-weight:600;color:var(--occ)}.gc.r{background:var(--relS);border-color:var(--rel)}.gc.r span{color:var(--rel)}.gc.v{background:var(--vacS);border-color:var(--vac)}.gc.v span{color:var(--vac)}
 .hide{display:none!important}
 @media print{header,.bar,.pr,#login{display:none!important}body{background:#fff}.sheet{border:0}}
 @media(max-width:600px){main{padding:10px 8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cab{padding:9px 8px;border-radius:12px}
 .no{font-size:19px}.badge{font-size:10.5px;padding:2px 7px}.seg{gap:3px}.seg button{font-size:12px;padding:7px 0;border-radius:8px}
 .row input{font-size:13px;padding:6px 7px}.date b{min-width:115px;font-size:14.5px}.brand h1{font-size:14.5px}.brand p{display:none}
-.tabs button{padding:7px 9px;font-size:13.5px}.who{font-size:11px}}
+.tabs button{padding:7px 8px;font-size:13px}.gg{grid-template-columns:repeat(4,1fr)}.who{font-size:11px}}
 </style>
 </head>
 <body>
@@ -92,13 +93,14 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 <header><div class="brand"><div class="logo lgslot">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p>কেবিন ও ওয়ার্ড ডেইলি শিট</p></div><div class="who"><b id="role">—</b><span><i class="dot" id="dot"></i><span id="sync">সংযোগ…</span></span><a id="out">বের হন</a></div></div></header>
 <main>
 <div class="bar"><div class="date"><button class="ib" id="prev">‹</button><b id="dl"></b><button class="ib" id="next">›</button></div>
-<div class="tabs"><button id="t1" class="on">চেক</button><button id="t2">রিপোর্ট</button><button id="t3" class="hide">মাসিক</button></div></div>
+<div class="tabs"><button id="t1" class="on">চেক</button><button id="t4">এক নজরে</button><button id="t2">রিপোর্ট</button><button id="t3" class="hide">মাসিক</button></div></div>
 <div id="msg" class="note hide"></div>
 <div id="v1"><div class="stats" id="stats"></div><div class="filters" id="filters"></div><div id="units"></div>
 <details class="set hide" id="set"><summary>⚙ সেটিংস (ম্যানেজার)</summary>
 <h4>লোগো</h4><div class="lgrow"><div class="logo lgslot">+</div><label class="btn s" style="cursor:pointer">লোগো পরিবর্তন করুন<input type="file" id="lf" accept="image/png,image/jpeg,image/webp" class="hide"></label><button class="btn s" id="lrm">লোগো সরান</button></div>
 <h4>কেবিন</h4><div class="l"><input id="nc" placeholder="নতুন কেবিন নম্বর" inputmode="numeric"><button class="btn" id="ac">যোগ</button></div><div class="cl" id="cl"></div>
 <h4>ওয়ার্ড ও বেড সংখ্যা</h4><div id="wl"></div><div class="l"><input id="nw" placeholder="নতুন ওয়ার্ডের নাম"><button class="btn" id="aw">যোগ</button></div></details></div>
+<div id="v4" class="hide"><div id="gl"></div></div>
 <div id="v2" class="hide"><div class="sheet" id="sheet"></div><div class="pr"><button class="btn" id="cp">📋 টেক্সট কপি</button><button class="btn s" id="pn">🖨 প্রিন্ট / PDF</button></div><p style="font-size:12.5px;color:var(--mut)" id="pnote"></p></div>
 <div id="v3" class="hide"><div class="sheet" id="msheet"></div></div>
 </main></div>
@@ -146,9 +148,9 @@ return h+'</div>'}
 const ok=u=>(floor==="all"||floor===u.f)&&(st==="all"||rec(u.id).s===st);
 function render(force){
 $("dl").textContent=cur.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
-$("role").textContent=(me?me.email.split("@")[0]+" · ":"")+(isMgr?"ম্যানেজার":"ওয়ার্ড বয়");
+$("role").textContent=(me?me.email.split("@")[0]:"")+(isMgr?" · ম্যানেজার":"");
 $("t3").className=isMgr?"":"hide";$("set").className="set"+(isMgr?"":" hide");
-if(tab===2)report();
+if(tab===2)report();if(tab===4)glance();
 const ae=document.activeElement;if(!force&&ae&&ae.tagName==="INPUT"&&$("units").contains(ae)){dirty=true;return}dirty=false;
 if(cfgOk&&!CFG){msg(isMgr?"এখনো সেটআপ নেই।":"ম্যানেজার এখনো কেবিন ও ওয়ার্ড সেটআপ করেননি।");$("units").innerHTML=isMgr?'<div class="empty"><button class="btn" id="seed">ডিফল্ট কেবিন ও ওয়ার্ড তৈরি করুন</button></div>':"";return}
 if(!CFG){msg("");$("units").innerHTML='<div class="empty">লোড হচ্ছে…</div>';return}msg("");
@@ -181,6 +183,11 @@ ks.forEach(k=>{const o=D[k];T.r+=o.r;T.v+=o.v;T.bk+=o.bk;h+='<tr><td>'+bn(k.slic
 if(!ks.length)h+='<tr><td colspan="4">এই মাসে কোনো তথ্য নেই</td></tr>';
 else{const g=x=>bn((x/ks.length).toFixed(1));h+='<tr class="tot"><td>মোট</td><td>'+bn(T.r)+'</td><td>'+bn(T.v)+'</td><td>'+bn(T.bk)+'</td></tr><tr class="tot"><td>দৈনিক গড়</td><td>'+g(T.r)+'</td><td>'+g(T.v)+'</td><td>'+g(T.bk)+'</td></tr>'}
 $("msheet").innerHTML=h+'</table></div>'}catch(e){$("msheet").innerHTML='<div class="sub">রিপোর্ট লোড করা যায়নি</div>'}}
+function glance(){const el=$("gl");if(!CFG){el.innerHTML='<div class="empty">লোড হচ্ছে…</div>';return}
+const cs=units().filter(u=>u.k==="c"),G={o:[],r:[],v:[]};cs.forEach(u=>G[rec(u.id).s].push(u));
+const cell=u=>{const s=rec(u.id).s;return '<div class="gc '+s+'"><b>'+u.lab+'</b><span>'+SL[s]+'</span></div>'};
+const grp=(t,a)=>'<div class="sec">'+t+'<small>'+bn(a.length)+' টি</small></div>'+(a.length?'<div class="gg">'+a.map(cell).join("")+'</div>':'<div class="empty" style="padding:10px">কোনো কেবিন নেই</div>');
+el.innerHTML='<div class="stats" style="grid-template-columns:repeat(4,1fr)">'+[["মোট",cs.length],["ফাঁকা",G.v.length],["ভর্তি",G.o.length],["রিলিজ",G.r.length]].map(x=>'<div class="st"><b>'+bn(x[1])+'</b><span>'+x[0]+'</span></div>').join("")+'</div>'+grp("সকল কেবিন",cs)+grp("ফাঁকা কেবিন",G.v)+grp("ভর্তি কেবিন",G.o)+grp("রিলিজ কেবিন",G.r)}
 function subDay(){if(unsubE)unsubE();E={};unsubE=onSnapshot(query(collection(db,"entries"),where("date","==",key())),q=>{setStat(true,"লাইভ");q.docs.forEach(d=>{const x=d.data();if(!timers[x.unit])E[x.unit]={s:x.status,b:x.bookings||[]}});render()},()=>setStat(false,"সংযোগ নেই"));render(true)}
 function start(user){me=user;$("login").classList.add("hide");$("app").classList.remove("hide");render(true);
 subs.push(onSnapshot(doc(db,"users",user.uid),s=>{isMgr=s.exists()&&s.data().role==="manager";render(true)},()=>{}));
@@ -206,8 +213,8 @@ if(d.wb!==undefined){CFG.wards[+d.wb].beds=Math.max(1,Math.min(50,parseInt(v)||1
 document.addEventListener("focusout",()=>setTimeout(()=>{if(dirty&&!(document.activeElement&&document.activeElement.tagName==="INPUT"))render(true)},50));
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);subDay()};
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
-function setTab(n){tab=n;["1","2","3"].forEach(i=>{$("v"+i).className=(+i===n)?"":"hide";$("t"+i).className=(+i===n?"on":($("t"+i).className.indexOf("hide")>-1?"hide":""))});if(n===3)month();render(true)}
-$("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);
+function setTab(n){tab=n;["1","2","3","4"].forEach(i=>{$("v"+i).className=(+i===n)?"":"hide";$("t"+i).className=(+i===n?"on":($("t"+i).className.indexOf("hide")>-1?"hide":""))});if(n===3)month();render(true)}
+$("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);$("t4").onclick=()=>setTab(4);
 $("ac").onclick=()=>{const v=$("nc").value.replace(/[^0-9]/g,"");if(v&&CFG&&CFG.cabins.indexOf(v)<0){CFG.cabins.push(v);$("nc").value="";saveCfg();render(true)}};
 $("aw").onclick=()=>{const v=$("nw").value.trim();if(v&&CFG){CFG.wards.push({id:"w"+Date.now().toString(36),name:v,beds:5});$("nw").value="";saveCfg();render(true)}};
 $("cp").onclick=()=>{try{navigator.clipboard.writeText(txt()).then(()=>$("pnote").textContent="কপি হয়েছে ✓",()=>$("pnote").textContent="কপি করা যায়নি")}catch(x){$("pnote").textContent="কপি করা যায়নি"}};
