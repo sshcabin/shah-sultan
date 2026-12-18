@@ -132,6 +132,7 @@ const pad=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+pad(d.getMonth
 const SL={o:"ভর্তি",r:"রিলিজ",v:"ফাঁকা"};
 let auth,db,me=null,isMgr=false,CFG=null,cfgOk=false,E={},logo="",cur=new Date(),mo=new Date(),floor="all",st="all",tab=1,unsubE=null,dirty=false,timers={},pend=null,subs=[];
 const key=()=>ymd(cur);
+const HM={check:1,report:2,monthly:3,glance:4};let want=HM[location.hash.slice(1)]||1;
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 function showLogo(){document.querySelectorAll(".lgslot").forEach(e=>{if(logo&&logo.indexOf("data:image/")===0){e.innerHTML='<img alt="" src="'+logo+'">'}else e.textContent="+"})}
 function msg(t){const m=$("msg");m.textContent=t||"";m.className="note"+(t?"":" hide")}
@@ -192,12 +193,12 @@ else{const g=x=>bn((x/ks.length).toFixed(1));h+='<tr class="tot"><td>মোট</
 $("msheet").innerHTML=h+'</table></div>'}catch(e){$("msheet").innerHTML='<div class="sub">রিপোর্ট লোড করা যায়নি</div>'}}
 function glance(){const el=$("gl");if(!CFG){el.innerHTML='<div class="empty">লোড হচ্ছে…</div>';return}
 const cs=units().filter(u=>u.k==="c"),G={o:[],r:[],v:[]};cs.forEach(u=>G[rec(u.id).s].push(u));
-const cell=(u,d)=>{const r=rec(u.id),s=r.s;let x='';if(d){const b=(r.b||[]).find(y=>y.name||y.ref);x=b?'<em>'+esc(b.name||"—")+'</em>'+(b.ref?'<i>রেফ: '+esc(b.ref)+'</i>':''):'<i>বুকিং নেই</i>'}return '<div class="gc '+s+'"><b>'+u.lab+'</b><span>'+SL[s]+'</span>'+x+'</div>'};
+const cell=(u,d)=>{const r=rec(u.id),s=r.s;let x='';if(d&&s!=="o"){const b=(r.b||[]).find(y=>y.name||y.ref);x=b?'<em>'+esc(b.name||"—")+'</em>'+(b.ref?'<i>রেফ: '+esc(b.ref)+'</i>':''):'<i>বুকিং নেই</i>'}return '<div class="gc '+s+'"><b>'+u.lab+'</b><span>'+SL[s]+'</span>'+x+'</div>'};
 const grp=(t,a,d)=>'<div class="sec">'+t+'<small>'+bn(a.length)+' টি</small></div>'+(a.length?'<div class="gg'+(d?' w':'')+'">'+a.map(u=>cell(u,d)).join("")+'</div>':'<div class="empty" style="padding:10px">কোনো কেবিন নেই</div>');
-el.innerHTML='<div class="stats" style="grid-template-columns:repeat(4,1fr)">'+[["মোট",cs.length],["ফাঁকা",G.v.length],["ভর্তি",G.o.length],["রিলিজ",G.r.length]].map(x=>'<div class="st"><b>'+bn(x[1])+'</b><span>'+x[0]+'</span></div>').join("")+'</div>'+grp("সকল কেবিন",cs)+grp("ফাঁকা কেবিন",G.v,1)+grp("ভর্তি কেবিন",G.o)+grp("রিলিজ কেবিন",G.r,1)}
+el.innerHTML='<div class="stats" style="grid-template-columns:repeat(4,1fr)">'+[["মোট",cs.length],["ফাঁকা",G.v.length],["ভর্তি",G.o.length],["রিলিজ",G.r.length]].map(x=>'<div class="st"><b>'+bn(x[1])+'</b><span>'+x[0]+'</span></div>').join("")+'</div>'+grp("সকল কেবিন",cs,1)+grp("ফাঁকা কেবিন",G.v,1)+grp("ভর্তি কেবিন",G.o)+grp("রিলিজ কেবিন",G.r,1)}
 function subDay(){if(unsubE)unsubE();E={};unsubE=onSnapshot(query(collection(db,"entries"),where("date","==",key())),q=>{setStat(true,"লাইভ");q.docs.forEach(d=>{const x=d.data();if(!timers[x.unit])E[x.unit]={s:x.status,b:x.bookings||[]}});render()},()=>setStat(false,"সংযোগ নেই"));render(true)}
-function start(user){me=user;$("login").classList.add("hide");$("app").classList.remove("hide");render(true);
-subs.push(onSnapshot(doc(db,"users",user.uid),s=>{isMgr=s.exists()&&s.data().role==="manager";render(true)},()=>{}));
+function start(user){me=user;$("login").classList.add("hide");$("app").classList.remove("hide");render(true);if(want===2||want===4)setTab(want);
+subs.push(onSnapshot(doc(db,"users",user.uid),s=>{isMgr=s.exists()&&s.data().role==="manager";if(want===3&&isMgr){want=0;setTab(3)}else render(true)},()=>{}));
 subs.push(onSnapshot(doc(db,"config","main"),s=>{cfgOk=true;CFG=s.exists()?s.data():null;if(CFG&&!CFG.wards)CFG.wards=[];render()},()=>setStat(false,"সংযোগ নেই")));subDay()}
 function stop(){subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;CFG=null;cfgOk=false;E={};$("app").classList.add("hide");$("login").classList.remove("hide")}
 onAuthStateChanged(auth,u=>{u?start(u):stop()});
@@ -220,7 +221,7 @@ if(d.wb!==undefined){CFG.wards[+d.wb].beds=Math.max(1,Math.min(50,parseInt(v)||1
 document.addEventListener("focusout",()=>setTimeout(()=>{if(dirty&&!(document.activeElement&&document.activeElement.tagName==="INPUT"))render(true)},50));
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);subDay()};
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
-function setTab(n){tab=n;["1","2","3","4"].forEach(i=>{$("v"+i).className=(+i===n)?"":"hide";$("t"+i).className=(+i===n?"on":($("t"+i).className.indexOf("hide")>-1?"hide":""))});if(n===3)month();render(true)}
+function setTab(n){tab=n;["1","2","3","4"].forEach(i=>{$("v"+i).className=(+i===n)?"":"hide";$("t"+i).className=(+i===n?"on":($("t"+i).className.indexOf("hide")>-1?"hide":""))});if(n===3)month();try{history.replaceState(null,"","#"+["check","report","monthly","glance"][n-1])}catch(e){}render(true)}
 $("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);$("t4").onclick=()=>setTab(4);
 $("ac").onclick=()=>{const v=$("nc").value.replace(/[^0-9]/g,"");if(v&&CFG&&CFG.cabins.indexOf(v)<0){CFG.cabins.push(v);$("nc").value="";saveCfg();render(true)}};
 $("aw").onclick=()=>{const v=$("nw").value.trim();if(v&&CFG){CFG.wards.push({id:"w"+Date.now().toString(36),name:v,beds:5});$("nw").value="";saveCfg();render(true)}};
