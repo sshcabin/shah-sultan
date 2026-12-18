@@ -83,7 +83,7 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 .lb h2{margin:0 0 4px;font-size:17px}.lb p{margin:0 0 14px;color:var(--mut);font-size:13px}
 .lb input{margin-bottom:10px;padding:11px 12px;font-size:15px}.lb .btn{width:100%;padding:12px}
 #lerr{color:var(--rel);font-size:13px;min-height:18px;margin-bottom:6px}
-.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}.gc{background:var(--occS);border:1px solid var(--bd);border-radius:10px;padding:8px 2px;text-align:center}.gc b{display:block;font-size:19px;line-height:1.2}.gc span{font-size:11px;font-weight:600;color:var(--occ)}.gc.r{background:var(--relS);border-color:var(--rel)}.gc.r span{color:var(--rel)}.gc.v{background:var(--vacS);border-color:var(--vac)}.gc.v span{color:var(--vac)}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}.gc{background:var(--occS);border:1px solid var(--bd);border-radius:10px;padding:8px 2px;text-align:center}.gc b{display:block;font-size:19px;line-height:1.2}.gc span{font-size:11px;font-weight:600;color:var(--occ)}.gc.r{background:var(--relS);border-color:var(--rel)}.gc.r span{color:var(--rel)}.gc.v{background:var(--vacS);border-color:var(--vac)}.gc.v span{color:var(--vac)}.gc em{display:block;font-style:normal;font-size:12.5px;font-weight:600;margin-top:5px;padding-top:5px;border-top:1px dashed var(--bd);word-break:break-word;line-height:1.25}.gc i{display:block;font-style:normal;font-size:11px;color:var(--mut);word-break:break-word;margin-top:1px}.gg.w{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .hide{display:none!important}
 @media print{header,.bar,.pr,#login{display:none!important}body{background:#fff}.sheet{border:0}}
 @media(max-width:600px){main{padding:10px 8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cab{padding:9px 8px;border-radius:12px}
@@ -192,9 +192,9 @@ else{const g=x=>bn((x/ks.length).toFixed(1));h+='<tr class="tot"><td>মোট</
 $("msheet").innerHTML=h+'</table></div>'}catch(e){$("msheet").innerHTML='<div class="sub">রিপোর্ট লোড করা যায়নি</div>'}}
 function glance(){const el=$("gl");if(!CFG){el.innerHTML='<div class="empty">লোড হচ্ছে…</div>';return}
 const cs=units().filter(u=>u.k==="c"),G={o:[],r:[],v:[]};cs.forEach(u=>G[rec(u.id).s].push(u));
-const cell=u=>{const s=rec(u.id).s;return '<div class="gc '+s+'"><b>'+u.lab+'</b><span>'+SL[s]+'</span></div>'};
-const grp=(t,a)=>'<div class="sec">'+t+'<small>'+bn(a.length)+' টি</small></div>'+(a.length?'<div class="gg">'+a.map(cell).join("")+'</div>':'<div class="empty" style="padding:10px">কোনো কেবিন নেই</div>');
-el.innerHTML='<div class="stats" style="grid-template-columns:repeat(4,1fr)">'+[["মোট",cs.length],["ফাঁকা",G.v.length],["ভর্তি",G.o.length],["রিলিজ",G.r.length]].map(x=>'<div class="st"><b>'+bn(x[1])+'</b><span>'+x[0]+'</span></div>').join("")+'</div>'+grp("সকল কেবিন",cs)+grp("ফাঁকা কেবিন",G.v)+grp("ভর্তি কেবিন",G.o)+grp("রিলিজ কেবিন",G.r)}
+const cell=(u,d)=>{const r=rec(u.id),s=r.s;let x='';if(d){const b=(r.b||[]).find(y=>y.name||y.ref);x=b?'<em>'+esc(b.name||"—")+'</em>'+(b.ref?'<i>রেফ: '+esc(b.ref)+'</i>':''):'<i>বুকিং নেই</i>'}return '<div class="gc '+s+'"><b>'+u.lab+'</b><span>'+SL[s]+'</span>'+x+'</div>'};
+const grp=(t,a,d)=>'<div class="sec">'+t+'<small>'+bn(a.length)+' টি</small></div>'+(a.length?'<div class="gg'+(d?' w':'')+'">'+a.map(u=>cell(u,d)).join("")+'</div>':'<div class="empty" style="padding:10px">কোনো কেবিন নেই</div>');
+el.innerHTML='<div class="stats" style="grid-template-columns:repeat(4,1fr)">'+[["মোট",cs.length],["ফাঁকা",G.v.length],["ভর্তি",G.o.length],["রিলিজ",G.r.length]].map(x=>'<div class="st"><b>'+bn(x[1])+'</b><span>'+x[0]+'</span></div>').join("")+'</div>'+grp("সকল কেবিন",cs)+grp("ফাঁকা কেবিন",G.v,1)+grp("ভর্তি কেবিন",G.o)+grp("রিলিজ কেবিন",G.r,1)}
 function subDay(){if(unsubE)unsubE();E={};unsubE=onSnapshot(query(collection(db,"entries"),where("date","==",key())),q=>{setStat(true,"লাইভ");q.docs.forEach(d=>{const x=d.data();if(!timers[x.unit])E[x.unit]={s:x.status,b:x.bookings||[]}});render()},()=>setStat(false,"সংযোগ নেই"));render(true)}
 function start(user){me=user;$("login").classList.add("hide");$("app").classList.remove("hide");render(true);
 subs.push(onSnapshot(doc(db,"users",user.uid),s=>{isMgr=s.exists()&&s.data().role==="manager";render(true)},()=>{}));
