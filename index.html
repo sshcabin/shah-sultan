@@ -6,11 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f6b52">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6f5;--card:#fff;--tx:#14231e;--mut:#5d6f68;--bd:#dbe4e0;--pri:#0f6b52;--priS:#e3f3ee;--rel:#c2410c;--relS:#fdeadf;--vac:#1d4ed8;--vacS:#e2ebfd;--occ:#475569;--occS:#eceff3}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1714;--card:#16231f;--tx:#e8f1ed;--mut:#93a79f;--bd:#27382f;--pri:#34c29a;--priS:#143328;--rel:#fb923c;--relS:#3a2214;--vac:#7aa2ff;--vacS:#17254a;--occ:#a3b1c2;--occS:#222c27}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:15px;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:15px;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 header{background:linear-gradient(135deg,#0b5a44,#0f7a5c);color:#fff;padding:14px 14px 12px}
 .brand{display:flex;align-items:center;gap:10px;max-width:1000px;margin:auto}
 .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:#0f6b52;display:grid;place-items:center;font-size:26px;font-weight:700;flex:none;overflow:hidden}
@@ -97,7 +98,7 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 .opts .chip.on::before{content:"✓ "}
 .pvw{overflow-x:auto;background:#cfd8d4;border-radius:12px;padding:8px 0}
 #pv{width:210mm;margin:0 auto}
-.adpage{position:relative;width:210mm;height:295mm;margin:0 auto 10px;padding:8mm 12mm 6mm;background:#fff;color:#14206b;font-family:"Hind Siliguri",system-ui,sans-serif;overflow:hidden;box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.adpage{position:relative;width:210mm;height:295mm;margin:0 auto 10px;padding:8mm 12mm 6mm;background:#fff;color:#14206b;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;overflow:hidden;box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .adpage *{box-sizing:border-box}
 .adpage>*{position:relative;z-index:1}
 .adpage>.adwm{position:absolute;z-index:0;left:50%;top:53%;transform:translate(-50%,-50%);width:125mm;text-align:center;pointer-events:none}
@@ -153,6 +154,7 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 .ovb h3{margin:0 0 10px;font-size:16px}
 .rgps{display:none}
 @media print{#vrg .rgscr{display:none!important}#vrg .rgps{display:block!important;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rgps table{min-width:0;width:100%;font-size:8pt;table-layout:auto}.rgps td,.rgps th{padding:1.5mm 1.5mm;border:.2mm solid #333;white-space:normal}.rgps th{background:#eef3f1}.rgps thead{display:table-header-group}.rgps tr{break-inside:avoid}}
+.occ{margin:-3px 0 9px;line-height:1.3;word-break:break-word}.occ b{display:block;font-size:14px;font-weight:600}.occ small{display:block;color:var(--mut);font-size:11.5px}
 </style>
 </head>
 <body>
@@ -187,7 +189,11 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 <div class="sec"><span id="rgcnt"></span><small>মন্তব্য ঘরে সরাসরি লিখুন · ✏️ দিয়ে সংশোধন করুন</small></div>
 <div id="rgmsg" class="note hide"></div>
 <div class="sheet rgtw"><div class="tw"><table id="rgt"></table></div></div>
+<div class="entry" style="margin-top:12px"><h3>ডাউনলোড / প্রিন্ট</h3>
+<div class="eg"><div class="wide"><label>কোন সময়ের রেজি বই?</label><select id="rgsc"><option value="m"></option><option value="y"></option><option value="all">সব রেকর্ড (সব মাস)</option><option value="r">তারিখ থেকে তারিখ</option></select></div>
+<div class="wide eg hide" id="rgrng" style="margin:0"><div><label>শুরুর তারিখ</label><input type="date" id="rga"></div><div><label>শেষ তারিখ</label><input type="date" id="rgb"></div></div></div>
 <div class="pr"><button class="btn" id="rgxl">⬇ Excel ডাউনলোড</button><button class="btn s" id="rgpdf">🖨 PDF / প্রিন্ট</button></div>
+<p style="font-size:12.5px;color:var(--mut);margin:8px 0 0">একাধিক মাস নিলে প্রতি মাসের আলাদা শিট/পেজ হবে, আর ক্রমিক নং প্রতি মাসে ১ থেকে শুরু হবে।</p></div>
 <div id="rgedit" class="ovl hide"><div class="ovb"><h3>তথ্য সংশোধন</h3><div class="eg" id="rgef"></div><div class="pr"><button class="btn" id="rgsave">সংরক্ষণ</button><button class="btn s" id="rgcancel">বাতিল</button><button class="btn s" id="rgdel" style="margin-left:auto;color:var(--rel)">মুছুন</button></div></div></div>
 </div>
 <div class="rgps" id="rgps"></div>
@@ -228,7 +234,7 @@ function write(u){const r=E[u];if(!r||!me)return;setDoc(doc(db,"entries",key()+"
 function later(u){clearTimeout(timers[u]);timers[u]=setTimeout(()=>{delete timers[u];write(u)},500)}
 function mut(u,fn,now){const r=JSON.parse(JSON.stringify(rec(u)));fn(r);E[u]=r;now?write(u):later(u)}
 function card(u){const r=rec(u.id),one=u.k==="c",cl=r.s==="r"?"release":r.s==="v"?"vacant":"";
-let h='<div class="cab '+cl+'"><div class="top"><div class="no">'+u.lab+(one?'<span class="fl">'+bn(u.f)+' তলা</span>':'')+'</div><span class="badge">'+SL[r.s]+'</span></div><div class="seg">';
+let h='<div class="cab '+cl+'"><div class="top"><div class="no">'+u.lab+(one?'<span class="fl">'+bn(u.f)+' তলা</span>':'')+'</div><span class="badge">'+SL[r.s]+'</span></div>'+occHtml(u.id,r.s)+'<div class="seg">';
 ["o","r","v"].forEach(s=>{h+='<button class="'+s+(r.s===s?" on":"")+'" data-u="'+u.id+'" data-set="'+s+'">'+SL[s]+'</button>'});h+='</div>';
 if(r.s!=="o"){h+='<div class="bk"><h4>বুকিং: রোগীর নাম ও রেফারেন্স</h4>';let b=r.b.length?r.b:[{name:"",ref:""}];if(one)b=[b[0]];
 b.forEach((x,i)=>{h+='<div class="row'+(one?" one":"")+'"><input class="n" placeholder="রোগীর নাম" value="'+esc(x.name)+'" data-u="'+u.id+'" data-i="'+i+'" data-k="name"><input class="r" placeholder="রেফারেন্স" value="'+esc(x.ref)+'" data-u="'+u.id+'" data-i="'+i+'" data-k="ref">'+(one?'':'<button class="x" data-u="'+u.id+'" data-del="'+i+'" aria-label="মুছুন">×</button>')+'</div>'});
@@ -237,7 +243,7 @@ return h+'</div>'}
 const ok=u=>(floor==="all"||floor===u.f)&&(st==="all"||rec(u.id).s===st);
 function render(force){if(mode===2)fillLists();
 $("dl").textContent=cur.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
-$("role").textContent=(me?me.email.split("@")[0]+" · ":"")+(isMgr?"ম্যানেজার":"ওয়ার্ড বয়");
+$("role").textContent=(me?me.email.split("@")[0]+" · ":"")+(isMgr?"ম্যানেজার":"ডেস্ক");
 $("t3").className=isMgr?"":"hide";$("set").className="set"+(isMgr?"":" hide");
 if(tab===2)report();
 const ae=document.activeElement;if(!force&&ae&&ae.tagName==="INPUT"&&$("units").contains(ae)){dirty=true;return}dirty=false;
@@ -272,11 +278,11 @@ ks.forEach(k=>{const o=D[k];T.r+=o.r;T.v+=o.v;T.bk+=o.bk;h+='<tr><td>'+bn(k.slic
 if(!ks.length)h+='<tr><td colspan="4">এই মাসে কোনো তথ্য নেই</td></tr>';
 else{const g=x=>bn((x/ks.length).toFixed(1));h+='<tr class="tot"><td>মোট</td><td>'+bn(T.r)+'</td><td>'+bn(T.v)+'</td><td>'+bn(T.bk)+'</td></tr><tr class="tot"><td>দৈনিক গড়</td><td>'+g(T.r)+'</td><td>'+g(T.v)+'</td><td>'+g(T.bk)+'</td></tr>'}
 $("msheet").innerHTML=h+'</table></div>'}catch(e){$("msheet").innerHTML='<div class="sub">রিপোর্ট লোড করা যায়নি</div>'}}
-function subDay(){if(unsubE)unsubE();E={};unsubE=onSnapshot(query(collection(db,"entries"),where("date","==",key())),q=>{setStat(true,"লাইভ");q.docs.forEach(d=>{const x=d.data();if(!timers[x.unit])E[x.unit]={s:x.status,b:x.bookings||[]}});render()},()=>setStat(false,"সংযোগ নেই"));render(true)}
+function subDay(){occSub();if(unsubE)unsubE();E={};unsubE=onSnapshot(query(collection(db,"entries"),where("date","==",key())),q=>{setStat(true,"লাইভ");q.docs.forEach(d=>{const x=d.data();if(!timers[x.unit])E[x.unit]={s:x.status,b:x.bookings||[]}});render()},()=>setStat(false,"সংযোগ নেই"));render(true)}
 function start(user){me=user;$("login").classList.add("hide");$("app").classList.remove("hide");render(true);
 subs.push(onSnapshot(doc(db,"users",user.uid),s=>{isMgr=s.exists()&&s.data().role==="manager";render(true)},()=>{}));
 subs.push(onSnapshot(doc(db,"config","main"),s=>{cfgOk=true;CFG=s.exists()?s.data():null;if(CFG&&!CFG.wards)CFG.wards=[];render()},()=>setStat(false,"সংযোগ নেই")));subDay()}
-function stop(){subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;CFG=null;cfgOk=false;E={};adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
+function stop(){subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;CFG=null;cfgOk=false;E={};occStop();adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
 onAuthStateChanged(auth,u=>{u?start(u):stop()});
 async function doLogin(){const un=$("un").value.trim().toLowerCase().replace(/\s/g,""),pw=$("pw").value;if(!un||!pw){$("lerr").textContent="ইউজারনেম ও পাসওয়ার্ড দিন";return}
 $("lerr").textContent="";$("lbtn").textContent="অপেক্ষা করুন…";try{await signInWithEmailAndPassword(auth,un+"@shahsultan.app",pw)}catch(e){$("lerr").textContent="ইউজারনেম বা পাসওয়ার্ড ভুল"}$("lbtn").textContent="প্রবেশ করুন"}
@@ -313,7 +319,7 @@ $("lrm").onclick=()=>setDoc(doc(db,"public","branding"),{logo:""});
 const AD_L=[["surgeon","সার্জন ডা. :"],["anes","অজ্ঞান ডা. :"],["doctor","চিকিৎসক :"],["stitch","সেলাইয়ের ধরণ :"],["weight","রোগীর ওজন :"],["bp","ব্লাড প্রেসার :"],["med"],["bill","নির্ধারিত বিল :"],["adate","ভর্তির তারিখ :"],["atime","সময় :"],["ward","ওয়ার্ড নং"],["cabin","কেবিন নং-"],["reg","রেজি নং :"],["diag","প্রাথমিক রোগ নির্ণয় :"],["intro","পরিচয়দানকারী :"],["co","C/O-"]];
 const AD_R=[["pname","রোগীর নাম"],["age","বয়স"],["guard","পিতা/স্বামীর নাম"],["village","গ্রাম"],["post","ডাকঘর"],["upz","উপজেলা"],["dist","জেলা"],["religion","ধর্ম/জাতি"],["job","পেশা"],["mobile","মোবাইল"],["mar"]];
 const adFmt=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4):(d||"");
-const adVal=k=>esc(bn(k==="adate"?adFmt(A.adate):(A[k]||"")));
+const adVal=k=>esc(k==="adate"?adFmt(A.adate):(A[k]||""));
 const adCbx=(on,big)=>'<span class="adcb'+(big?' big':'')+'">'+(on?'✓':'')+'</span>';
 const adHasLogo=()=>logo.indexOf("data:image/")===0;
 const adDef=()=>({adate:ymd(new Date())});
@@ -321,6 +327,7 @@ const adHdr=()=>'<div class="adhd"><div class="adlg">'+(adHasLogo()?'<img alt=""
 const adWm=()=>'<div class="adwm">'+(adHasLogo()?'<img alt="" src="'+logo+'">':'')+'<div><span>Reg. Code-</span><b>HSM03019<br>HSM83026</b></div></div>';
 function adLrow(r){const k=r[0];
 if(k==="med")return '<div class="adlr">ঔষধ : &nbsp;সহ '+adCbx(A.med==="s",1)+' &nbsp;ছাড়া '+adCbx(A.med==="c",1)+'</div>';
+if(k==="ward"){const w=adVal("ward"),b=adVal("bed");return '<div class="adlr">'+r[1]+' <span class="adv">'+w+(b?(w?", ":"")+"বেড "+b:"")+'</span></div>'}
 return '<div class="adlr">'+r[1]+' <span class="adv">'+adVal(k)+'</span></div>'}
 function adRrow(r){const k=r[0];
 if(k==="mar")return '<div class="adrr">বৈবাহিক অবস্থা : &nbsp;<span class="adop'+(A.mar==="m"?" on":"")+'">বিবাহিত</span> / <span class="adop'+(A.mar==="u"?" on":"")+'">অবিবাহিত</span></div>';
@@ -336,7 +343,7 @@ const p2='<div class="adpage">'+adWm()+adHdr()+'<div class="adtitle dbl"><span>�
 $("pv").innerHTML=p1+p2;adFit()}
 function adFit(){const w=$("pvw").clientWidth;if(w)$("pv").style.zoom=Math.min(1,w/793.7)}
 function fillLists(){const c=$("dl-cabin"),w=$("dl-ward");if(!c||!w||!CFG)return;
-c.innerHTML=(CFG.cabins||[]).slice().sort((a,b)=>a-b).map(n=>'<option value="'+bn(n)+'">').join("");
+c.innerHTML=(CFG.cabins||[]).slice().sort((a,b)=>a-b).map(n=>'<option value="'+n+'">').join("");
 w.innerHTML=(CFG.wards||[]).map(x=>'<option value="'+esc(x.name.replace(/^\s*ওয়ার্ড\s*/,"")||x.name)+'">').join("")}
 const adOpt=(k,v,t)=>'<button type="button" class="chip" data-opt="'+k+'" data-v="'+v+'">'+t+'</button>';
 const adInp=(k,t,x)=>'<div'+(x&&x.w?' class="wide"':'')+'><label>'+t+'</label><input data-a="'+k+'"'+(x&&x.t?' type="'+x.t+'"':'')+(x&&x.l?' list="'+x.l+'"':'')+(x&&x.m?' inputmode="'+x.m+'"':'')+' autocomplete="off"></div>';
@@ -349,7 +356,7 @@ $("adentry").innerHTML='<h3>ভর্তি</h3><div class="eh">রোগীর 
 +adInp("village","গ্রাম")+adInp("post","ডাকঘর")+adInp("upz","উপজেলা")+adInp("dist","জেলা")+adInp("religion","ধর্ম/জাতি")+adInp("job","পেশা")
 +'<div class="wide"><label>বৈবাহিক অবস্থা</label><div class="opts">'+adOpt("mar","m","বিবাহিত")+adOpt("mar","u","অবিবাহিত")+'</div></div></div>'
 +'<div class="eh">ভর্তির তথ্য</div><div class="eg">'
-+adInp("adate","ভর্তির তারিখ",{t:"date"})+adInp("atime","সময়")+adInp("ward","ওয়ার্ড নং",{l:"dl-ward"})+adInp("cabin","কেবিন নং",{l:"dl-cabin"})+adInp("reg","রেজি নং")+adInp("bill","নির্ধারিত বিল")
++adInp("adate","ভর্তির তারিখ",{t:"date"})+adInp("atime","সময়")+adInp("ward","ওয়ার্ড নং",{l:"dl-ward"})+adInp("cabin","কেবিন নং",{l:"dl-cabin"})+adInp("bed","বেড নং (ওয়ার্ডে ভর্তি হলে)")+adInp("reg","রেজি নং")+adInp("bill","নির্ধারিত বিল")
 +adInp("weight","রোগীর ওজন")+adInp("bp","ব্লাড প্রেসার")
 +'<div class="wide"><label>ঔষধ</label><div class="opts">'+adOpt("med","s","সহ")+adOpt("med","c","ছাড়া")+'</div></div>'
 +adInp("diag","প্রাথমিক রোগ নির্ণয়",{w:1})+adInp("intro","পরিচয়দানকারী")+adInp("co","C/O")+'</div>'
@@ -369,37 +376,42 @@ if(e.target.closest("#adprint")){window.print();return}
 if(e.target.closest("#adclear")&&confirm("ফর্মের সব তথ্য মুছে নতুন ফর্ম শুরু করবেন?")){A=adDef();adFill();pv()}});
 window.addEventListener("resize",()=>{if(mode===2)adFit()});
 window.addEventListener("beforeprint",()=>{if(mode===2||mode===3){const e=document.createElement("style");e.id="adps";e.textContent=mode===2?"@page{size:A4;margin:0}":"@page{size:A4 landscape;margin:8mm}";document.head.appendChild(e)}});
-window.addEventListener("afterprint",()=>{const e=document.getElementById("adps");if(e)e.remove()});
+window.addEventListener("afterprint",()=>{const e=document.getElementById("adps");if(e)e.remove();if(mode===3)rgRender()});
 
 // ====== রেজি বই ======
 let RG=[],rgM=new Date(),unsubR=null,rgQ="",rgDirty=false,rgCur=null;
 const rgYm=()=>rgM.getFullYear()+"-"+pad(rgM.getMonth()+1);
-const rgD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?bn(d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4)):"";
+const rgD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"";
+const lat=t=>String(t||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
 const rgCols=["ক্রমিক নং","রেজি. নং","তারিখ","রোগীর নাম","স্বামী/পিতার নাম","ঠিকানা","অপারেশনের ধরন","সার্জনের নাম","অজ্ঞান ডাক্তার","কেবিন/ওয়ার্ড","মেডিসিন সহ/ছাড়া","মোবাইল","C/O","মন্তব্য"];
-const rgCells=(r,i)=>[bn(i+1),bn(r.reg||""),rgD(r.date),bn(r.pname||""),bn(r.guard||""),bn(r.addr||""),bn(r.op||""),bn(r.surgeon||""),bn(r.anes||""),bn(r.place||""),r.med||"",bn(r.mobile||""),bn(r.co||""),bn(r.remark||"")];
+const rgCells=(r,i)=>[String(i+1),r.reg||"",rgD(r.date),r.pname||"",r.guard||"",r.addr||"",r.op||"",r.surgeon||"",r.anes||"",r.place||"",r.med||"",r.mobile||"",r.co||"",r.remark||""];
 function rgmsg(t){const m=$("rgmsg");m.textContent=t||"";m.className="note"+(t?"":" hide")}
 function adReset(){mode=1;$("cv").className="";$("vadm").className="hide";$("vrg").className="hide";["m1","m2","m3"].forEach((id,k)=>{$(id).className=k===0?"on":""});if(unsubR){unsubR();unsubR=null}RG=[]}
 function rgSub(){if(unsubR)unsubR();RG=[];rgRender();
 unsubR=onSnapshot(query(collection(db,"registry"),where("ym","==",rgYm())),q=>{RG=q.docs.map(d=>Object.assign({id:d.id},d.data()));
 RG.sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt||0)-(b.createdAt||0));rgRender()},()=>rgmsg("রেজি বই লোড করা যায়নি। ইন্টারনেট ও Firestore Rules (registry) দেখুন।"))}
-function rgRender(){const lab=rgM.toLocaleDateString("bn-BD",{month:"long",year:"numeric"});$("rgml").textContent=lab;$("rgcnt").textContent="মোট ভর্তি: "+bn(RG.length)+" জন";
+const rgTh=()=>'<tr>'+rgCols.map(c=>'<th>'+c+'</th>').join("")+'</tr>';
+const rgSort=a=>a.sort((x,y)=>(x.date||"").localeCompare(y.date||"")||(x.createdAt||0)-(y.createdAt||0));
+function rgGroups(list){const m={};list.forEach(r=>{const k=(r.date||"").slice(0,7);(m[k]=m[k]||[]).push(r)});
+return Object.keys(m).sort().map(k=>({ym:k,label:new Date(+k.slice(0,4),+k.slice(5,7)-1,1).toLocaleDateString("bn-BD",{month:"long",year:"numeric"}),rows:rgSort(m[k])}))}
+function rgPrintHtml(groups){return groups.map((g,k)=>'<div class="rgpg"'+(k?' style="break-before:page;page-break-before:always"':'')+'><div style="display:flex;align-items:center;gap:3mm;margin-bottom:2.5mm">'+(adHasLogo()?'<img alt="" src="'+logo+'" style="width:14mm;height:14mm;object-fit:contain">':'')+'<div><div style="font-size:15pt;font-weight:700">শাহ্ সুলতান (রঃ) হসপিটাল এন্ড ডায়াগনস্টিক সেন্টার</div><div style="font-size:11pt">রেজিস্ট্রেশন বই · '+g.label+'</div></div></div><table><thead>'+rgTh()+'</thead><tbody>'+g.rows.map((r,i)=>'<tr>'+rgCells(r,i).map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>').join("")}
+function rgRender(){const lab=rgM.toLocaleDateString("bn-BD",{month:"long",year:"numeric"});$("rgml").textContent=lab;$("rgcnt").textContent="মোট ভর্তি: "+RG.length+" জন";
+$("rgsc").options[0].textContent="এই মাস ("+lab+")";$("rgsc").options[1].textContent="পুরো বছর ("+rgM.getFullYear()+")";
 rgmsg(RG.length?"":"এই মাসে এখনো কোনো ভর্তি নেই");
-const th='<tr>'+rgCols.map(c=>'<th>'+c+'</th>').join("")+'</tr>';
-let pr='';RG.forEach((r,i)=>{pr+='<tr>'+rgCells(r,i).map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>'});
-$("rgps").innerHTML='<div style="display:flex;align-items:center;gap:3mm;margin-bottom:2.5mm">'+(adHasLogo()?'<img alt="" src="'+logo+'" style="width:14mm;height:14mm;object-fit:contain">':'')+'<div><div style="font-size:15pt;font-weight:700">শাহ্ সুলতান (রঃ) হসপিটাল এন্ড ডায়াগনস্টিক সেন্টার</div><div style="font-size:11pt">রেজিস্ট্রেশন বই · '+lab+'</div></div></div><table><thead>'+th+'</thead><tbody>'+pr+'</tbody></table>';
+$("rgps").innerHTML=rgPrintHtml([{label:lab,rows:RG}]);
 const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&$("rgt").contains(ae)){rgDirty=true;return}rgDirty=false;
-const q=bn(rgQ.trim().toLowerCase());let h='<tr>'+rgCols.map(c=>'<th>'+c+'</th>').join("")+'<th></th></tr>';
-RG.forEach((r,i)=>{if(q&&bn([r.pname,r.reg,r.mobile,r.guard].join(" ").toLowerCase()).indexOf(q)<0)return;
+const q=lat(rgQ.trim().toLowerCase());let h='<tr>'+rgCols.map(c=>'<th>'+c+'</th>').join("")+'<th></th></tr>';
+RG.forEach((r,i)=>{if(q&&lat([r.pname,r.reg,r.mobile,r.guard].join(" ").toLowerCase()).indexOf(q)<0)return;
 const c=rgCells(r,i);h+='<tr>'+c.slice(0,13).map(v=>'<td>'+esc(v)+'</td>').join("")+'<td><input data-rk="'+r.id+'" value="'+esc(r.remark||"")+'" placeholder="মন্তব্য"></td><td><button class="eb" data-rge="'+r.id+'">✏️</button></td></tr>'});
 $("rgt").innerHTML=h}
-const RGF=[["reg","রেজি. নং"],["date","তারিখ","date"],["pname","রোগীর নাম","w"],["guard","স্বামী/পিতার নাম","w"],["addr","ঠিকানা","w"],["op","অপারেশনের ধরন","w"],["surgeon","সার্জনের নাম"],["anes","অজ্ঞান ডাক্তার"],["place","কেবিন/ওয়ার্ড"],["med","মেডিসিন"],["mobile","মোবাইল"],["co","C/O"],["remark","মন্তব্য","w"]];
+const RGF=[["reg","রেজি. নং"],["date","তারিখ","date"],["pname","রোগীর নাম","w"],["guard","স্বামী/পিতার নাম","w"],["addr","ঠিকানা","w"],["op","অপারেশনের ধরন","w"],["surgeon","সার্জনের নাম"],["anes","অজ্ঞান ডাক্তার"],["place","কেবিন/ওয়ার্ড (লেখা)"],["unit","কেবিন/বেড (কেবিন পাতার জন্য)"],["med","মেডিসিন"],["mobile","মোবাইল"],["co","C/O"],["remark","মন্তব্য","w"]];
 function rgOpen(id){const r=RG.find(x=>x.id===id);if(!r)return;rgCur=id;
-$("rgef").innerHTML=RGF.map(f=>'<div'+(f[2]==="w"?' class="wide"':'')+'><label>'+f[1]+'</label>'+(f[0]==="med"?'<select data-g="med"><option value="">—</option><option>সহ</option><option>ছাড়া</option></select>':'<input data-g="'+f[0]+'"'+(f[2]==="date"?' type="date"':'')+' autocomplete="off">')+'</div>').join("");
+$("rgef").innerHTML=RGF.map(f=>'<div'+(f[2]==="w"?' class="wide"':'')+'><label>'+f[1]+'</label>'+(f[0]==="unit"?'<select data-g="unit"><option value="">— নেই —</option>'+units().map(u=>'<option value="'+u.id+'">'+esc(u.full)+'</option>').join("")+'</select>':f[0]==="med"?'<select data-g="med"><option value="">—</option><option>সহ</option><option>ছাড়া</option></select>':'<input data-g="'+f[0]+'"'+(f[2]==="date"?' type="date"':'')+' autocomplete="off">')+'</div>').join("");
 document.querySelectorAll("#rgef [data-g]").forEach(i=>{i.value=r[i.dataset.g]||""});
 $("rgdel").style.display=isMgr?"":"none";$("rgedit").className="ovl"}
 $("rgsave").onclick=async()=>{if(!rgCur||!me)return;const o={};document.querySelectorAll("#rgef [data-g]").forEach(i=>{o[i.dataset.g]=i.value.trim()});
 if(!o.pname){alert("রোগীর নাম দিন");return}
-if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date))o.date=(RG.find(x=>x.id===rgCur)||{}).date;o.ym=o.date.slice(0,7);o.updatedBy=me.uid;o.updatedAt=Date.now();
+if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date))o.date=(RG.find(x=>x.id===rgCur)||{}).date;o.ym=o.date.slice(0,7);{const old=RG.find(x=>x.id===rgCur)||{};if(o.unit!==(old.unit||"")&&o.place===(old.place||"")){const uu=units().find(u=>u.id===o.unit);if(uu)o.place=/^c/.test(uu.id)?"কেবিন "+uu.id.slice(1):uu.full}}o.updatedBy=me.uid;o.updatedAt=Date.now();
 try{await setDoc(doc(db,"registry",rgCur),o,{merge:true});$("rgedit").className="ovl hide";rgCur=null}catch(e){alert("সংরক্ষণ হয়নি। ইন্টারনেট ও অনুমতি দেখুন।")}};
 $("rgcancel").onclick=()=>{$("rgedit").className="ovl hide";rgCur=null};
 $("rgdel").onclick=async()=>{if(!rgCur||!confirm("এই এন্ট্রি রেজি বই থেকে মুছে ফেলবেন? (ক্রমিক নং আবার সাজবে)"))return;
@@ -409,21 +421,51 @@ const b=e.target.closest("[data-rge]");if(b)rgOpen(b.dataset.rge)});
 $("vrg").addEventListener("change",e=>{const id=e.target.dataset.rk;if(id&&me)setDoc(doc(db,"registry",id),{remark:e.target.value.trim(),updatedBy:me.uid,updatedAt:Date.now()},{merge:true}).catch(()=>rgmsg("মন্তব্য সংরক্ষণ হয়নি"))});
 $("vrg").addEventListener("focusout",()=>setTimeout(()=>{if(rgDirty&&!(document.activeElement&&$("rgt").contains(document.activeElement)))rgRender()},60));
 $("rgq").oninput=e=>{rgQ=e.target.value;rgRender()};
-$("rgpdf").onclick=()=>window.print();
+async function rgScope(){const sc=$("rgsc").value,y=rgM.getFullYear();
+if(sc==="m"){if(!RG.length){rgmsg("এই মাসে কোনো এন্ট্রি নেই");return null}return{groups:[{ym:rgYm(),label:$("rgml").textContent,rows:RG}],tag:rgYm()}}
+let qy,tag;if(sc==="all"){qy=collection(db,"registry");tag="all"}
+else{let a,b;if(sc==="y"){a=y+"-01-01";b=y+"-12-31";tag=String(y)}else{a=$("rga").value;b=$("rgb").value;if(!a||!b||a>b){rgmsg("শুরু ও শেষ তারিখ ঠিকমতো দিন");return null}tag=a+"_"+b}
+qy=query(collection(db,"registry"),where("date",">=",a),where("date","<=",b))}
+try{const q=await getDocs(qy);const list=q.docs.map(d=>Object.assign({id:d.id},d.data()));if(!list.length){rgmsg("এই সময়ে কোনো এন্ট্রি নেই");return null}rgmsg("");return{groups:rgGroups(list),tag}}
+catch(e){rgmsg("ডাটা আনা যায়নি। ইন্টারনেট ও Rules দেখুন");return null}}
+$("rgsc").onchange=()=>{const r=$("rgsc").value==="r";$("rgrng").className="wide eg"+(r?"":" hide");if(r&&!$("rga").value){$("rga").value=rgYm()+"-01";$("rgb").value=ymd(new Date())}};
+$("rgpdf").onclick=async()=>{const d=await rgScope();if(!d)return;$("rgps").innerHTML=rgPrintHtml(d.groups);setTimeout(()=>window.print(),60)};
 const rgLoadX=()=>new Promise((res,rej)=>{if(window.XLSX)return res();const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-$("rgxl").onclick=async()=>{try{await rgLoadX()}catch(e){rgmsg("Excel টুল লোড হয়নি, ইন্টারনেট দেখুন");return}
-const ws=XLSX.utils.aoa_to_sheet([rgCols].concat(RG.map((r,i)=>rgCells(r,i))));ws["!cols"]=[8,10,12,20,22,28,22,18,18,16,12,14,14,26].map(w=>({wch:w}));
-const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"রেজি বই");XLSX.writeFile(wb,"reg-book-"+rgYm()+".xlsx")};
+$("rgxl").onclick=async()=>{const d=await rgScope();if(!d)return;try{await rgLoadX()}catch(e){rgmsg("Excel টুল লোড হয়নি, ইন্টারনেট দেখুন");return}
+const wb=XLSX.utils.book_new();
+d.groups.forEach(g=>{const rows=[rgCols].concat(g.rows.map((r,i)=>{const c=rgCells(r,i);c[0]=i+1;if(/^\d+$/.test(c[1]))c[1]=+c[1];return c}));
+const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[8,10,12,20,22,28,22,18,18,16,12,14,14,26].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,g.label.slice(0,31))});
+XLSX.writeFile(wb,"reg-book-"+d.tag+".xlsx")};
 async function adSubmit(){const box=$("adst"),say=(t,bad)=>{box.textContent=t;box.style.color=bad?"var(--rel)":"var(--pri)";box.className="note"};
 if(!(A.pname||"").trim()){say("আগে রোগীর নাম লিখুন",1);return}if(!me)return;
 const d=/^\d{4}-\d{2}-\d{2}$/.test(A.adate||"")?A.adate:ymd(new Date());
 const wd=(A.ward||"").trim(),cb=(A.cabin||"").trim();
-const place=[cb?"কেবিন "+cb:"",wd?(/^ওয়ার্ড/.test(wd)?wd:"ওয়ার্ড "+wd):""].filter(Boolean).join(" / ");
+const bd=(A.bed||"").trim();
+const place=[cb?"কেবিন "+cb:"",wd?(/^ওয়ার্ড/.test(wd)?wd:"ওয়ার্ড "+wd)+(bd?" বেড "+bd:""):""].filter(Boolean).join(" / ");
+const unit=adUnit();
 const addr=[A.village,A.post,A.upz,A.dist].map(x=>(x||"").trim()).filter(Boolean).join(", ");
 const gd=(A.guard||"").trim();const neu=!A._rid;if(neu)A._rid=doc(collection(db,"registry")).id;
-const r={ym:d.slice(0,7),date:d,reg:(A.reg||"").trim(),pname:A.pname.trim(),guard:gd+(gd&&A.rel?" ("+(A.rel==="f"?"পিতা":"স্বামী")+")":""),addr,op:(A.diag||"").trim(),surgeon:(A.surgeon||"").trim(),anes:(A.anes||"").trim(),place,med:A.med==="s"?"সহ":A.med==="c"?"ছাড়া":"",mobile:(A.mobile||"").trim(),co:(A.co||"").trim(),updatedBy:me.uid,updatedAt:Date.now()};
+const r={ym:d.slice(0,7),date:d,reg:(A.reg||"").trim(),pname:A.pname.trim(),guard:gd+(gd&&A.rel?" ("+(A.rel==="f"?"পিতা":"স্বামী")+")":""),addr,op:(A.diag||"").trim(),surgeon:(A.surgeon||"").trim(),anes:(A.anes||"").trim(),place,unit,intro:(A.intro||"").trim(),med:A.med==="s"?"সহ":A.med==="c"?"ছাড়া":"",mobile:(A.mobile||"").trim(),co:(A.co||"").trim(),updatedBy:me.uid,updatedAt:Date.now()};
 if(neu){r.remark="";r.createdAt=Date.now()}
-try{await setDoc(doc(db,"registry",A._rid),r,{merge:true});say(neu?"✓ রেজি বইয়ে যোগ হয়েছে":"✓ রেজি বইয়ে আপডেট হয়েছে")}catch(e){if(neu)A._rid=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ registry কালেকশনের অনুমতি দিন।",1)}}
+try{await setDoc(doc(db,"registry",A._rid),r,{merge:true});say((neu?"✓ রেজি বইয়ে যোগ হয়েছে":"✓ রেজি বইয়ে আপডেট হয়েছে")+(unit?" · কেবিন পাতায় নাম যাবে":((cb||wd)?" · কেবিন/বেড তালিকায় না মেলায় কেবিন পাতায় নাম আসবে না (ওয়ার্ডে ভর্তি হলে বেড নং দিন)":"")))}catch(e){if(neu)A._rid=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ registry কালেকশনের অনুমতি দিন।",1)}}
+
+// ====== কেবিন পাতায় রোগীর নাম (ভর্তি ফর্ম থেকে অটো) ======
+let ADM=[],RLS=[],occLo="",unsubA=null,unsubL=null;
+function occStop(){if(unsubA)unsubA();if(unsubL)unsubL();unsubA=unsubL=null;ADM=[];RLS=[];occLo=""}
+function occSub(){const p=key().split("-").map(Number),lo=ymd(new Date(p[0],p[1]-1,p[2]-30));
+if(unsubA&&occLo&&lo>=occLo)return;if(unsubA)unsubA();if(unsubL)unsubL();occLo=lo;
+unsubA=onSnapshot(query(collection(db,"registry"),where("date",">=",lo)),q=>{ADM=q.docs.map(x=>x.data()).filter(x=>x.unit);render()},()=>{});
+unsubL=onSnapshot(query(collection(db,"entries"),where("date",">=",lo)),q=>{RLS=q.docs.map(x=>x.data()).filter(x=>x.status==="r"||x.status==="v").map(x=>({unit:x.unit,date:x.date,status:x.status}));render()},()=>{})}
+function occFor(uid,s){if(s==="v")return null;const D=key();let best=null;
+ADM.forEach(a=>{if(a.unit!==uid)return;if(!(s==="r"?a.date<D:a.date<=D))return;if(!best||a.date>best.date||(a.date===best.date&&(a.createdAt||0)>(best.createdAt||0)))best=a});
+if(!best)return null;return RLS.some(x=>x.unit===uid&&x.date>best.date&&x.date<D)?null:best}
+function occHtml(uid,s){const a=occFor(uid,s);if(!a)return"";const sub=a.co?"C/O: "+a.co:(a.intro?"রেফ: "+a.intro:"");
+return '<div class="occ"><b>'+esc(a.pname)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'}
+function adUnit(){const nz=t=>lat(t).replace(/^\s*ওয়ার্ড\s*/,"").trim();if(!CFG)return"";
+const cb=lat(A.cabin||"").trim();if(cb&&(CFG.cabins||[]).indexOf(cb)>=0)return"c"+cb;
+const wd=nz(A.ward||""),bd=lat(A.bed||"").replace(/\D/g,"");
+if(wd&&bd){const w=(CFG.wards||[]).find(x=>nz(x.name)===wd||nz(x.name.replace(/^\s*ওয়ার্ড\s*/,""))===wd);if(w&&+bd>=1&&+bd<=w.beds)return w.id+"_"+(+bd)}
+return""}
 A=adDef();adBuild();
 </script>
 </body>
