@@ -251,7 +251,7 @@ const firebaseConfig = {
 // ======================================================================================
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,collection,query,where,onSnapshot,setDoc,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,doc,collection,query,where,onSnapshot,setDoc,getDoc,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const $=i=>document.getElementById(i);
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -514,7 +514,9 @@ const addr=[A.village,A.post,A.upz,A.dist].map(x=>(x||"").trim()).filter(Boolean
 const gd=(A.guard||"").trim();const neu=!A._rid;if(neu)A._rid=doc(collection(db,"registry")).id;
 const r={ym:d.slice(0,7),date:d,reg:(A.reg||"").trim(),pname:A.pname.trim(),guard:gd+(gd&&A.rel?" ("+(A.rel==="f"?"পিতা":"স্বামী")+")":""),addr,op:(A.diag||"").trim(),surgeon:(A.surgeon||"").trim(),anes:(A.anes||"").trim(),place,unit,intro:(A.intro||"").trim(),med:A.med==="s"?"সহ":A.med==="c"?"ছাড়া":"",mobile:(A.mobile||"").trim(),co:(A.co||"").trim(),updatedBy:me.uid,updatedAt:Date.now(),form:JSON.stringify(Object.fromEntries(Object.entries(A).filter(x=>x[0][0]!=="_")))};
 if(neu){r.remark="";r.createdAt=Date.now()}
-try{await setDoc(doc(db,"registry",A._rid),r,{merge:true});A._tauto=false;ADC=null;say((neu?"✓ রেজি বইয়ে যোগ হয়েছে":"✓ রেজি বইয়ে আপডেট হয়েছে")+(unit?" · কেবিন পাতায় নাম যাবে":((cb||wd)?" · কেবিন/বেড তালিকায় না মেলায় কেবিন পাতায় নাম আসবে না (ওয়ার্ডে ভর্তি হলে বেড নং দিন)":"")))}catch(e){if(neu)A._rid=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ registry কালেকশনের অনুমতি দিন।",1)}}
+try{await setDoc(doc(db,"registry",A._rid),r,{merge:true});A._tauto=false;ADC=null;let flip=false;
+if(unit&&(neu||d===ymd(new Date()))){try{const rf=doc(db,"entries",d+"__"+unit),sn=await getDoc(rf);if(sn.exists()&&sn.data().status&&sn.data().status!=="o"){await setDoc(rf,{date:d,unit,status:"o",bookings:[],updatedBy:me.uid,updatedAt:Date.now()});flip=true}}catch(e){}}
+say((neu?"✓ রেজি বইয়ে যোগ হয়েছে":"✓ রেজি বইয়ে আপডেট হয়েছে")+(unit?" · কেবিন পাতায় নাম যাবে"+(flip?" · কেবিন/বেড ভর্তিতে আপডেট হয়েছে":""):((cb||wd)?" · কেবিন/বেড তালিকায় না মেলায় কেবিন পাতায় নাম আসবে না (ওয়ার্ডে ভর্তি হলে বেড নং দিন)":"")))}catch(e){if(neu)A._rid=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ registry কালেকশনের অনুমতি দিন।",1)}}
 
 // ====== কেবিন পাতায় রোগীর নাম (ভর্তি ফর্ম থেকে অটো) ======
 let ADM=[],RLS=[],occLo="",unsubA=null,unsubL=null;
@@ -526,7 +528,8 @@ unsubL=onSnapshot(query(collection(db,"entries"),where("date",">=",lo)),q=>{RLS=
 function occFor(uid,s){if(s==="v")return null;const D=key();let best=null;
 ADM.forEach(a=>{if(a.unit!==uid)return;if(!(s==="r"?a.date<D:a.date<=D))return;if(!best||a.date>best.date||(a.date===best.date&&(a.createdAt||0)>(best.createdAt||0)))best=a});
 if(!best)return null;return RLS.some(x=>x.unit===uid&&x.date>best.date&&x.date<D)?null:best}
-function occHtml(uid,s){const a=occFor(uid,s);if(!a)return"";const sub=a.co?"C/O: "+a.co:(a.intro?"রেফ: "+a.intro:"");
+const occLine=a=>a.op?a.op:(a.co?"C/O: "+a.co:(a.intro?"রেফ: "+a.intro:""));
+function occHtml(uid,s){const a=occFor(uid,s);if(!a)return"";const sub=occLine(a);
 return '<div class="occ"><b>'+esc(a.pname)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'}
 function adUnit(){const nz=t=>lat(t).replace(/^\s*ওয়ার্ড\s*/,"").trim();if(!CFG)return"";
 const cb=lat(A.cabin||"").trim();if(cb&&(CFG.cabins||[]).indexOf(cb)>=0)return"c"+cb;
@@ -536,7 +539,7 @@ return""}
 
 // ====== এক নজরে ======
 function gtile(u,big){const r=rec(u.id),b=r.b.filter(x=>x.name),cl=r.s==="r"?"release":r.s==="v"?"vacant":"";let sub="";
-const a=occFor(u.id,r.s),oc=a?'<em'+(r.s==="o"?'':' class="m"')+'>'+esc(a.pname)+'</em>'+(a.co?'<i>C/O: '+esc(a.co)+'</i>':(a.intro?'<i>রেফ: '+esc(a.intro)+'</i>':'')):"";
+const a=occFor(u.id,r.s),oc=a?'<em'+(r.s==="o"?'':' class="m"')+'>'+esc(a.pname)+'</em>'+(occLine(a)?'<i>'+esc(occLine(a))+'</i>':''):"";
 if(r.s==="o")sub=oc;
 else{const bk=b.length?(big?b.map(x=>'<em>'+esc(x.name)+(x.ref?'<i>'+esc(x.ref)+'</i>':'')+'</em>').join(""):'<em>'+esc(b[0].name)+(b.length>1?' +'+bn(b.length-1):'')+'</em>'):'<i>বুকিং নেই</i>';sub=(r.s==="r"?oc:"")+bk}
 return '<div class="gtl '+cl+(big?' big':'')+'"><div class="gn">'+u.lab+'</div><div class="gs2">'+SL[r.s]+'</div>'+sub+'</div>'}
