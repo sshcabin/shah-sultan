@@ -304,7 +304,7 @@ function pv(){
 const p1='<div class="adpage">'+adWm()+adHdr()+'<div class="adtitle"><span>ভর্তি ফরম</span></div><div class="adbody"><div class="adl">'+AD_L.map(adLrow).join("")+'</div><div class="adr">'+AD_R.map(adRrow).join("")+'</div></div></div>';
 const bl=(w,k)=>'<span class="adbl" style="min-width:'+w+'mm">'+(k?adVal(k):"")+'</span>';
 const p2='<div class="adpage">'+adWm()+adHdr()+'<div class="adtitle dbl"><span>অঙ্গীকারপত্র</span></div>'
-+'<div class="adtx">আমি প্রতিজ্ঞাপূর্বক বলিতেছি, আমি / আমার রোগী '+bl(85,"pname")+' কে আমি '+bl(60)+' এই ক্লিনিকের সংশ্লিষ্ট ডাক্তারগণ দ্বারা অজ্ঞান/অবশ করে তার '+bl(70)+' করার জন্য অনুমতি দিতেছি। ইহাতে রোগীর এবং '+bl(45)+' কোন প্রকার সমস্যা হলে তার জন্য ক্লিনিক ও ডাক্তারগণ কোন দায়ী থাকবে না এবং আমি বা রোগীর কোন আত্মীয় কোন প্রকার দাবী করতে পারবে না। আমি স্বজ্ঞানে এবং নিম্নে উল্লেখিত স্বাক্ষীর উপস্থিতিতে অত্র অঙ্গীকার পত্রে স্বাক্ষর করলাম</div>'
++'<div class="adtx">আমি প্রতিজ্ঞাপূর্বক বলিতেছি, আমি / আমার রোগী '+bl(85,"pname")+' কে আমি '+bl(60,"gname")+' এই ক্লিনিকের সংশ্লিষ্ট ডাক্তারগণ দ্বারা অজ্ঞান/অবশ করে তার '+bl(70,"diag")+' করার জন্য অনুমতি দিতেছি। ইহাতে রোগীর এবং '+bl(45,"third")+' কোন প্রকার সমস্যা হলে তার জন্য ক্লিনিক ও ডাক্তারগণ কোন দায়ী থাকবে না এবং আমি বা রোগীর কোন আত্মীয় কোন প্রকার দাবী করতে পারবে না। আমি স্বজ্ঞানে এবং নিম্নে উল্লেখিত স্বাক্ষীর উপস্থিতিতে অত্র অঙ্গীকার পত্রে স্বাক্ষর করলাম</div>'
 +'<div class="addt">তারিখ : '+bl(55,"adate")+'</div>'
 +'<div class="adsg"><div class="adsl"><div>স্বাক্ষীর স্বাক্ষর :</div><div class="n">১।</div><div class="n">২।</div><div class="n">৩।</div></div><div class="adsr"><div>স্বামী/অভিভাবকের নাম, স্বাক্ষর ও তারিখ</div><div class="adbox"></div></div></div></div>';
 $("pv").innerHTML=p1+p2;adFit()}
@@ -327,7 +327,8 @@ $("adentry").innerHTML='<h3>ভর্তি</h3><div class="eh">রোগীর 
 +adInp("weight","রোগীর ওজন")+adInp("bp","ব্লাড প্রেসার")
 +'<div class="wide"><label>ঔষধ</label><div class="opts">'+adOpt("med","s","সহ")+adOpt("med","c","ছাড়া")+'</div></div>'
 +adInp("diag","প্রাথমিক রোগ নির্ণয়",{w:1})+adInp("intro","পরিচয়দানকারী")+adInp("co","C/O")+'</div>'
-+'<div class="eh">ডাক্তার ও অন্যান্য</div><div class="eg">'+adInp("surgeon","সার্জন ডা.")+adInp("anes","অজ্ঞান ডা.")+adInp("doctor","চিকিৎসক")+adInp("stitch","সেলাইয়ের ধরণ")+'</div>';
++'<div class="eh">ডাক্তার ও অন্যান্য</div><div class="eg">'+adInp("surgeon","সার্জন ডা.")+adInp("anes","অজ্ঞান ডা.")+adInp("doctor","চিকিৎসক")+adInp("stitch","সেলাইয়ের ধরণ")+'</div>'
++'<div class="eh">অঙ্গীকার ফরম (২য় পেজ)</div><div class="eg">'+adInp("gname","১ম ঘর: রোগীর সাথে আসা অভিভাবকের নাম",{w:1})+'<div class="wide" style="font-size:12.5px;color:var(--mut)">২য় ঘরে প্রাথমিক রোগ নির্ণয় নিজে থেকে বসবে</div>'+adInp("third","৩য় ঘর: অন্য লেখা",{w:1})+'</div>';
 adFill()}
 function setMode(m){mode=m;$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("m1").className=m===1?"on":"";$("m2").className=m===2?"on":"";
 if(m===2){fillLists();pv()}else render(true)}
