@@ -166,6 +166,7 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 .gtl em.m{color:var(--mut)}
 .gtl i{display:block;font-style:normal;font-size:10.5px;color:var(--mut);line-height:1.25;word-break:break-word}
 .gtl.big{padding:10px 8px}.gtl.big em{font-size:12.5px}
+.srch{margin-bottom:10px}.srch input{width:100%}#adres:empty{display:none}#adres{border:1px solid var(--line,#d5dbd8);border-radius:10px;margin-top:6px;max-height:260px;overflow:auto;background:#fff}#adres button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:9px 11px;font:inherit;color:inherit;cursor:pointer}#adres button small{display:block;color:var(--mut,#6b7280);font-size:12px}#adres .no{padding:9px 11px;font-size:13px;color:var(--mut,#6b7280)}
 </style>
 </head>
 <body>
@@ -191,7 +192,7 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 <div id="v3" class="hide"><div class="sheet" id="msheet"></div></div>
 </div>
 <div id="vadm" class="hide">
-<div class="entry"><div id="adentry"></div>
+<div class="entry"><div class="srch"><input id="adq" placeholder="🔍 আগের রোগী খুঁজুন (নাম / রেজি নং / মোবাইল)" autocomplete="off"><div id="adres"></div></div><div id="adentry"></div>
 <div class="pr"><button class="btn" id="adsubmit">✅ সাবমিট (রেজি বইয়ে যাবে)</button><button class="btn s" id="adprint">🖨 ২ পেজ প্রিন্ট / PDF</button><button class="btn s" id="adclear">নতুন ফর্ম</button></div><div id="adst" class="note hide" style="padding:8px 2px;text-align:left"></div></div>
 <div class="sec">প্রিভিউ (A4 · ২ পেজ)<small>১ম পেজ: ভর্তি ফরম · ২য় পেজ: অঙ্গীকারপত্র</small></div>
 <div class="pvw" id="pvw"><div id="pv"></div></div>
@@ -344,7 +345,9 @@ const adFmt=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.slice(8)+"/"+d.slice(5,7)+"/"
 const adVal=k=>esc(k==="adate"?adFmt(A.adate):(A[k]||""));
 const adCbx=(on,big)=>'<span class="adcb'+(big?' big':'')+'">'+(on?'✓':'')+'</span>';
 const adHasLogo=()=>logo.indexOf("data:image/")===0;
-const adDef=()=>({adate:ymd(new Date())});
+const nowT=()=>{const d=new Date();let h=d.getHours();const ap=h>=12?"PM":"AM";h=h%12||12;return String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" "+ap};
+const adDef=()=>({adate:ymd(new Date()),atime:nowT(),_tauto:true});
+setInterval(()=>{if(mode===2&&A._tauto){const t=nowT();if(A.atime!==t){A.atime=t;const i=document.querySelector("#vadm [data-a=atime]");if(i&&document.activeElement!==i)i.value=t;pv()}}},15000);
 const adHdr=()=>'<div class="adhd"><div class="adlg">'+(adHasLogo()?'<img alt="" src="'+logo+'">':'')+'<small><span>Reg. Code-</span><b>HSM03019<br>HSM83026</b></small></div><div><div class="adt1">শাহ্ সুলতান (রঃ) হসপিটাল <span>এন্ড ডায়াগনস্টিক সেন্টার</span></div><div class="adt2">হাসপাতাল রোড, শেরপুর, বগুড়া ।</div><div class="adt3">সিরিয়ালের জন্য : ০১৭০৯-০৬৮৩১৪, ০১৭০৯-০৬৮৩১৫</div></div></div><div class="adhl"></div>';
 const adWm=()=>'<div class="adwm">'+(adHasLogo()?'<img alt="" src="'+logo+'">':'')+'<div><span>Reg. Code-</span><b>HSM03019<br>HSM83026</b></div></div>';
 function adLrow(r){const k=r[0];
@@ -391,7 +394,7 @@ function setMode(m){mode=m;nvSave();$("cv").className=m===1?"":"hide";$("vadm").
 if(unsubR&&m!==3){unsubR();unsubR=null}
 if(m===2){fillLists();pv()}else if(m===3){rgSub()}else render(true)}
 $("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("m3").onclick=()=>setMode(3);
-$("vadm").addEventListener("input",e=>{const k=e.target.dataset.a;if(k){A[k]=e.target.value;pv()}});
+$("vadm").addEventListener("input",e=>{const k=e.target.dataset.a;if(k){A[k]=e.target.value;if(k==="atime")A._tauto=false;pv()}});
 $("vadm").addEventListener("click",e=>{const t=e.target.closest("[data-opt]");
 if(t){const k=t.dataset.opt;A[k]=A[k]===t.dataset.v?"":t.dataset.v;adChips();pv();return}
 if(e.target.closest("#adsubmit")){adSubmit();return}
@@ -459,6 +462,23 @@ const wb=XLSX.utils.book_new();
 d.groups.forEach(g=>{const rows=[rgCols].concat(g.rows.map((r,i)=>{const c=rgCells(r,i);c[0]=i+1;if(/^\d+$/.test(c[1]))c[1]=+c[1];return c}));
 const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[8,10,12,20,22,28,22,18,18,16,12,14,14,26].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,g.label.slice(0,31))});
 XLSX.writeFile(wb,"reg-book-"+d.tag+".xlsx")};
+
+// ====== আগের রোগী খুঁজে ফরম খোলা
+let ADC=null,ADCt=0;
+async function adLoadAll(){if(ADC&&Date.now()-ADCt<120000)return ADC;const lo=new Date();lo.setDate(lo.getDate()-400);const q=await getDocs(query(collection(db,"registry"),where("date",">=",ymd(lo))));ADC=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0));ADCt=Date.now();return ADC}
+let adqT=null;
+async function adSearch(){const v=$("adq").value.trim().toLowerCase(),box=$("adres");if(!v){box.innerHTML="";return}
+box.innerHTML='<div class="no">খোঁজা হচ্ছে…</div>';let L;try{L=await adLoadAll()}catch(e){box.innerHTML='<div class="no">লোড হয়নি</div>';return}
+if($("adq").value.trim().toLowerCase()!==v)return;
+const m=L.filter(r=>[r.pname,r.reg,r.mobile,r.guard,r.co].some(x=>(x||"").toLowerCase().indexOf(v)>=0)).slice(0,25);
+box.innerHTML=m.length?m.map(r=>'<button type="button" data-pick="'+r.id+'"><b>'+esc(r.pname||"")+'</b>'+(r.reg?' · রেজি '+esc(r.reg):"")+'<small>'+esc(rgD(r.date))+(r.place?' · '+esc(r.place):"")+(r.guard?' · '+esc(r.guard):"")+'</small></button>').join(""):'<div class="no">পাওয়া যায়নি (শেষ ১৩ মাসের মধ্যে খোঁজা হয়)</div>'}
+$("adq").addEventListener("input",()=>{clearTimeout(adqT);adqT=setTimeout(adSearch,300)});
+$("adres").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;const r=(ADC||[]).find(x=>x.id===b.dataset.pick);if(!r)return;adLoad(r);$("adres").innerHTML="";$("adq").value=""});
+function adLoad(r){let f={};try{f=r.form?JSON.parse(r.form):{}}catch(e){}
+if(!r.form){f.village=r.addr||"";const g=(r.guard||"").match(/^(.*?)\s*\((পিতা|স্বামী)\)$/);f.guard=g?g[1]:(r.guard||"");if(g)f.rel=g[2]==="পিতা"?"f":"h";f.med=r.med==="সহ"?"s":r.med==="ছাড়া"?"c":"";if(/^c\d+$/.test(r.unit||""))f.cabin=r.unit.slice(1)}
+f.pname=r.pname||f.pname||"";f.reg=r.reg||"";f.adate=r.date||f.adate;f.diag=r.op||"";f.surgeon=r.surgeon||"";f.anes=r.anes||"";f.intro=r.intro||"";f.mobile=r.mobile||"";f.co=r.co||"";
+A=Object.assign({},f,{_rid:r.id,_tauto:false});adFill();pv();
+const box=$("adst");box.style.color="var(--pri)";box.className="note";box.textContent="✎ "+A.pname+" এর ফরম খোলা হয়েছে"+(r.form?"":" (পুরনো এন্ট্রি — ঠিকানা গ্রামের ঘরে বসেছে, যাচাই করুন)")+" · সংশোধন করে সাবমিট দিলে রেজি বইয়ে আপডেট হবে, প্রিন্টও দিতে পারবেন";window.scrollTo({top:0,behavior:"smooth"})}
 async function adSubmit(){const box=$("adst"),say=(t,bad)=>{box.textContent=t;box.style.color=bad?"var(--rel)":"var(--pri)";box.className="note"};
 if(!(A.pname||"").trim()){say("আগে রোগীর নাম লিখুন",1);return}if(!me)return;
 const d=/^\d{4}-\d{2}-\d{2}$/.test(A.adate||"")?A.adate:ymd(new Date());
@@ -468,9 +488,9 @@ const place=[cb?"কেবিন "+cb:"",wd?(/^ওয়ার্ড/.test(wd)?w
 const unit=adUnit();
 const addr=[A.village,A.post,A.upz,A.dist].map(x=>(x||"").trim()).filter(Boolean).join(", ");
 const gd=(A.guard||"").trim();const neu=!A._rid;if(neu)A._rid=doc(collection(db,"registry")).id;
-const r={ym:d.slice(0,7),date:d,reg:(A.reg||"").trim(),pname:A.pname.trim(),guard:gd+(gd&&A.rel?" ("+(A.rel==="f"?"পিতা":"স্বামী")+")":""),addr,op:(A.diag||"").trim(),surgeon:(A.surgeon||"").trim(),anes:(A.anes||"").trim(),place,unit,intro:(A.intro||"").trim(),med:A.med==="s"?"সহ":A.med==="c"?"ছাড়া":"",mobile:(A.mobile||"").trim(),co:(A.co||"").trim(),updatedBy:me.uid,updatedAt:Date.now()};
+const r={ym:d.slice(0,7),date:d,reg:(A.reg||"").trim(),pname:A.pname.trim(),guard:gd+(gd&&A.rel?" ("+(A.rel==="f"?"পিতা":"স্বামী")+")":""),addr,op:(A.diag||"").trim(),surgeon:(A.surgeon||"").trim(),anes:(A.anes||"").trim(),place,unit,intro:(A.intro||"").trim(),med:A.med==="s"?"সহ":A.med==="c"?"ছাড়া":"",mobile:(A.mobile||"").trim(),co:(A.co||"").trim(),updatedBy:me.uid,updatedAt:Date.now(),form:JSON.stringify(Object.fromEntries(Object.entries(A).filter(x=>x[0][0]!=="_")))};
 if(neu){r.remark="";r.createdAt=Date.now()}
-try{await setDoc(doc(db,"registry",A._rid),r,{merge:true});say((neu?"✓ রেজি বইয়ে যোগ হয়েছে":"✓ রেজি বইয়ে আপডেট হয়েছে")+(unit?" · কেবিন পাতায় নাম যাবে":((cb||wd)?" · কেবিন/বেড তালিকায় না মেলায় কেবিন পাতায় নাম আসবে না (ওয়ার্ডে ভর্তি হলে বেড নং দিন)":"")))}catch(e){if(neu)A._rid=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ registry কালেকশনের অনুমতি দিন।",1)}}
+try{await setDoc(doc(db,"registry",A._rid),r,{merge:true});A._tauto=false;ADC=null;say((neu?"✓ রেজি বইয়ে যোগ হয়েছে":"✓ রেজি বইয়ে আপডেট হয়েছে")+(unit?" · কেবিন পাতায় নাম যাবে":((cb||wd)?" · কেবিন/বেড তালিকায় না মেলায় কেবিন পাতায় নাম আসবে না (ওয়ার্ডে ভর্তি হলে বেড নং দিন)":"")))}catch(e){if(neu)A._rid=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ registry কালেকশনের অনুমতি দিন।",1)}}
 
 // ====== কেবিন পাতায় রোগীর নাম (ভর্তি ফর্ম থেকে অটো) ======
 let ADM=[],RLS=[],occLo="",unsubA=null,unsubL=null;
