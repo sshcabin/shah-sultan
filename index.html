@@ -173,6 +173,15 @@ body.home{background:#fff!important}
 .hmwm{position:fixed;inset:0;margin:0;min-height:0;display:flex;align-items:center;justify-content:center;z-index:0;pointer-events:none}
 .hmwm img{width:min(72vw,320px);opacity:.14;mix-blend-mode:multiply;filter:none;background:transparent}
 .hmwm i{color:#0f6b52;opacity:.1}
+
+body.home{--bg:#f3f6f5;--card:#fff;--tx:#14231e;--mut:#5d6f68;--bd:#dbe4e0;--pri:#0f6b52;--priS:#e3f3ee;--rel:#c2410c;--relS:#fdeadf;--vac:#1d4ed8;--vacS:#e2ebfd;--occ:#475569;--occS:#eceff3;color-scheme:light}
+body.home #set{position:relative;z-index:2;max-width:420px;margin:22px auto 30px}
+@media (min-width:900px){
+.hmw{min-height:calc(100vh - 190px);display:flex;align-items:center;justify-content:center}
+.hmb{display:flex!important;flex-wrap:wrap;justify-content:center;gap:18px!important;max-width:900px!important;width:100%;margin:0 auto}
+.hmb button,.hmb button:last-child:nth-child(odd){width:calc(25% - 14px)!important;grid-column:auto;justify-self:auto;flex:none}
+body.home #set{max-width:560px}
+}
 body.home header{position:relative;z-index:3}
 body.home .hmb{position:relative;z-index:2}
 .hmb{grid-template-columns:1fr 1fr;gap:14px;max-width:420px;margin-top:8px}
@@ -197,19 +206,21 @@ body.home .hmb{position:relative;z-index:2}
 <div id="app" class="hide">
 <header><div class="brand"><div class="logo lgslot">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p>কেবিন ও ওয়ার্ড ডেইলি শিট</p></div><div class="who"><b id="role">—</b><span><i class="dot" id="dot"></i><span id="sync">সংযোগ…</span></span><a id="out">বের হন</a></div></div></header>
 <main>
-<div id="vhome"><div class="hmb"><button id="h1"><span>🛏</span><b>কেবিন</b></button><button id="h2"><span>📝</span><b>ভর্তি</b></button><button id="h3"><span>📖</span><b>রেজি বই</b></button></div><div class="hmwm" id="hmwm"></div></div>
+<div id="vhome"><div class="hmw"><div class="hmb"><button id="h1"><span>🛏</span><b>কেবিন</b></button><button id="h2"><span>📝</span><b>ভর্তি</b></button><button id="h3"><span>📖</span><b>রেজি বই</b></button></div></div>
+<details class="set hide" id="set"><summary>⚙ সেটিংস (ম্যানেজার)</summary>
+<h4>লোগো</h4><div class="lgrow"><div class="logo lgslot">+</div><label class="btn s" style="cursor:pointer">লোগো পরিবর্তন করুন<input type="file" id="lf" accept="image/png,image/jpeg,image/webp" class="hide"></label><button class="btn s" id="lrm">লোগো সরান</button></div>
+<h4>কেবিন</h4><div class="l"><input id="nc" placeholder="নতুন কেবিন নম্বর" inputmode="numeric"><button class="btn" id="ac">যোগ</button></div><div class="cl" id="cl"></div>
+<h4>সার্জন ডাক্তার</h4><div class="l"><input id="ns" placeholder="সার্জন ডাক্তারের নাম"><button class="btn" id="as">যোগ</button></div><div class="cl" id="sgl"></div>
+<h4>অজ্ঞান ডাক্তার</h4><div class="l"><input id="na" placeholder="অজ্ঞান ডাক্তারের নাম"><button class="btn" id="aa">যোগ</button></div><div class="cl" id="anl"></div>
+<h4>ওয়ার্ড ও বেড সংখ্যা</h4><div id="wl"></div><div class="l"><input id="nw" placeholder="নতুন ওয়ার্ডের নাম"><button class="btn" id="aw">যোগ</button></div></details>
+<div class="hmwm" id="hmwm"></div></div>
 <div class="mnav hide" id="mnav"><button id="m0">🏠 হোম</button><button id="m1">কেবিন</button><button id="m2">ভর্তি</button><button id="m3">রেজি বই</button></div>
 <div id="cv" class="hide">
 <div class="bar"><div class="date"><button class="ib" id="prev">‹</button><b id="dl"></b><button class="ib" id="next">›</button></div>
 <div class="tabs"><button id="t1" class="on">চেক</button><button id="t4">এক নজরে</button><button id="t2">রিপোর্ট</button><button id="t3" class="hide">মাসিক</button></div></div>
 <div id="msg" class="note hide"></div>
 <div id="v1"><div class="stats" id="stats"></div><div class="filters" id="filters"></div><div id="units"></div>
-<details class="set hide" id="set"><summary>⚙ সেটিংস (ম্যানেজার)</summary>
-<h4>লোগো</h4><div class="lgrow"><div class="logo lgslot">+</div><label class="btn s" style="cursor:pointer">লোগো পরিবর্তন করুন<input type="file" id="lf" accept="image/png,image/jpeg,image/webp" class="hide"></label><button class="btn s" id="lrm">লোগো সরান</button></div>
-<h4>কেবিন</h4><div class="l"><input id="nc" placeholder="নতুন কেবিন নম্বর" inputmode="numeric"><button class="btn" id="ac">যোগ</button></div><div class="cl" id="cl"></div>
-<h4>সার্জন ডাক্তার</h4><div class="l"><input id="ns" placeholder="সার্জন ডাক্তারের নাম"><button class="btn" id="as">যোগ</button></div><div class="cl" id="sgl"></div>
-<h4>অজ্ঞান ডাক্তার</h4><div class="l"><input id="na" placeholder="অজ্ঞান ডাক্তারের নাম"><button class="btn" id="aa">যোগ</button></div><div class="cl" id="anl"></div>
-<h4>ওয়ার্ড ও বেড সংখ্যা</h4><div id="wl"></div><div class="l"><input id="nw" placeholder="নতুন ওয়ার্ডের নাম"><button class="btn" id="aw">যোগ</button></div></details></div>
+</div>
 <div id="v4" class="hide"></div>
 <div id="v2" class="hide"><div class="sheet" id="sheet"></div><div class="pr"><button class="btn" id="cp">📋 টেক্সট কপি</button><button class="btn s" id="pn">🖨 প্রিন্ট / PDF</button></div><p style="font-size:12.5px;color:var(--mut)" id="pnote"></p></div>
 <div id="v3" class="hide"><div class="sheet" id="msheet"></div></div>
