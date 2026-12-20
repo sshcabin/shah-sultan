@@ -302,8 +302,8 @@ function start(user){me=user;$("login").classList.add("hide");$("app").classList
 subs.push(onSnapshot(doc(db,"users",user.uid),s=>{isMgr=s.exists()&&s.data().role==="manager";render(true);nvRestore()},()=>{}));
 subs.push(onSnapshot(doc(db,"config","main"),s=>{cfgOk=true;CFG=s.exists()?s.data():null;if(CFG&&!CFG.wards)CFG.wards=[];render()},()=>setStat(false,"সংযোগ নেই")));subDay()}
 let nvDone=false;
-function nvSave(){if(!nvDone)return;try{localStorage.setItem("ss_nav",JSON.stringify({m:mode,t:tab}))}catch(e){}}
-function nvRestore(){if(nvDone)return;nvDone=true;try{const o=JSON.parse(localStorage.getItem("ss_nav")||"null");if(!o)return;if(o.t&&o.t!==tab&&(o.t!==3||isMgr))setTab(o.t);if(o.m!=null&&o.m!==mode)setMode(o.m)}catch(e){}}
+function nvSave(){if(!nvDone)return;try{sessionStorage.setItem("ss_nav",JSON.stringify({m:mode,t:tab}))}catch(e){}}
+function nvRestore(){try{localStorage.removeItem("ss_nav")}catch(e){}if(nvDone)return;nvDone=true;try{const o=JSON.parse(sessionStorage.getItem("ss_nav")||"null");if(!o)return;if(o.t&&o.t!==tab&&(o.t!==3||isMgr))setTab(o.t);if(o.m!=null&&o.m!==mode)setMode(o.m)}catch(e){}}
 function stop(){nvDone=false;subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;CFG=null;cfgOk=false;E={};occStop();adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
 onAuthStateChanged(auth,u=>{u?start(u):stop()});
 async function doLogin(){const un=$("un").value.trim().toLowerCase().replace(/\s/g,""),pw=$("pw").value;if(!un||!pw){$("lerr").textContent="ইউজারনেম ও পাসওয়ার্ড দিন";return}
