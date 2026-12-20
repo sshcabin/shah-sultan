@@ -83,8 +83,8 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 .no{font-size:19px}.badge{font-size:10.5px;padding:2px 7px}.seg{gap:3px}.seg button{font-size:12px;padding:7px 0;border-radius:8px}
 .row input{font-size:13px;padding:6px 7px}.date b{min-width:115px;font-size:14.5px}.brand h1{font-size:14.5px}.brand p{display:none}
 .tabs button{padding:7px 9px;font-size:13.5px}.who{font-size:11px}}
-.mnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.mnav button{border:1.5px solid var(--bd);background:var(--card);border-radius:14px;padding:13px 0;font-size:17px;font-weight:700;color:var(--mut)}
+.mnav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mnav button{border:1.5px solid var(--bd);background:var(--card);border-radius:14px;padding:12px 0;font-size:16px;font-weight:700;color:var(--mut)}
 .mnav button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .entry{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
 .entry h3{margin:0 0 4px;font-size:16px}
@@ -139,6 +139,20 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 .adsr{width:100mm;margin-top:20mm;font-size:13.5pt;font-weight:500}
 .adbox{height:37mm;border:.45mm solid #14206b;margin-top:2mm}
 @media print{#mnav,#vadm .entry,#vadm .sec{display:none!important}main{padding:0!important;max-width:none!important}.pvw{background:none!important;padding:0!important;overflow:visible!important;border-radius:0!important}#pv{zoom:1!important}.adpage{margin:0!important;box-shadow:none!important;break-after:page;page-break-after:always}.adpage:last-child{break-after:auto;page-break-after:auto}}
+select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:14px}
+.rgbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rgbar input{max-width:230px}
+.rgtw{padding:6px}
+.rgtw table{min-width:1500px;font-size:13px}
+.rgtw td,.rgtw th{padding:5px 6px;white-space:nowrap}
+.rgtw td:nth-child(5),.rgtw td:nth-child(6),.rgtw td:nth-child(7){white-space:normal;min-width:130px}
+.rgtw input{background:#fff;color:#111;border:1px solid #bbb;border-radius:6px;padding:4px 6px;font-size:13px;min-width:140px}
+.rgtw .eb{border:1px solid #bbb;background:#fff;border-radius:6px;padding:2px 9px;color:#111}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:grid;place-items:center;padding:12px}
+.ovb{background:var(--card);border-radius:14px;padding:14px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
+.ovb h3{margin:0 0 10px;font-size:16px}
+.rgps{display:none}
+@media print{#vrg .rgscr{display:none!important}#vrg .rgps{display:block!important;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rgps table{min-width:0;width:100%;font-size:8pt;table-layout:auto}.rgps td,.rgps th{padding:1.5mm 1.5mm;border:.2mm solid #333;white-space:normal}.rgps th{background:#eef3f1}.rgps thead{display:table-header-group}.rgps tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -147,7 +161,7 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 <div id="app" class="hide">
 <header><div class="brand"><div class="logo lgslot">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p>কেবিন ও ওয়ার্ড ডেইলি শিট</p></div><div class="who"><b id="role">—</b><span><i class="dot" id="dot"></i><span id="sync">সংযোগ…</span></span><a id="out">বের হন</a></div></div></header>
 <main>
-<div class="mnav" id="mnav"><button id="m1" class="on">কেবিন</button><button id="m2">ভর্তি</button></div>
+<div class="mnav" id="mnav"><button id="m1" class="on">কেবিন</button><button id="m2">ভর্তি</button><button id="m3">রেজি বই</button></div>
 <div id="cv">
 <div class="bar"><div class="date"><button class="ib" id="prev">‹</button><b id="dl"></b><button class="ib" id="next">›</button></div>
 <div class="tabs"><button id="t1" class="on">চেক</button><button id="t2">রিপোর্ট</button><button id="t3" class="hide">মাসিক</button></div></div>
@@ -162,10 +176,21 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 </div>
 <div id="vadm" class="hide">
 <div class="entry"><div id="adentry"></div>
-<div class="pr"><button class="btn" id="adprint">🖨 ২ পেজ প্রিন্ট / PDF</button><button class="btn s" id="adclear">নতুন ফর্ম</button></div></div>
+<div class="pr"><button class="btn" id="adsubmit">✅ সাবমিট (রেজি বইয়ে যাবে)</button><button class="btn s" id="adprint">🖨 ২ পেজ প্রিন্ট / PDF</button><button class="btn s" id="adclear">নতুন ফর্ম</button></div><div id="adst" class="note hide" style="padding:8px 2px;text-align:left"></div></div>
 <div class="sec">প্রিভিউ (A4 · ২ পেজ)<small>১ম পেজ: ভর্তি ফরম · ২য় পেজ: অঙ্গীকারপত্র</small></div>
 <div class="pvw" id="pvw"><div id="pv"></div></div>
 <datalist id="dl-cabin"></datalist><datalist id="dl-ward"></datalist>
+</div>
+<div id="vrg" class="hide">
+<div class="rgscr">
+<div class="rgbar"><div class="date"><button class="ib" data-rgm="-1">‹</button><b id="rgml"></b><button class="ib" data-rgm="1">›</button></div><input id="rgq" placeholder="খুঁজুন: নাম / রেজি / মোবাইল"></div>
+<div class="sec"><span id="rgcnt"></span><small>মন্তব্য ঘরে সরাসরি লিখুন · ✏️ দিয়ে সংশোধন করুন</small></div>
+<div id="rgmsg" class="note hide"></div>
+<div class="sheet rgtw"><div class="tw"><table id="rgt"></table></div></div>
+<div class="pr"><button class="btn" id="rgxl">⬇ Excel ডাউনলোড</button><button class="btn s" id="rgpdf">🖨 PDF / প্রিন্ট</button></div>
+<div id="rgedit" class="ovl hide"><div class="ovb"><h3>তথ্য সংশোধন</h3><div class="eg" id="rgef"></div><div class="pr"><button class="btn" id="rgsave">সংরক্ষণ</button><button class="btn s" id="rgcancel">বাতিল</button><button class="btn s" id="rgdel" style="margin-left:auto;color:var(--rel)">মুছুন</button></div></div></div>
+</div>
+<div class="rgps" id="rgps"></div>
 </div>
 </main></div>
 
@@ -182,7 +207,7 @@ const firebaseConfig = {
 // ======================================================================================
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,collection,query,where,onSnapshot,setDoc,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,doc,collection,query,where,onSnapshot,setDoc,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const $=i=>document.getElementById(i);
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -251,7 +276,7 @@ function subDay(){if(unsubE)unsubE();E={};unsubE=onSnapshot(query(collection(db,
 function start(user){me=user;$("login").classList.add("hide");$("app").classList.remove("hide");render(true);
 subs.push(onSnapshot(doc(db,"users",user.uid),s=>{isMgr=s.exists()&&s.data().role==="manager";render(true)},()=>{}));
 subs.push(onSnapshot(doc(db,"config","main"),s=>{cfgOk=true;CFG=s.exists()?s.data():null;if(CFG&&!CFG.wards)CFG.wards=[];render()},()=>setStat(false,"সংযোগ নেই")));subDay()}
-function stop(){subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;CFG=null;cfgOk=false;E={};$("app").classList.add("hide");$("login").classList.remove("hide")}
+function stop(){subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;CFG=null;cfgOk=false;E={};adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
 onAuthStateChanged(auth,u=>{u?start(u):stop()});
 async function doLogin(){const un=$("un").value.trim().toLowerCase().replace(/\s/g,""),pw=$("pw").value;if(!un||!pw){$("lerr").textContent="ইউজারনেম ও পাসওয়ার্ড দিন";return}
 $("lerr").textContent="";$("lbtn").textContent="অপেক্ষা করুন…";try{await signInWithEmailAndPassword(auth,un+"@shahsultan.app",pw)}catch(e){$("lerr").textContent="ইউজারনেম বা পাসওয়ার্ড ভুল"}$("lbtn").textContent="প্রবেশ করুন"}
@@ -287,10 +312,11 @@ $("lrm").onclick=()=>setDoc(doc(db,"public","branding"),{logo:""});
 // ====== ভর্তি: ফর্ম + অঙ্গীকারপত্র (A4, ২ পেজ প্রিন্ট) ======
 const AD_L=[["surgeon","সার্জন ডা. :"],["anes","অজ্ঞান ডা. :"],["doctor","চিকিৎসক :"],["stitch","সেলাইয়ের ধরণ :"],["weight","রোগীর ওজন :"],["bp","ব্লাড প্রেসার :"],["med"],["bill","নির্ধারিত বিল :"],["adate","ভর্তির তারিখ :"],["atime","সময় :"],["ward","ওয়ার্ড নং"],["cabin","কেবিন নং-"],["reg","রেজি নং :"],["diag","প্রাথমিক রোগ নির্ণয় :"],["intro","পরিচয়দানকারী :"],["co","C/O-"]];
 const AD_R=[["pname","রোগীর নাম"],["age","বয়স"],["guard","পিতা/স্বামীর নাম"],["village","গ্রাম"],["post","ডাকঘর"],["upz","উপজেলা"],["dist","জেলা"],["religion","ধর্ম/জাতি"],["job","পেশা"],["mobile","মোবাইল"],["mar"]];
-const adVal=k=>esc(bn(A[k]||""));
+const adFmt=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4):(d||"");
+const adVal=k=>esc(bn(k==="adate"?adFmt(A.adate):(A[k]||"")));
 const adCbx=(on,big)=>'<span class="adcb'+(big?' big':'')+'">'+(on?'✓':'')+'</span>';
 const adHasLogo=()=>logo.indexOf("data:image/")===0;
-const adDef=()=>{const d=new Date();return{adate:pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()}};
+const adDef=()=>({adate:ymd(new Date())});
 const adHdr=()=>'<div class="adhd"><div class="adlg">'+(adHasLogo()?'<img alt="" src="'+logo+'">':'')+'<small><span>Reg. Code-</span><b>HSM03019<br>HSM83026</b></small></div><div><div class="adt1">শাহ্ সুলতান (রঃ) হসপিটাল <span>এন্ড ডায়াগনস্টিক সেন্টার</span></div><div class="adt2">হাসপাতাল রোড, শেরপুর, বগুড়া ।</div><div class="adt3">সিরিয়ালের জন্য : ০১৭০৯-০৬৮৩১৪, ০১৭০৯-০৬৮৩১৫</div></div></div><div class="adhl"></div>';
 const adWm=()=>'<div class="adwm">'+(adHasLogo()?'<img alt="" src="'+logo+'">':'')+'<div><span>Reg. Code-</span><b>HSM03019<br>HSM83026</b></div></div>';
 function adLrow(r){const k=r[0];
@@ -313,7 +339,7 @@ function fillLists(){const c=$("dl-cabin"),w=$("dl-ward");if(!c||!w||!CFG)return
 c.innerHTML=(CFG.cabins||[]).slice().sort((a,b)=>a-b).map(n=>'<option value="'+bn(n)+'">').join("");
 w.innerHTML=(CFG.wards||[]).map(x=>'<option value="'+esc(x.name.replace(/^\s*ওয়ার্ড\s*/,"")||x.name)+'">').join("")}
 const adOpt=(k,v,t)=>'<button type="button" class="chip" data-opt="'+k+'" data-v="'+v+'">'+t+'</button>';
-const adInp=(k,t,x)=>'<div'+(x&&x.w?' class="wide"':'')+'><label>'+t+'</label><input data-a="'+k+'"'+(x&&x.l?' list="'+x.l+'"':'')+(x&&x.m?' inputmode="'+x.m+'"':'')+' autocomplete="off"></div>';
+const adInp=(k,t,x)=>'<div'+(x&&x.w?' class="wide"':'')+'><label>'+t+'</label><input data-a="'+k+'"'+(x&&x.t?' type="'+x.t+'"':'')+(x&&x.l?' list="'+x.l+'"':'')+(x&&x.m?' inputmode="'+x.m+'"':'')+' autocomplete="off"></div>';
 function adChips(){document.querySelectorAll("#vadm [data-opt]").forEach(b=>{b.classList.toggle("on",A[b.dataset.opt]===b.dataset.v)})}
 function adFill(){document.querySelectorAll("#vadm [data-a]").forEach(i=>{i.value=A[i.dataset.a]||""});adChips()}
 function adBuild(){
@@ -323,24 +349,81 @@ $("adentry").innerHTML='<h3>ভর্তি</h3><div class="eh">রোগীর 
 +adInp("village","গ্রাম")+adInp("post","ডাকঘর")+adInp("upz","উপজেলা")+adInp("dist","জেলা")+adInp("religion","ধর্ম/জাতি")+adInp("job","পেশা")
 +'<div class="wide"><label>বৈবাহিক অবস্থা</label><div class="opts">'+adOpt("mar","m","বিবাহিত")+adOpt("mar","u","অবিবাহিত")+'</div></div></div>'
 +'<div class="eh">ভর্তির তথ্য</div><div class="eg">'
-+adInp("adate","ভর্তির তারিখ")+adInp("atime","সময়")+adInp("ward","ওয়ার্ড নং",{l:"dl-ward"})+adInp("cabin","কেবিন নং",{l:"dl-cabin"})+adInp("reg","রেজি নং")+adInp("bill","নির্ধারিত বিল")
++adInp("adate","ভর্তির তারিখ",{t:"date"})+adInp("atime","সময়")+adInp("ward","ওয়ার্ড নং",{l:"dl-ward"})+adInp("cabin","কেবিন নং",{l:"dl-cabin"})+adInp("reg","রেজি নং")+adInp("bill","নির্ধারিত বিল")
 +adInp("weight","রোগীর ওজন")+adInp("bp","ব্লাড প্রেসার")
 +'<div class="wide"><label>ঔষধ</label><div class="opts">'+adOpt("med","s","সহ")+adOpt("med","c","ছাড়া")+'</div></div>'
 +adInp("diag","প্রাথমিক রোগ নির্ণয়",{w:1})+adInp("intro","পরিচয়দানকারী")+adInp("co","C/O")+'</div>'
 +'<div class="eh">ডাক্তার ও অন্যান্য</div><div class="eg">'+adInp("surgeon","সার্জন ডা.")+adInp("anes","অজ্ঞান ডা.")+adInp("doctor","চিকিৎসক")+adInp("stitch","সেলাইয়ের ধরণ")+'</div>'
 +'<div class="eh">অঙ্গীকার ফরম (২য় পেজ)</div><div class="eg">'+adInp("gname","১ম ঘর: রোগীর সাথে আসা অভিভাবকের নাম",{w:1})+'<div class="wide" style="font-size:12.5px;color:var(--mut)">২য় ঘরে প্রাথমিক রোগ নির্ণয় নিজে থেকে বসবে</div>'+adInp("third","৩য় ঘর: অন্য লেখা",{w:1})+'</div>';
 adFill()}
-function setMode(m){mode=m;$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("m1").className=m===1?"on":"";$("m2").className=m===2?"on":"";
-if(m===2){fillLists();pv()}else render(true)}
-$("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);
+function setMode(m){mode=m;$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";
+["m1","m2","m3"].forEach((id,k)=>{$(id).className=m===k+1?"on":""});
+if(unsubR&&m!==3){unsubR();unsubR=null}
+if(m===2){fillLists();pv()}else if(m===3){rgSub()}else render(true)}
+$("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("m3").onclick=()=>setMode(3);
 $("vadm").addEventListener("input",e=>{const k=e.target.dataset.a;if(k){A[k]=e.target.value;pv()}});
 $("vadm").addEventListener("click",e=>{const t=e.target.closest("[data-opt]");
 if(t){const k=t.dataset.opt;A[k]=A[k]===t.dataset.v?"":t.dataset.v;adChips();pv();return}
+if(e.target.closest("#adsubmit")){adSubmit();return}
 if(e.target.closest("#adprint")){window.print();return}
 if(e.target.closest("#adclear")&&confirm("ফর্মের সব তথ্য মুছে নতুন ফর্ম শুরু করবেন?")){A=adDef();adFill();pv()}});
 window.addEventListener("resize",()=>{if(mode===2)adFit()});
-window.addEventListener("beforeprint",()=>{if(mode===2){const e=document.createElement("style");e.id="adps";e.textContent="@page{size:A4;margin:0}";document.head.appendChild(e)}});
+window.addEventListener("beforeprint",()=>{if(mode===2||mode===3){const e=document.createElement("style");e.id="adps";e.textContent=mode===2?"@page{size:A4;margin:0}":"@page{size:A4 landscape;margin:8mm}";document.head.appendChild(e)}});
 window.addEventListener("afterprint",()=>{const e=document.getElementById("adps");if(e)e.remove()});
+
+// ====== রেজি বই ======
+let RG=[],rgM=new Date(),unsubR=null,rgQ="",rgDirty=false,rgCur=null;
+const rgYm=()=>rgM.getFullYear()+"-"+pad(rgM.getMonth()+1);
+const rgD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?bn(d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4)):"";
+const rgCols=["ক্রমিক নং","রেজি. নং","তারিখ","রোগীর নাম","স্বামী/পিতার নাম","ঠিকানা","অপারেশনের ধরন","সার্জনের নাম","অজ্ঞান ডাক্তার","কেবিন/ওয়ার্ড","মেডিসিন সহ/ছাড়া","মোবাইল","C/O","মন্তব্য"];
+const rgCells=(r,i)=>[bn(i+1),bn(r.reg||""),rgD(r.date),bn(r.pname||""),bn(r.guard||""),bn(r.addr||""),bn(r.op||""),bn(r.surgeon||""),bn(r.anes||""),bn(r.place||""),r.med||"",bn(r.mobile||""),bn(r.co||""),bn(r.remark||"")];
+function rgmsg(t){const m=$("rgmsg");m.textContent=t||"";m.className="note"+(t?"":" hide")}
+function adReset(){mode=1;$("cv").className="";$("vadm").className="hide";$("vrg").className="hide";["m1","m2","m3"].forEach((id,k)=>{$(id).className=k===0?"on":""});if(unsubR){unsubR();unsubR=null}RG=[]}
+function rgSub(){if(unsubR)unsubR();RG=[];rgRender();
+unsubR=onSnapshot(query(collection(db,"registry"),where("ym","==",rgYm())),q=>{RG=q.docs.map(d=>Object.assign({id:d.id},d.data()));
+RG.sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt||0)-(b.createdAt||0));rgRender()},()=>rgmsg("রেজি বই লোড করা যায়নি। ইন্টারনেট ও Firestore Rules (registry) দেখুন।"))}
+function rgRender(){const lab=rgM.toLocaleDateString("bn-BD",{month:"long",year:"numeric"});$("rgml").textContent=lab;$("rgcnt").textContent="মোট ভর্তি: "+bn(RG.length)+" জন";
+rgmsg(RG.length?"":"এই মাসে এখনো কোনো ভর্তি নেই");
+const th='<tr>'+rgCols.map(c=>'<th>'+c+'</th>').join("")+'</tr>';
+let pr='';RG.forEach((r,i)=>{pr+='<tr>'+rgCells(r,i).map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>'});
+$("rgps").innerHTML='<div style="display:flex;align-items:center;gap:3mm;margin-bottom:2.5mm">'+(adHasLogo()?'<img alt="" src="'+logo+'" style="width:14mm;height:14mm;object-fit:contain">':'')+'<div><div style="font-size:15pt;font-weight:700">শাহ্ সুলতান (রঃ) হসপিটাল এন্ড ডায়াগনস্টিক সেন্টার</div><div style="font-size:11pt">রেজিস্ট্রেশন বই · '+lab+'</div></div></div><table><thead>'+th+'</thead><tbody>'+pr+'</tbody></table>';
+const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&$("rgt").contains(ae)){rgDirty=true;return}rgDirty=false;
+const q=bn(rgQ.trim().toLowerCase());let h='<tr>'+rgCols.map(c=>'<th>'+c+'</th>').join("")+'<th></th></tr>';
+RG.forEach((r,i)=>{if(q&&bn([r.pname,r.reg,r.mobile,r.guard].join(" ").toLowerCase()).indexOf(q)<0)return;
+const c=rgCells(r,i);h+='<tr>'+c.slice(0,13).map(v=>'<td>'+esc(v)+'</td>').join("")+'<td><input data-rk="'+r.id+'" value="'+esc(r.remark||"")+'" placeholder="মন্তব্য"></td><td><button class="eb" data-rge="'+r.id+'">✏️</button></td></tr>'});
+$("rgt").innerHTML=h}
+const RGF=[["reg","রেজি. নং"],["date","তারিখ","date"],["pname","রোগীর নাম","w"],["guard","স্বামী/পিতার নাম","w"],["addr","ঠিকানা","w"],["op","অপারেশনের ধরন","w"],["surgeon","সার্জনের নাম"],["anes","অজ্ঞান ডাক্তার"],["place","কেবিন/ওয়ার্ড"],["med","মেডিসিন"],["mobile","মোবাইল"],["co","C/O"],["remark","মন্তব্য","w"]];
+function rgOpen(id){const r=RG.find(x=>x.id===id);if(!r)return;rgCur=id;
+$("rgef").innerHTML=RGF.map(f=>'<div'+(f[2]==="w"?' class="wide"':'')+'><label>'+f[1]+'</label>'+(f[0]==="med"?'<select data-g="med"><option value="">—</option><option>সহ</option><option>ছাড়া</option></select>':'<input data-g="'+f[0]+'"'+(f[2]==="date"?' type="date"':'')+' autocomplete="off">')+'</div>').join("");
+document.querySelectorAll("#rgef [data-g]").forEach(i=>{i.value=r[i.dataset.g]||""});
+$("rgdel").style.display=isMgr?"":"none";$("rgedit").className="ovl"}
+$("rgsave").onclick=async()=>{if(!rgCur||!me)return;const o={};document.querySelectorAll("#rgef [data-g]").forEach(i=>{o[i.dataset.g]=i.value.trim()});
+if(!o.pname){alert("রোগীর নাম দিন");return}
+if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date))o.date=(RG.find(x=>x.id===rgCur)||{}).date;o.ym=o.date.slice(0,7);o.updatedBy=me.uid;o.updatedAt=Date.now();
+try{await setDoc(doc(db,"registry",rgCur),o,{merge:true});$("rgedit").className="ovl hide";rgCur=null}catch(e){alert("সংরক্ষণ হয়নি। ইন্টারনেট ও অনুমতি দেখুন।")}};
+$("rgcancel").onclick=()=>{$("rgedit").className="ovl hide";rgCur=null};
+$("rgdel").onclick=async()=>{if(!rgCur||!confirm("এই এন্ট্রি রেজি বই থেকে মুছে ফেলবেন? (ক্রমিক নং আবার সাজবে)"))return;
+try{await deleteDoc(doc(db,"registry",rgCur));$("rgedit").className="ovl hide";rgCur=null}catch(e){alert("মোছা যায়নি")}};
+$("vrg").addEventListener("click",e=>{const t=e.target.closest("[data-rgm]");if(t){rgM=new Date(rgM.getFullYear(),rgM.getMonth()+(+t.dataset.rgm),1);rgSub();return}
+const b=e.target.closest("[data-rge]");if(b)rgOpen(b.dataset.rge)});
+$("vrg").addEventListener("change",e=>{const id=e.target.dataset.rk;if(id&&me)setDoc(doc(db,"registry",id),{remark:e.target.value.trim(),updatedBy:me.uid,updatedAt:Date.now()},{merge:true}).catch(()=>rgmsg("মন্তব্য সংরক্ষণ হয়নি"))});
+$("vrg").addEventListener("focusout",()=>setTimeout(()=>{if(rgDirty&&!(document.activeElement&&$("rgt").contains(document.activeElement)))rgRender()},60));
+$("rgq").oninput=e=>{rgQ=e.target.value;rgRender()};
+$("rgpdf").onclick=()=>window.print();
+const rgLoadX=()=>new Promise((res,rej)=>{if(window.XLSX)return res();const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+$("rgxl").onclick=async()=>{try{await rgLoadX()}catch(e){rgmsg("Excel টুল লোড হয়নি, ইন্টারনেট দেখুন");return}
+const ws=XLSX.utils.aoa_to_sheet([rgCols].concat(RG.map((r,i)=>rgCells(r,i))));ws["!cols"]=[8,10,12,20,22,28,22,18,18,16,12,14,14,26].map(w=>({wch:w}));
+const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"রেজি বই");XLSX.writeFile(wb,"reg-book-"+rgYm()+".xlsx")};
+async function adSubmit(){const box=$("adst"),say=(t,bad)=>{box.textContent=t;box.style.color=bad?"var(--rel)":"var(--pri)";box.className="note"};
+if(!(A.pname||"").trim()){say("আগে রোগীর নাম লিখুন",1);return}if(!me)return;
+const d=/^\d{4}-\d{2}-\d{2}$/.test(A.adate||"")?A.adate:ymd(new Date());
+const wd=(A.ward||"").trim(),cb=(A.cabin||"").trim();
+const place=[cb?"কেবিন "+cb:"",wd?(/^ওয়ার্ড/.test(wd)?wd:"ওয়ার্ড "+wd):""].filter(Boolean).join(" / ");
+const addr=[A.village,A.post,A.upz,A.dist].map(x=>(x||"").trim()).filter(Boolean).join(", ");
+const gd=(A.guard||"").trim();const neu=!A._rid;if(neu)A._rid=doc(collection(db,"registry")).id;
+const r={ym:d.slice(0,7),date:d,reg:(A.reg||"").trim(),pname:A.pname.trim(),guard:gd+(gd&&A.rel?" ("+(A.rel==="f"?"পিতা":"স্বামী")+")":""),addr,op:(A.diag||"").trim(),surgeon:(A.surgeon||"").trim(),anes:(A.anes||"").trim(),place,med:A.med==="s"?"সহ":A.med==="c"?"ছাড়া":"",mobile:(A.mobile||"").trim(),co:(A.co||"").trim(),updatedBy:me.uid,updatedAt:Date.now()};
+if(neu){r.remark="";r.createdAt=Date.now()}
+try{await setDoc(doc(db,"registry",A._rid),r,{merge:true});say(neu?"✓ রেজি বইয়ে যোগ হয়েছে":"✓ রেজি বইয়ে আপডেট হয়েছে")}catch(e){if(neu)A._rid=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ registry কালেকশনের অনুমতি দিন।",1)}}
 A=adDef();adBuild();
 </script>
 </body>
