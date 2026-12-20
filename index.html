@@ -155,6 +155,17 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 .rgps{display:none}
 @media print{#vrg .rgscr{display:none!important}#vrg .rgps{display:block!important;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rgps table{min-width:0;width:100%;font-size:8pt;table-layout:auto}.rgps td,.rgps th{padding:1.5mm 1.5mm;border:.2mm solid #333;white-space:normal}.rgps th{background:#eef3f1}.rgps thead{display:table-header-group}.rgps tr{break-inside:avoid}}
 .occ{margin:-3px 0 9px;line-height:1.3;word-break:break-word}.occ b{display:block;font-size:14px;font-weight:600}.occ small{display:block;color:var(--mut);font-size:11.5px}
+.gs{grid-template-columns:repeat(4,1fr)}
+.gt{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-bottom:10px}
+.gc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.gtl{border:1.5px solid var(--bd);background:var(--occS);border-radius:14px;padding:8px 5px;text-align:center;min-width:0;min-height:70px}
+.gtl.release{border-color:var(--rel);background:var(--relS)}.gtl.vacant{border-color:var(--vac);background:var(--vacS)}
+.gn{font-size:21px;font-weight:700;line-height:1.15}
+.gs2{font-size:12.5px;font-weight:600;color:var(--occ)}.release .gs2{color:var(--rel)}.vacant .gs2{color:var(--vac)}
+.gtl em{display:block;font-style:normal;font-size:11.5px;line-height:1.25;margin-top:2px;word-break:break-word}
+.gtl em.m{color:var(--mut)}
+.gtl i{display:block;font-style:normal;font-size:10.5px;color:var(--mut);line-height:1.25;word-break:break-word}
+.gtl.big{padding:10px 8px}.gtl.big em{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -166,13 +177,14 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 <div class="mnav" id="mnav"><button id="m1" class="on">কেবিন</button><button id="m2">ভর্তি</button><button id="m3">রেজি বই</button></div>
 <div id="cv">
 <div class="bar"><div class="date"><button class="ib" id="prev">‹</button><b id="dl"></b><button class="ib" id="next">›</button></div>
-<div class="tabs"><button id="t1" class="on">চেক</button><button id="t2">রিপোর্ট</button><button id="t3" class="hide">মাসিক</button></div></div>
+<div class="tabs"><button id="t1" class="on">চেক</button><button id="t4">এক নজরে</button><button id="t2">রিপোর্ট</button><button id="t3" class="hide">মাসিক</button></div></div>
 <div id="msg" class="note hide"></div>
 <div id="v1"><div class="stats" id="stats"></div><div class="filters" id="filters"></div><div id="units"></div>
 <details class="set hide" id="set"><summary>⚙ সেটিংস (ম্যানেজার)</summary>
 <h4>লোগো</h4><div class="lgrow"><div class="logo lgslot">+</div><label class="btn s" style="cursor:pointer">লোগো পরিবর্তন করুন<input type="file" id="lf" accept="image/png,image/jpeg,image/webp" class="hide"></label><button class="btn s" id="lrm">লোগো সরান</button></div>
 <h4>কেবিন</h4><div class="l"><input id="nc" placeholder="নতুন কেবিন নম্বর" inputmode="numeric"><button class="btn" id="ac">যোগ</button></div><div class="cl" id="cl"></div>
 <h4>ওয়ার্ড ও বেড সংখ্যা</h4><div id="wl"></div><div class="l"><input id="nw" placeholder="নতুন ওয়ার্ডের নাম"><button class="btn" id="aw">যোগ</button></div></details></div>
+<div id="v4" class="hide"></div>
 <div id="v2" class="hide"><div class="sheet" id="sheet"></div><div class="pr"><button class="btn" id="cp">📋 টেক্সট কপি</button><button class="btn s" id="pn">🖨 প্রিন্ট / PDF</button></div><p style="font-size:12.5px;color:var(--mut)" id="pnote"></p></div>
 <div id="v3" class="hide"><div class="sheet" id="msheet"></div></div>
 </div>
@@ -257,7 +269,7 @@ let f='';fs.forEach(x=>{f+='<button class="chip'+(floor===x?" on":"")+'" data-f=
 let h='';const cab=us.filter(u=>u.k==="c"&&ok(u));if(cab.length)h+='<div class="sec">কেবিন</div><div class="grid">'+cab.map(card).join("")+'</div>';
 (CFG.wards||[]).forEach(w=>{const bs=us.filter(u=>u.k==="w"&&u.w.id===w.id),sh=bs.filter(ok);if(!sh.length)return;const a={o:0,r:0,v:0};bs.forEach(u=>a[rec(u.id).s]++);
 h+='<div class="sec">'+esc(w.name)+'<small>'+bn(bs.length)+' বেড · ভর্তি '+bn(a.o)+' · রিলিজ '+bn(a.r)+' · ফাঁকা '+bn(a.v)+'</small></div><div class="grid">'+sh.map(card).join("")+'</div>'});
-$("units").innerHTML=h||'<div class="empty">কোনো ইউনিট নেই</div>';if(isMgr)settings()}
+$("units").innerHTML=h||'<div class="empty">কোনো ইউনিট নেই</div>';glance(us);if(isMgr)settings()}
 function settings(){const ae=document.activeElement;if(ae&&$("set").contains(ae))return;
 let cl='';(CFG.cabins||[]).slice().sort((a,b)=>a-b).forEach(n=>{cl+='<span>'+bn(n)+'<i data-rm="'+n+'">'+(pend==="c"+n?"নিশ্চিত?":"×")+'</i></span>'});$("cl").innerHTML=cl;
 let wl='';(CFG.wards||[]).forEach((w,i)=>{wl+='<div class="wr"><input value="'+esc(w.name)+'" data-wn="'+i+'"><input type="number" min="1" max="50" value="'+w.beds+'" data-wb="'+i+'"><button class="x" data-wrm="'+i+'" style="height:36px">'+(pend==="w"+i?"?":"×")+'</button></div>'});$("wl").innerHTML=wl}
@@ -303,8 +315,8 @@ if(d.wb!==undefined){CFG.wards[+d.wb].beds=Math.max(1,Math.min(50,parseInt(v)||1
 document.addEventListener("focusout",()=>setTimeout(()=>{if(dirty&&!(document.activeElement&&document.activeElement.tagName==="INPUT"))render(true)},50));
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);subDay()};
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
-function setTab(n){tab=n;["1","2","3"].forEach(i=>{$("v"+i).className=(+i===n)?"":"hide";$("t"+i).className=(+i===n?"on":($("t"+i).className.indexOf("hide")>-1?"hide":""))});if(n===3)month();render(true)}
-$("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);
+function setTab(n){tab=n;["1","2","3","4"].forEach(i=>{$("v"+i).className=(+i===n)?"":"hide";$("t"+i).className=(+i===n?"on":($("t"+i).className.indexOf("hide")>-1?"hide":""))});if(n===3)month();render(true)}
+$("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);$("t4").onclick=()=>setTab(4);
 $("ac").onclick=()=>{const v=$("nc").value.replace(/[^0-9]/g,"");if(v&&CFG&&CFG.cabins.indexOf(v)<0){CFG.cabins.push(v);$("nc").value="";saveCfg();render(true)}};
 $("aw").onclick=()=>{const v=$("nw").value.trim();if(v&&CFG){CFG.wards.push({id:"w"+Date.now().toString(36),name:v,beds:5});$("nw").value="";saveCfg();render(true)}};
 $("cp").onclick=()=>{try{navigator.clipboard.writeText(txt()).then(()=>$("pnote").textContent="কপি হয়েছে ✓",()=>$("pnote").textContent="কপি করা যায়নি")}catch(x){$("pnote").textContent="কপি করা যায়নি"}};
@@ -466,6 +478,20 @@ const cb=lat(A.cabin||"").trim();if(cb&&(CFG.cabins||[]).indexOf(cb)>=0)return"c
 const wd=nz(A.ward||""),bd=lat(A.bed||"").replace(/\D/g,"");
 if(wd&&bd){const w=(CFG.wards||[]).find(x=>nz(x.name)===wd||nz(x.name.replace(/^\s*ওয়ার্ড\s*/,""))===wd);if(w&&+bd>=1&&+bd<=w.beds)return w.id+"_"+(+bd)}
 return""}
+
+// ====== এক নজরে ======
+function gtile(u,big){const r=rec(u.id),b=r.b.filter(x=>x.name),cl=r.s==="r"?"release":r.s==="v"?"vacant":"";let sub="";
+const a=occFor(u.id,r.s),oc=a?'<em'+(r.s==="o"?'':' class="m"')+'>'+esc(a.pname)+'</em>'+(a.co?'<i>C/O: '+esc(a.co)+'</i>':(a.intro?'<i>রেফ: '+esc(a.intro)+'</i>':'')):"";
+if(r.s==="o")sub=oc;
+else{const bk=b.length?(big?b.map(x=>'<em>'+esc(x.name)+(x.ref?'<i>'+esc(x.ref)+'</i>':'')+'</em>').join(""):'<em>'+esc(b[0].name)+(b.length>1?' +'+bn(b.length-1):'')+'</em>'):'<i>বুকিং নেই</i>';sub=(r.s==="r"?oc:"")+bk}
+return '<div class="gtl '+cl+(big?' big':'')+'"><div class="gn">'+u.lab+'</div><div class="gs2">'+SL[r.s]+'</div>'+sub+'</div>'}
+function glance(us){const cab=us.filter(u=>u.k==="c"),c={o:0,r:0,v:0};cab.forEach(u=>c[rec(u.id).s]++);
+let h='<div class="stats gs">'+[["মোট",cab.length],["ফাঁকা",c.v],["ভর্তি",c.o],["রিলিজ",c.r]].map(x=>'<div class="st"><b>'+bn(x[1])+'</b><span>'+x[0]+'</span></div>').join("")+'</div>';
+h+='<div class="sec">সকল কেবিন<small>'+bn(cab.length)+' টি</small></div><div class="gt">'+cab.map(u=>gtile(u)).join("")+'</div>';
+[["v","ফাঁকা কেবিন"],["r","রিলিজ কেবিন"]].forEach(x=>{const a=cab.filter(u=>rec(u.id).s===x[0]);if(a.length)h+='<div class="sec">'+x[1]+'<small>'+bn(a.length)+' টি</small></div><div class="gc">'+a.map(u=>gtile(u,1)).join("")+'</div>'});
+(CFG.wards||[]).forEach(w=>{const bs=us.filter(u=>u.k==="w"&&u.w.id===w.id);if(!bs.length)return;const a={o:0,r:0,v:0};bs.forEach(u=>a[rec(u.id).s]++);
+h+='<div class="sec">'+esc(w.name)+'<small>'+bn(bs.length)+' বেড · ভর্তি '+bn(a.o)+' · রিলিজ '+bn(a.r)+' · ফাঁকা '+bn(a.v)+'</small></div><div class="gt">'+bs.map(u=>gtile(u)).join("")+'</div>'});
+$("v4").innerHTML=h}
 A=adDef();adBuild();
 </script>
 </body>
