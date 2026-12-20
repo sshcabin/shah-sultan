@@ -169,6 +169,20 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 .srch{margin-bottom:10px}.srch input{width:100%}#adres:empty{display:none}#adres{border:1px solid var(--line,#d5dbd8);border-radius:10px;margin-top:6px;max-height:260px;overflow:auto;background:#fff}#adres button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:9px 11px;font:inherit;color:inherit;cursor:pointer}#adres button small{display:block;color:var(--mut,#6b7280);font-size:12px}#adres .no{padding:9px 11px;font-size:13px;color:var(--mut,#6b7280)}
 .hmt{text-align:center;font-size:24px;margin:6px 0 16px;color:var(--pri)}.hmb{display:grid;gap:12px;max-width:420px;margin:0 auto}.hmb button{display:flex;align-items:center;gap:14px;border:1.5px solid var(--pri);background:var(--card);color:var(--pri);border-radius:18px;padding:20px 22px;font-size:20px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.06)}.hmb button span{font-size:28px}.hmb button:active{background:var(--pri);color:#fff}.hmwm{display:flex;justify-content:center;margin:34px auto 10px;min-height:120px;pointer-events:none}.hmwm img{width:min(60vw,240px);height:auto;object-fit:contain;opacity:.14;filter:grayscale(.2)}.hmwm i{font-style:normal;font-size:20px;font-weight:700;color:var(--pri);opacity:.12;text-align:center}
 @media print{#vhome{display:none!important}}
+.hmb{grid-template-columns:1fr 1fr;gap:14px;max-width:420px;margin-top:8px}
+.hmb button{flex-direction:column;justify-content:center;gap:10px;aspect-ratio:1/1;border:0;border-radius:26px;padding:10px;color:#fff;box-shadow:0 8px 18px rgba(30,40,90,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.hmb button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
+.hmb button span{width:62px;height:62px;border-radius:50%;border:3px solid rgba(255,255,255,.9);display:grid;place-items:center;font-size:30px;line-height:1}
+.hmb button b{font-size:20px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.hmb button:active{transform:scale(.97);color:#fff;background-blend-mode:normal}
+#h1,#m1{background:linear-gradient(135deg,#2563eb,#0d9488)}
+#h2,#m2{background:linear-gradient(135deg,#e11d48,#f97316)}
+#h3,#m3{background:linear-gradient(135deg,#6d28d9,#c026d3)}
+#m0{background:linear-gradient(135deg,#334155,#4f46e5);padding:12px 14px!important;white-space:nowrap;font-size:15px}
+.mnav button{border:0!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.35);box-shadow:0 4px 10px rgba(30,40,90,.22);border-radius:14px;opacity:.78}
+.mnav button.on{opacity:1;outline:3px solid #fff;box-shadow:0 0 0 5px rgba(15,107,82,.55),0 6px 12px rgba(30,40,90,.3)}
+.mnav{gap:10px;padding:2px 4px}
+
 </style>
 </head>
 <body>
@@ -177,7 +191,7 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 <div id="app" class="hide">
 <header><div class="brand"><div class="logo lgslot">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p>কেবিন ও ওয়ার্ড ডেইলি শিট</p></div><div class="who"><b id="role">—</b><span><i class="dot" id="dot"></i><span id="sync">সংযোগ…</span></span><a id="out">বের হন</a></div></div></header>
 <main>
-<div id="vhome"><h2 class="hmt">হোম</h2><div class="hmb"><button id="h1"><span>🛏</span>কেবিন</button><button id="h2"><span>📝</span>ভর্তি</button><button id="h3"><span>📖</span>রেজি বই</button></div><div class="hmwm" id="hmwm"></div></div>
+<div id="vhome"><div class="hmb"><button id="h1"><span>🛏</span><b>কেবিন</b></button><button id="h2"><span>📝</span><b>ভর্তি</b></button><button id="h3"><span>📖</span><b>রেজি বই</b></button></div><div class="hmwm" id="hmwm"></div></div>
 <div class="mnav hide" id="mnav"><button id="m0">🏠 হোম</button><button id="m1">কেবিন</button><button id="m2">ভর্তি</button><button id="m3">রেজি বই</button></div>
 <div id="cv" class="hide">
 <div class="bar"><div class="date"><button class="ib" id="prev">‹</button><b id="dl"></b><button class="ib" id="next">›</button></div>
