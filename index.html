@@ -552,7 +552,7 @@ return""}
 function gtile(u,big){const r=rec(u.id),b=r.b.filter(x=>x.name),cl=r.s==="r"?"release":r.s==="v"?"vacant":"";let sub="";
 const a=occFor(u.id,r.s),oc=a?'<em'+(r.s==="o"?'':' class="m"')+'>'+esc(a.pname)+'</em>'+(occLine(a)?'<i>'+esc(occLine(a))+'</i>':''):"";
 if(r.s==="o")sub=oc;
-else{const bk=b.length?(big?b.map(x=>'<em>'+esc(x.name)+(x.ref?'<i>'+esc(x.ref)+'</i>':'')+'</em>').join(""):'<em>'+esc(b[0].name)+(b.length>1?' +'+bn(b.length-1):'')+'</em>'):'<i>বুকিং নেই</i>';sub=(r.s==="r"?oc:"")+bk}
+else{const bk=b.length?(big?b.map(x=>'<em>'+esc(x.name)+(x.ref?'<i>'+esc(x.ref)+'</i>':'')+'</em>').join(""):'<em>'+esc(b[0].name)+(b.length>1?' +'+bn(b.length-1):'')+'</em>'+(b[0].ref?'<i>'+esc(b[0].ref)+'</i>':'')):'<i>বুকিং নেই</i>';sub=(r.s==="r"?oc:"")+bk}
 return '<div class="gtl '+cl+(big?' big':'')+'"><div class="gn">'+u.lab+'</div><div class="gs2">'+SL[r.s]+'</div>'+sub+'</div>'}
 function glance(us){const cab=us.filter(u=>u.k==="c"),c={o:0,r:0,v:0};cab.forEach(u=>c[rec(u.id).s]++);
 let h='<div class="stats gs">'+[["মোট",cab.length],["ফাঁকা",c.v],["ভর্তি",c.o],["রিলিজ",c.r]].map(x=>'<div class="st"><b>'+bn(x[1])+'</b><span>'+x[0]+'</span></div>').join("")+'</div>';
