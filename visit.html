@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</title>
+<meta name="description" content="শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার, শেরপুর, বগুড়া — ডাক্তারের সময়সূচি, সিরিয়াল, সেবাসমূহ ও স্বাস্থ্য পরামর্শ।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f6;--card:#fff;--tx:#14231e;--mut:#5d6f68;--bd:#dbe4e0;--pri:#0f6b52;--priS:#e3f3ee;--acc:#e11d48;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1714;--card:#16231f;--tx:#e8f1ed;--mut:#93a79f;--bd:#27382f;--pri:#34c29a;--priS:#143328;--acc:#fb7185;--ok:#4ade80}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:15.5px;line-height:1.6}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:980px;margin:auto;padding:0 14px}
+header{background:linear-gradient(135deg,#0b5a44,#0f7a5c);color:#fff;padding:18px 0 22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:14px;background:#fff;color:#0f6b52;display:grid;place-items:center;font-size:30px;font-weight:700;flex:none;overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
+.brand h1{font-size:19px;line-height:1.3;margin:0}.brand p{margin:3px 0 0;font-size:13px;opacity:.9}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 18px;font-weight:700;background:var(--pri);color:#fff;text-decoration:none;font-size:15px}
+.btn.w{background:#fff;color:#0b5a44}.btn.o{background:none;border:1.5px solid var(--pri);color:var(--pri)}.btn.sm{padding:8px 13px;font-size:14px}
+nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--bd)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;text-decoration:none;padding:6px 14px;border-radius:99px;font-weight:600;color:var(--mut);font-size:14.5px}nav a:hover,nav a.on{background:var(--priS);color:var(--pri)}
+section{padding:26px 0 6px}
+h2{font-size:21px;margin:0 0 14px;display:flex;align-items:center;gap:8px}h2:before{content:"";width:5px;height:22px;border-radius:3px;background:var(--pri)}
+.about{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;white-space:pre-line}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.dc{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.dh{display:flex;gap:12px;align-items:center}
+.dp{width:76px;height:76px;border-radius:50%;background:var(--priS);color:var(--pri);display:grid;place-items:center;font-size:32px;font-weight:700;overflow:hidden;flex:none;border:3px solid var(--priS)}.dp img{width:100%;height:100%;object-fit:cover}
+.dh b{display:block;font-size:17px;line-height:1.3}.dh .ds{color:var(--pri);font-weight:600;font-size:14px}.dh small{display:block;color:var(--mut);font-size:13px}
+.today{display:inline-block;background:var(--ok);color:#fff;font-size:12px;padding:1px 9px;border-radius:99px;margin-left:6px;vertical-align:middle;font-weight:600}
+.sl{display:grid;gap:5px}.sl div{display:flex;justify-content:space-between;gap:8px;background:var(--priS);border-radius:9px;padding:5px 10px;font-size:13.5px}.sl div.t{outline:2px solid var(--ok)}.sl span:first-child{font-weight:600}
+.da{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.da .btn{flex:1;min-width:140px;padding:11px 8px;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:7px 15px;font-weight:600;font-size:14px}.chip:before{content:"✓ ";color:var(--pri)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--priS)}.pc .pb{padding:12px 14px 14px}.pc b{display:block;font-size:16.5px;line-height:1.4}.pc small{color:var(--mut);font-size:12.5px}.pc p{margin:6px 0 0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:6px}.post img{width:100%;max-height:420px;object-fit:cover}.post .pb{padding:16px 18px 22px}.post h1{font-size:23px;line-height:1.35;margin:0 0 6px}.post .tx{white-space:pre-line;margin-top:12px;font-size:16px}
+.ct{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;display:grid;gap:10px}.ct div{display:flex;gap:10px}.ct a{color:var(--pri);font-weight:600;text-decoration:none}
+.empty{color:var(--mut);padding:18px;text-align:center;background:var(--card);border:1px dashed var(--bd);border-radius:14px}
+footer{margin-top:34px;padding:20px 0 30px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--bd)}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:grid;place-items:center;padding:12px}.ovl.hide{display:none}
+.ovb{background:var(--card);border-radius:18px;padding:16px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.ovb h3{margin:0 0 2px;font-size:18px}.ovb .sub{color:var(--mut);font-size:13.5px;margin-bottom:8px}
+label{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:10px 0 4px}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--bg);color:var(--tx);font-size:15px}input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:-1px}
+.row2{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fe{color:var(--acc);font-size:13.5px;min-height:20px;margin-top:8px}
+.ok{text-align:center;padding:14px 6px}.ok .ic{font-size:46px}.ok p{color:var(--mut)}
+@media (min-width:700px){header{padding:28px 0 30px}.brand h1{font-size:24px}.logo{width:68px;height:68px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo" id="logo">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p id="addrTop">শেরপুর, বগুড়া</p></div></div>
+ <div class="cta" id="cta"></div>
+</div></header>
+<nav><div class="wrap"><a href="#doctors" class="on">ডাক্তার ও সিরিয়াল</a><a href="#services">সেবাসমূহ</a><a href="#blog">ব্লগ</a><a href="#contact">যোগাযোগ</a></div></nav>
+<main class="wrap" id="home">
+ <section id="about-s" style="display:none"><div class="about" id="about"></div></section>
+ <section id="doctors"><h2>ডাক্তার ও সিরিয়াল</h2><div id="dlist" class="dgrid"><div class="empty">লোড হচ্ছে…</div></div></section>
+ <section id="services"><h2>সেবাসমূহ</h2><div id="slist" class="chips"></div></section>
+ <section id="blog"><h2>ব্লগ ও স্বাস্থ্য পরামর্শ</h2><div id="plist" class="pgrid"><div class="empty">লোড হচ্ছে…</div></div></section>
+ <section id="contact"><h2>যোগাযোগ</h2><div class="ct" id="ct"></div></section>
+</main>
+<main class="wrap" id="postv" style="display:none"><section><a class="btn o sm" href="#blog">← সব পোস্ট</a><div id="pv"></div></section></main>
+<footer><div class="wrap">© শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</div></footer>
+
+<div class="ovl hide" id="bov"><div class="ovb">
+ <div id="bform">
+  <h3>অনলাইনে সিরিয়ালের অনুরোধ</h3><div class="sub" id="bdoc"></div>
+  <label>তারিখ</label><select id="bdate"></select>
+  <label>রোগীর নাম *</label><input id="bname" maxlength="80" autocomplete="name">
+  <div class="row2"><div><label>মোবাইল নম্বর *</label><input id="bmob" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="01XXXXXXXXX"></div><div><label>বয়স</label><input id="bage" maxlength="10" inputmode="numeric"></div></div>
+  <label>ঠিকানা</label><input id="badr" maxlength="200" autocomplete="street-address" placeholder="গ্রাম/এলাকা, উপজেলা">
+  <label>সমস্যা বা মন্তব্য (ঐচ্ছিক)</label><textarea id="bnote" rows="2" maxlength="300"></textarea>
+  <input class="hp" id="bhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="fe" id="berr"></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bsend" style="flex:1">অনুরোধ পাঠান</button><button class="btn o" id="bcancel" type="button">বাতিল</button></div>
+  <div class="sub" style="margin-top:10px">এটি সিরিয়ালের অনুরোধ মাত্র। আমরা ফোন করে নিশ্চিত করব।</div>
+ </div>
+ <div id="bok" class="ok" style="display:none"><div class="ic">✅</div><h3>অনুরোধ পাঠানো হয়েছে</h3><p>আপনার সিরিয়ালের অনুরোধ আমরা পেয়েছি। শীঘ্রই আপনার মোবাইলে ফোন করে নিশ্চিত করা হবে।</p><button class="btn" id="bclose">ঠিক আছে</button></div>
+</div></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBMd3w3p6U0TiQ9SGFZw-dw-mvuDbgOA_Q",authDomain:"shah-sultan-cabin.firebaseapp.com",projectId:"shah-sultan-cabin",storageBucket:"shah-sultan-cabin.firebasestorage.app",messagingSenderId:"1019127040495",appId:"1:1019127040495:web:d581f1f4f9cef9930cce1a"};
+const db=getFirestore(initializeApp(firebaseConfig));
+const $=i=>document.getElementById(i);
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const en=s=>String(s).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DN=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"],DORD=[6,0,1,2,3,4,5];
+const tb=t=>{const p=(t||"0:0").split(":").map(Number),h=p[0],per=h<4?"রাত":h<12?"সকাল":h<16?"দুপুর":h<18?"বিকাল":h<20?"সন্ধ্যা":"রাত";return per+" "+bn(h%12||12)+":"+bn(String(p[1]).padStart(2,"0"))};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const img=u=>typeof u==="string"&&u.indexOf("data:image/")===0?u:"";
+const tel=n=>String(n).replace(/[^\d+]/g,"");
+let INFO={},DOCS=[],POSTS=[],loaded=false;
+
+async function load(){
+ try{const b=await getDoc(doc(db,"public","branding"));const l=b.exists()?img(b.data().logo):"";if(l)$("logo").innerHTML='<img alt="" src="'+l+'">'}catch(e){}
+ try{const i=await getDoc(doc(db,"public","info"));INFO=i.exists()?i.data():{}}catch(e){}
+ let fail=false;
+ try{DOCS=(await getDocs(collection(db,"doctors"))).docs.map(d=>Object.assign({id:d.id},d.data())).filter(d=>d.active!==false).sort((a,b)=>(a.order||999)-(b.order||999)||(a.createdAt||0)-(b.createdAt||0))}catch(e){fail=true}
+ try{POSTS=(await getDocs(collection(db,"posts"))).docs.map(d=>Object.assign({id:d.id},d.data())).filter(p=>p.pub!==false).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))}catch(e){fail=true}
+ loaded=true;draw(fail);route()}
+function phone(d){return (d&&d.phone)||(INFO.phones&&INFO.phones[0])||""}
+function draw(fail){
+ if(INFO.address)$("addrTop").textContent=INFO.address;
+ const ph=INFO.phones&&INFO.phones[0];
+ $("cta").innerHTML=(ph?'<a class="btn w" href="tel:'+esc(tel(ph))+'">📞 কল করুন '+esc(ph)+'</a>':'')+'<a class="btn w" href="#doctors" style="background:rgba(255,255,255,.18);color:#fff">🩺 ডাক্তারের সময়সূচি</a>';
+ if(INFO.about){$("about-s").style.display="";$("about").textContent=INFO.about}
+ const td=new Date().getDay();
+ $("dlist").innerHTML=DOCS.length?DOCS.map(d=>{const sl=(d.slots||[]).slice().sort((a,b)=>DORD.indexOf(a.d)-DORD.indexOf(b.d)),sit=sl.some(s=>s.d===td),p=img(d.photo),dp=phone(d);
+  return '<div class="dc"><div class="dh"><div class="dp">'+(p?'<img alt="" src="'+p+'">':esc((d.name||"?").trim().charAt(0)))+'</div><div><b>'+esc(d.name)+(sit?'<span class="today">আজ বসছেন</span>':'')+'</b>'+(d.desig?'<div class="ds">'+esc(d.desig)+'</div>':'')+(d.degree?'<small>'+esc(d.degree)+'</small>':'')+'</div></div>'
+  +'<div class="sl">'+(sl.length?sl.map(s=>'<div class="'+(s.d===td?"t":"")+'"><span>'+DN[s.d]+'</span><span>'+tb(s.f)+' – '+tb(s.t)+'</span></div>').join(""):'<div><span>সময়সূচির জন্য ফোন করুন</span></div>')+'</div>'
+  +'<div class="da">'+(dp?'<a class="btn" href="tel:'+esc(tel(dp))+'">📞 কল করে সিরিয়াল</a>':'')+'<button class="btn o" data-book="'+esc(d.id)+'">📝 অনলাইনে সিরিয়াল</button></div></div>'}).join(""):'<div class="empty">'+(fail?"তথ্য লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।":"ডাক্তারের তালিকা শীঘ্রই যোগ করা হবে।")+'</div>';
+ $("slist").innerHTML=(INFO.services||[]).length?INFO.services.map(s=>'<span class="chip">'+esc(s)+'</span>').join(""):'<div class="empty" style="width:100%">সেবার তালিকা শীঘ্রই যোগ করা হবে।</div>';
+ $("plist").innerHTML=POSTS.length?POSTS.map(p=>'<a class="pc" href="#post-'+esc(p.id)+'">'+(img(p.image)?'<img alt="" loading="lazy" src="'+img(p.image)+'">':'')+'<div class="pb"><b>'+esc(p.title)+'</b><small>'+esc(p.date?new Date(p.date+"T00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"}):"")+'</small><p>'+esc((p.body||"").slice(0,200))+'</p></div></a>').join(""):'<div class="empty">'+(fail?"তথ্য লোড করা যাচ্ছে না।":"এখনো কোনো পোস্ট নেই।")+'</div>';
+ let c="";
+ if(INFO.address)c+='<div><span>📍</span><span>'+esc(INFO.address)+(INFO.map&&/^https?:\/\//.test(INFO.map)?' — <a target="_blank" rel="noopener" href="'+esc(INFO.map)+'">ম্যাপে দেখুন</a>':'')+'</span></div>';
+ (INFO.phones||[]).forEach(p=>{c+='<div><span>📞</span><a href="tel:'+esc(tel(p))+'">'+esc(p)+'</a></div>'});
+ if(INFO.email)c+='<div><span>✉️</span><a href="mailto:'+esc(INFO.email)+'">'+esc(INFO.email)+'</a></div>';
+ if(INFO.hours)c+='<div><span>🕒</span><span>'+esc(INFO.hours)+'</span></div>';
+ $("ct").innerHTML=c||'<div><span>যোগাযোগের তথ্য শীঘ্রই যোগ করা হবে।</span></div>'}
+function route(){const h=location.hash,m=h.match(/^#post-(.+)$/);
+ if(m){const p=POSTS.find(x=>x.id===m[1]);$("home").style.display="none";$("postv").style.display="";window.scrollTo(0,0);
+  $("pv").innerHTML=p?'<article class="post">'+(img(p.image)?'<img alt="" src="'+img(p.image)+'">':'')+'<div class="pb"><h1>'+esc(p.title)+'</h1><small style="color:var(--mut)">'+esc(p.date?new Date(p.date+"T00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"}):"")+'</small><div class="tx">'+esc(p.body)+'</div></div></article>':'<div class="empty" style="margin-top:12px">'+(loaded?"পোস্টটি পাওয়া যায়নি।":"লোড হচ্ছে…")+'</div>';
+  document.title=(p?p.title+" — ":"")+"শাহ সুলতান হসপিটাল"}
+ else{$("home").style.display="";$("postv").style.display="none";document.title="শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার";if(h&&h.length>1&&document.querySelector(h)){const el=document.querySelector(h);setTimeout(()=>el.scrollIntoView(),30)}}}
+window.addEventListener("hashchange",route);
+// nav highlight
+const secs=["doctors","services","blog","contact"];
+window.addEventListener("scroll",()=>{let cur="doctors";secs.forEach(i=>{const e=$(i);if(e&&e.getBoundingClientRect().top<120)cur=i});document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
+// booking
+let bd=null;
+$("dlist").addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;openBook(b.dataset.book)});
+function openBook(id){bd=DOCS.find(x=>x.id===id);if(!bd)return;$("bdoc").textContent=bd.name+(bd.desig?" — "+bd.desig:"");
+ const sl=bd.slots||[],opts=[];const now=new Date();
+ for(let i=0;i<30&&opts.length<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),s=sl.find(x=>x.d===d.getDay());if(sl.length&&!s)continue;
+  opts.push('<option value="'+ymd(d)+'">'+(i===0?"আজ — ":i===1?"আগামীকাল — ":"")+d.toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"})+(s?" ("+tb(s.f)+" – "+tb(s.t)+")":"")+'</option>')}
+ $("bdate").innerHTML=opts.join("");$("berr").textContent="";$("bform").style.display="";$("bok").style.display="none";$("bsend").disabled=false;$("bov").className="ovl"}
+$("bcancel").onclick=$("bclose").onclick=()=>{$("bov").className="ovl hide"};
+$("bov").addEventListener("click",e=>{if(e.target===$("bov"))$("bov").className="ovl hide"});
+$("bsend").onclick=async()=>{const er=$("berr");er.textContent="";if($("bhp").value)return;
+ const name=$("bname").value.trim(),mob=en($("bmob").value).replace(/[\s-]/g,""),age=en($("bage").value).trim();
+ if(name.length<2){er.textContent="রোগীর নাম লিখুন";return}
+ if(!/^(\+?88)?01[3-9]\d{8}$/.test(mob)){er.textContent="সঠিক মোবাইল নম্বর দিন (যেমন 01712345678)";return}
+ let last=0;try{last=+localStorage.getItem("vb_last")||0}catch(x){}
+ if(Date.now()-last<60000){er.textContent="একটু অপেক্ষা করে আবার চেষ্টা করুন";return}
+ if(!bd)return;$("bsend").disabled=true;
+ const data={doctorId:bd.id.slice(0,40),doctorName:String(bd.name||"").slice(0,100),pname:name.slice(0,80),age:age.slice(0,10),mobile:mob.slice(0,20),address:$("badr").value.trim().slice(0,200),note:$("bnote").value.trim().slice(0,300),date:$("bdate").value||"",status:"new",createdAt:Date.now()};
+ try{await setDoc(doc(collection(db,"bookings")),data);try{localStorage.setItem("vb_last",String(Date.now()))}catch(x){}
+  $("bform").style.display="none";$("bok").style.display="";["bname","bmob","bage","badr","bnote"].forEach(i=>$(i).value="")}
+ catch(e){er.textContent="পাঠানো যায়নি। ইন্টারনেট দেখুন বা সরাসরি ফোন করুন।";$("bsend").disabled=false}};
+load();
+</script>
+</body>
+</html>
