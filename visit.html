@@ -36,7 +36,7 @@ h2{font-size:21px;margin:0 0 14px;display:flex;align-items:center;gap:8px;color:
 .dph{position:relative;flex:0 0 38%;min-height:230px;background:linear-gradient(135deg,#ffd9c7,#ffb592);display:grid;place-items:center;color:#fff;font-size:64px;font-weight:700;overflow:hidden}.dph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .dph .today{position:absolute;left:8px;top:8px;margin:0;font-size:11px;padding:2px 8px}
 .dbd{flex:1;min-width:0;padding:11px 12px 12px;display:flex;flex-direction:column;gap:7px;justify-content:center}
-.dbd b{display:block;font-size:16.5px;line-height:1.3;color:var(--navy)}.dbd .ds{color:var(--pri);font-weight:700;font-size:13px;line-height:1.35}.dbd small{display:block;color:var(--mut);font-size:11.5px;line-height:1.4;margin-top:2px}
+.dbd b{display:block;font-size:16.5px;line-height:1.3;color:var(--navy)}.dbd .ds{color:var(--pri);font-weight:700;font-size:13px;line-height:1.35}.dbd small{display:block;color:var(--mut);font-size:11.5px;line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .today{display:inline-block;background:var(--ok);color:#fff;font-size:12px;padding:2px 10px;border-radius:99px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .sl{display:grid;gap:4px}.sl div{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px;background:var(--priS);border-radius:8px;padding:4px 8px;font-size:12px;line-height:1.4}.sl div.t{outline:2px solid var(--ok)}.sl span:first-child{font-weight:600}
 .da{display:grid;gap:6px;margin-top:2px}.da .btn{width:100%;padding:9px 6px;font-size:13px;border-radius:10px;box-shadow:none}
@@ -69,7 +69,7 @@ nav a{color:var(--navy);opacity:.75}nav a.on{opacity:1}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 .cat{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--navy);border-radius:99px;padding:7px 15px;font-weight:700;font-size:14px}.cat.on{background:var(--pri);border-color:var(--pri);color:#fff}.cat small{opacity:.7;font-weight:600;margin-left:3px}
 .dl{display:grid;gap:14px;max-width:880px;margin:0 auto}
-.dl .dc{position:relative;left:auto;top:auto;margin:0;width:auto;transform:none!important;opacity:1!important;cursor:default}
+.dl .dc{height:auto!important;position:relative;left:auto;top:auto;margin:0;width:auto;transform:none!important;opacity:1!important;cursor:default}
 .pl{display:grid;gap:12px;max-width:880px}
 .pr2{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;text-decoration:none}
 .pr2 .th{flex:0 0 min(34%,240px);min-height:110px;background:var(--priS);display:grid;place-items:center;font-size:30px;position:relative}.pr2 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -164,10 +164,10 @@ window.addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const c=e.target.closest(".cat");if(!c)return;catSel=c.dataset.c;document.querySelectorAll("#cats .cat").forEach(x=>x.classList.toggle("on",x.dataset.c===catSel));$("dl").innerHTML=dlist()});
 // ---- ডাক্তারের ক্যারোসেল
 let cur=0,cfT=null,cfN=0;
-function cfLayout(){const t=$("cft");if(!t)return;const cs=[...t.children],n=cs.length,half=Math.floor(n/2),W=cs[0]?cs[0].offsetWidth:300;let h=0;
+function cfLayout(){const t=$("cft");if(!t)return;const cs=[...t.children],n=cs.length,half=Math.floor(n/2),W=cs[0]?cs[0].offsetWidth:300;let h=0;cs.forEach(c=>{c.style.height=""});cs.forEach(c=>{h=Math.max(h,c.offsetHeight)});cs.forEach(c=>{c.style.height=h+"px"});
  cs.forEach((c,i)=>{let o=((i-cur+n+half)%n)-half;if(n%2===0&&o===-half)o=half;const a=Math.abs(o),vis=a<=2;
   c.style.transform=n===1?"none":"translateX("+(o*W*(W<500?0.93:0.64))+"px) scale("+(1-a*0.12)+")";c.style.zIndex=10-a;c.style.opacity=vis?(a===0?1:a===1?.88:.55):0;c.style.pointerEvents=vis?"":"none";c.classList.toggle("side",o!==0);
-  if(o===0){c.removeAttribute("aria-hidden")}else c.setAttribute("aria-hidden","true");h=Math.max(h,c.offsetHeight)});
+  if(o===0){c.removeAttribute("aria-hidden")}else c.setAttribute("aria-hidden","true");});
  t.style.height=(h+10)+"px"
  document.querySelectorAll("#dots button").forEach((d,i)=>d.classList.toggle("on",i===cur))}
 function cfGo(i){cfN=DOCS.length;cur=(i+cfN)%cfN;cfLayout();cfAuto()}
