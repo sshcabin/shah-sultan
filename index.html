@@ -491,16 +491,18 @@ function bkPrint(kind){const did=$("bkdoc").value;if(!did){alert("আগে উ�
 const dt=$("bkdate").value,dd=DOC.find(x=>x.id===did),dname=dd?dd.name:(BK.find(x=>x.doctorId===did)||{}).doctorName||"";
 let L=BK.filter(b=>b.doctorId===did&&(!dt||b.date===dt));if(kind==="done")L=L.filter(b=>b.status==="done");
 if(!L.length){alert(kind==="done"?"এই বাছাইয়ে কোনো সম্পন্ন বুকিং নেই":"এই বাছাইয়ে কোনো বুকিং নেই");return}
+if(kind==="done"){const gs={};L.forEach(b=>{if(!b.serial){(gs[b.date||""]=gs[b.date||""]||[]).push(b)}});
+ Object.keys(gs).forEach(t=>{let m=docRes(did);BK.forEach(x=>{if(x.status==="done"&&x.doctorId===did&&(x.date||"")===t&&(x.serial||0)>m)m=x.serial});
+  gs[t].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).forEach(b=>{m++;b.serial=m;setDoc(doc(db,"bookings",b.id),{serial:m},{merge:true}).catch(()=>{})})})}
 const dates=[...new Set(L.map(b=>b.date||""))].sort();let h="";
 dates.forEach(t=>{const G=L.filter(b=>(b.date||"")===t);
  h+='<div class="pg"><h2>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h2><h3>'+(kind==="done"?"অ্যাপয়েন্টমেন্ট সিরিয়াল তালিকা":"সকল অনলাইন বুকিংয়ের তালিকা")+'</h3><div class="meta"><span><b>'+esc(dname)+'</b>'+(dd&&dd.desig?' — '+esc(dd.desig):'')+'</span><span>'+esc(dlong(t))+'</span></div>';
  if(kind==="done"){const res=docRes(did),mx=Math.max(res,...G.map(b=>b.serial||0)),by={};G.forEach(b=>{if(b.serial)by[b.serial]=b});
   h+='<table><thead><tr><th>সিরিয়াল</th><th>রোগীর নাম</th><th>বয়স</th><th>মোবাইল</th><th>ঠিকানা</th><th>নোট</th></tr></thead><tbody>';
   for(let n=1;n<=mx;n++){const b=by[n];h+=b?'<tr><td class="n">'+n+'</td><td>'+esc(b.pname)+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(b.note||"")+'</td></tr>':'<tr class="'+(n<=res?"rv":"gp")+'"><td class="n">'+n+'</td><td></td><td></td><td></td><td></td><td></td></tr>'}
-  G.filter(b=>b.status==="done"&&!b.serial).forEach(b=>{h+='<tr><td class="n">—</td><td>'+esc(b.pname)+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(b.note||"")+'</td></tr>'});
   h+='</tbody></table>'}
  else{const S=G.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-  h+='<table><thead><tr><th>ক্রম</th><th>অবস্থা</th><th>সিরিয়াল</th><th>রোগীর নাম</th><th>বয়স</th><th>মোবাইল</th><th>ঠিকানা</th><th>বুকিংয়ের সময়</th></tr></thead><tbody>'+S.map((b,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+esc(BS[b.status]||b.status)+'</td><td class="n">'+(b.status==="done"&&b.serial?b.serial:"")+'</td><td>'+esc(b.pname)+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(new Date(b.createdAt||0).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:true}))+'</td></tr>').join("")+'</tbody></table>'}
+  h+='<table><thead><tr><th>ক্রম</th><th>অবস্থা</th><th>সিরিয়াল</th><th>রোগীর নাম</th><th>বয়স</th><th>মোবাইল</th><th>ঠিকানা</th><th>বুকিংয়ের সময়</th></tr></thead><tbody>'+Array.from({length:docRes(did)},(_,k)=>'<tr class="rv"><td class="n">'+(k+1)+'</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>').join("")+S.map((b,i)=>'<tr><td class="n">'+(docRes(did)+i+1)+'</td><td>'+esc(BS[b.status]||b.status)+'</td><td class="n">'+(b.status==="done"&&b.serial?b.serial:"")+'</td><td>'+esc(b.pname)+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(new Date(b.createdAt||0).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:true}))+'</td></tr>').join("")+'</tbody></table>'}
  h+='</div>'});
 $("bkps").innerHTML=h;setTimeout(()=>window.print(),80)}
 $("bkpd").onclick=()=>bkPrint("done");$("bkpa").onclick=()=>bkPrint("all");
