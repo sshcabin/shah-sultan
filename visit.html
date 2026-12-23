@@ -105,10 +105,11 @@ nav a{color:var(--navy);opacity:.75}nav a.on{opacity:1}
 .pr3 p{margin:0;padding:10px 14px 13px;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .post img{aspect-ratio:16/9;max-height:none!important;height:auto}
 @media (min-width:700px){.pl{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.pl{grid-template-columns:1fr 1fr 1fr}.pr3 .pov b{font-size:17px}}
+.hr{display:flex;align-items:center;gap:8px;flex:none}.lgb{border:1.5px solid var(--pri);background:var(--card);color:var(--pri);font:inherit;font-weight:700;font-size:13px;padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}.lgb:active{background:var(--priS)}
 </style>
 </head>
 <body>
-<header><div class="wrap hd"><a class="brand" href="#/" style="text-decoration:none;color:inherit"><div class="logo" id="logo">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p id="addrTop">শেরপুর, বগুড়া</p></div></a><a class="hcall hide" id="hcall" href="#">📞</a></div></header>
+<header><div class="wrap hd"><a class="brand" href="#/" style="text-decoration:none;color:inherit"><div class="logo" id="logo">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p id="addrTop">শেরপুর, বগুড়া</p></div></a><div class="hr"><button class="lgb" id="lg" type="button" aria-label="Language">EN</button><a class="hcall hide" id="hcall" href="#">📞</a></div></div></header>
 <nav><div class="wrap" id="nav"><a href="#/" data-r="home">হোম</a><a href="#/doctors" data-r="doctors">ডাক্তার অ্যাপয়েন্টমেন্ট</a><a href="#/services" data-r="services">সেবাসমূহ</a><a href="#/about" data-r="about">আমাদের সম্পর্কে</a><a href="#/contact" data-r="contact">যোগাযোগ</a></div></nav>
 <main class="wrap pg" id="app"><div class="empty">লোড হচ্ছে…</div></main>
 <footer><div class="wrap">© শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</div></footer>
@@ -134,11 +135,23 @@ import {getFirestore,doc,collection,getDoc,getDocs,setDoc} from "https://www.gst
 const firebaseConfig={apiKey:"AIzaSyBMd3w3p6U0TiQ9SGFZw-dw-mvuDbgOA_Q",authDomain:"shah-sultan-cabin.firebaseapp.com",projectId:"shah-sultan-cabin",storageBucket:"shah-sultan-cabin.firebasestorage.app",messagingSenderId:"1019127040495",appId:"1:1019127040495:web:d581f1f4f9cef9930cce1a"};
 const db=getFirestore(initializeApp(firebaseConfig));
 const $=i=>document.getElementById(i);
-const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+let LANG="bn";try{LANG=localStorage.getItem("vl")==="en"?"en":"bn"}catch(e){}
+const TR={"শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার":"Shah Sultan Hospital & Diagnostic Center","শাহ সুলতান হসপিটাল":"Shah Sultan Hospital","© শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার":"© Shah Sultan Hospital & Diagnostic Center","শেরপুর, বগুড়া":"Sherpur, Bogura",
+"হোম":"Home","ডাক্তার অ্যাপয়েন্টমেন্ট":"Doctor Appointment","সেবাসমূহ":"Services","আমাদের সম্পর্কে":"About Us","যোগাযোগ":"Contact",
+"অনলাইনে সিরিয়ালের অনুরোধ":"Online Appointment Request","তারিখ":"Date","রোগীর নাম *":"Patient Name *","মোবাইল নম্বর *":"Mobile Number *","বয়স":"Age","ঠিকানা":"Address","সমস্যা বা মন্তব্য (ঐচ্ছিক)":"Problem or comment (optional)","অনুরোধ পাঠান":"Send Request","বাতিল":"Cancel","এটি সিরিয়ালের অনুরোধ মাত্র। আমরা ফোন করে নিশ্চিত করব।":"This is only an appointment request. We will call you to confirm.","অনুরোধ পাঠানো হয়েছে":"Request Sent","আপনার সিরিয়ালের অনুরোধ আমরা পেয়েছি। শীঘ্রই আপনার মোবাইলে ফোন করে নিশ্চিত করা হবে।":"We have received your appointment request. We will call your mobile soon to confirm.","ঠিক আছে":"OK","লোড হচ্ছে…":"Loading…",
+"আজ বসছেন":"Available today","সময়সূচির জন্য ফোন করুন":"Call for schedule","📞 কল করে সিরিয়াল":"📞 Call to Book","📝 অনলাইনে সিরিয়াল":"📝 Book Online","📞 কল":"📞 Call"," করে সিরিয়াল":" to Book","📝 ":"📝 ","অনলাইনে ":"Online ","সিরিয়াল":"Booking","আরও ":"+","টি সময়...":" more times...",
+"তথ্য লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।":"Could not load data. Please try again shortly.","ডাক্তারের তালিকা শীঘ্রই যোগ করা হবে।":"The doctor list will be added soon.",
+"আমাদের ডাক্তারগণ":"Our Doctors","সব ডাক্তার ›":"All Doctors ›","আগের":"Previous","পরের":"Next","ব্লগ ও স্বাস্থ্য পরামর্শ":"Blog & Health Tips","এখনো কোনো পোস্ট নেই।":"No posts yet.","সব":"All","অন্যান্য":"Others",
+"সেবার তালিকা শীঘ্রই যোগ করা হবে।":"The list of services will be added soon.","আমাদের সম্পর্কে তথ্য শীঘ্রই যোগ করা হবে।":"About information will be added soon.",
+"ফোন":"Phone","ইমেইল":"Email","সেবার সময়":"Service Hours","ম্যাপ":"Map","কল":"Call","মেইল":"Mail","যোগাযোগের তথ্য শীঘ্রই যোগ করা হবে।":"Contact information will be added soon.","← হোম":"← Home","পোস্টটি পাওয়া যায়নি।":"Post not found.",
+"ডাক্তার অ্যাপয়েন্টমেন্ট — ":"Doctor Appointment — ","সেবাসমূহ — ":"Services — ","আমাদের সম্পর্কে — ":"About Us — ","যোগাযোগ — ":"Contact — ","আজ — ":"Today — ","আগামীকাল — ":"Tomorrow — ",
+"রোগীর নাম লিখুন":"Please enter the patient name","সঠিক মোবাইল নম্বর দিন (যেমন 01712345678)":"Enter a valid mobile number (e.g. 01712345678)","একটু অপেক্ষা করে আবার চেষ্টা করুন":"Please wait a moment and try again","পাঠানো যায়নি। ইন্টারনেট দেখুন বা সরাসরি ফোন করুন।":"Could not send. Check your internet or call us directly.","গ্রাম/এলাকা, উপজেলা":"Village/Area, Upazila"};
+const t=k=>LANG==="en"&&TR[k]?TR[k]:k;
+const bn=n=>LANG==="en"?String(n):String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const en=s=>String(s).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const DN=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"],DORD=[6,0,1,2,3,4,5];
-const tb=t=>{const p=(t||"0:0").split(":").map(Number),h=p[0],per=h<4?"রাত":h<12?"সকাল":h<16?"দুপুর":h<18?"বিকাল":h<20?"সন্ধ্যা":"রাত";return per+" "+bn(h%12||12)+":"+bn(String(p[1]).padStart(2,"0"))};
+const DNB=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"],DNE=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],DORD=[6,0,1,2,3,4,5];const dn=i=>LANG==="en"?DNE[i]:DNB[i];
+const tb=t=>{if(LANG==="en"){const q=(t||"0:0").split(":").map(Number);return (q[0]%12||12)+":"+String(q[1]).padStart(2,"0")+" "+(q[0]<12?"AM":"PM")}const p=(t||"0:0").split(":").map(Number),h=p[0],per=h<4?"রাত":h<12?"সকাল":h<16?"দুপুর":h<18?"বিকাল":h<20?"সন্ধ্যা":"রাত";return per+" "+bn(h%12||12)+":"+bn(String(p[1]).padStart(2,"0"))};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const img=u=>typeof u==="string"&&u.indexOf("data:image/")===0?u:"";
 const tel=n=>String(n).replace(/[^\d+]/g,"");
@@ -155,42 +168,42 @@ async function load(){
  route()}
 let LOGO="",fail=false,catSel="";
 const phone=d=>(d&&d.phone)||(INFO.phones&&INFO.phones[0])||"";
-const catOf=d=>((d.cat||d.desig||"অন্যান্য")+"").trim();
-const dfmt=d=>d?new Date(d+"T00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"}):"";
+const catOf=d=>((d.cat||d.desig||t("অন্যান্য"))+"").trim();
+const dfmt=d=>d?new Date(d+"T00:00").toLocaleDateString(LANG==="en"?"en-GB":"bn-BD",{day:"numeric",month:"long",year:"numeric"}):"";
 function card(d){const td=new Date().getDay(),sl=(d.slots||[]).slice().sort((a,b)=>DORD.indexOf(a.d)-DORD.indexOf(b.d)),sit=sl.some(s=>s.d===td),p=img(d.photo),dp=phone(d);
- return '<div class="dc" data-id="'+esc(d.id)+'"><div class="dph">'+(p?'<img alt="" src="'+p+'">':esc((d.name||"?").trim().charAt(0)))+(sit?'<span class="today">আজ বসছেন</span>':'')+'</div><div class="dbd"><div><b>'+esc(d.name)+'</b>'+(d.desig?'<div class="ds">'+esc(d.desig)+'</div>':'')+(d.degree?'<small>'+esc(d.degree)+'</small>':'')+'</div>'
- +'<div class="sl">'+(sl.length?sl.map(s=>'<div class="'+(s.d===td?"t":"")+'"><span>'+DN[s.d]+'</span><span>'+tb(s.f)+' – '+tb(s.t)+'</span></div>').join(""):'<div><span>সময়সূচির জন্য ফোন করুন</span></div>')+'</div>'
- +'<div class="da">'+(dp?'<a class="btn" href="tel:'+esc(tel(dp))+'">📞 কল করে সিরিয়াল</a>':'')+'<button class="btn o" data-book="'+esc(d.id)+'">📝 অনলাইনে সিরিয়াল</button></div></div></div>'}
-const emptyD=()=>'<div class="empty">'+(fail?"তথ্য লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।":"ডাক্তারের তালিকা শীঘ্রই যোগ করা হবে।")+'</div>';
+ return '<div class="dc" data-id="'+esc(d.id)+'"><div class="dph">'+(p?'<img alt="" src="'+p+'">':esc((d.name||"?").trim().charAt(0)))+(sit?'<span class="today">'+t("আজ বসছেন")+'</span>':'')+'</div><div class="dbd"><div><b>'+esc(d.name)+'</b>'+(d.desig?'<div class="ds">'+esc(d.desig)+'</div>':'')+(d.degree?'<small>'+esc(d.degree)+'</small>':'')+'</div>'
+ +'<div class="sl">'+(sl.length?sl.map(s=>'<div class="'+(s.d===td?"t":"")+'"><span>'+dn(s.d)+'</span><span>'+tb(s.f)+' – '+tb(s.t)+'</span></div>').join(""):'<div><span>'+t("সময়সূচির জন্য ফোন করুন")+'</span></div>')+'</div>'
+ +'<div class="da">'+(dp?'<a class="btn" href="tel:'+esc(tel(dp))+'">'+t("📞 কল করে সিরিয়াল")+'</a>':'')+'<button class="btn o" data-book="'+esc(d.id)+'">'+t("📝 অনলাইনে সিরিয়াল")+'</button></div></div></div>'}
+const emptyD=()=>'<div class="empty">'+(fail?t("তথ্য লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।"):t("ডাক্তারের তালিকা শীঘ্রই যোগ করা হবে।"))+'</div>';
 function postRow(p){const im=img(p.image);return '<a class="pr3" href="#/post/'+esc(p.id)+'"><div class="pim">'+(im?'<img alt="" loading="lazy" src="'+im+'">':'<span>📰</span>')+'<div class="pov"><b>'+esc(p.title)+'</b><small>'+esc(dfmt(p.date))+'</small></div></div><p>'+esc((p.body||"").slice(0,140))+'</p></a>'}
-const SD=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
+const SDB=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"],SDE=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const sd=i=>LANG==="en"?SDE[i]:SDB[i];
 function cardS(d){const td=new Date().getDay(),sl=(d.slots||[]).slice().sort((a,b)=>DORD.indexOf(a.d)-DORD.indexOf(b.d)),sit=sl.some(s=>s.d===td),p=img(d.photo),dp=phone(d),m=new Map();
- sl.forEach(s=>{const k=tb(s.f)+" – "+tb(s.t);if(!m.has(k))m.set(k,[]);m.get(k).push(SD[s.d])});const g=[...m];
- return '<div class="dc" data-id="'+esc(d.id)+'"><div class="dph">'+(p?'<img alt="" src="'+p+'">':esc((d.name||"?").trim().charAt(0)))+(sit?'<span class="today">আজ বসছেন</span>':'')+'</div><div class="dbd"><b>'+esc(d.name)+'</b>'+(d.desig?'<div class="ds">'+esc(d.desig)+'</div>':'')+(d.degree?'<small>'+esc(d.degree)+'</small>':'')
- +'<div class="sg">'+(g.length?g.slice(0,2).map(x=>'<div><span>'+x[1].join(", ")+'</span><span>'+x[0]+'</span></div>').join("")+(g.length>2?'<em>আরও '+bn(g.length-2)+'টি সময়...</em>':''):'<div><span>সময়সূচির জন্য ফোন করুন</span></div>')+'</div>'
- +'<div class="da'+(dp?'':' one')+'">'+(dp?'<a class="btn" href="tel:'+esc(tel(dp))+'">📞 কল<span class="lx"> করে সিরিয়াল</span></a>':'')+'<button class="btn o" data-book="'+esc(d.id)+'">📝 <span class="lx">অনলাইনে </span>সিরিয়াল</button></div></div></div>'}
-function pHome(){let h='<div class="sh"><h2>আমাদের ডাক্তারগণ</h2>'+(DOCS.length?'<a href="#/doctors">সব ডাক্তার ›</a>':'')+'</div>';
- if(DOCS.length){h+='<div class="cf" id="cf"><div class="cft" id="cft">'+DOCS.map(cardS).join("")+'</div>'+(DOCS.length>1?'<button class="cfa l" id="cfl" aria-label="আগের">‹</button><button class="cfa r" id="cfr" aria-label="পরের">›</button>':'')+'</div>'+(DOCS.length>1?'<div class="dots" id="dots">'+DOCS.map((_,i)=>'<button data-i="'+i+'" aria-label="'+(i+1)+'"></button>').join("")+'</div>':'')}
+ sl.forEach(s=>{const k=tb(s.f)+" – "+tb(s.t);if(!m.has(k))m.set(k,[]);m.get(k).push(sd(s.d))});const g=[...m];
+ return '<div class="dc" data-id="'+esc(d.id)+'"><div class="dph">'+(p?'<img alt="" src="'+p+'">':esc((d.name||"?").trim().charAt(0)))+(sit?'<span class="today">'+t("আজ বসছেন")+'</span>':'')+'</div><div class="dbd"><b>'+esc(d.name)+'</b>'+(d.desig?'<div class="ds">'+esc(d.desig)+'</div>':'')+(d.degree?'<small>'+esc(d.degree)+'</small>':'')
+ +'<div class="sg">'+(g.length?g.slice(0,2).map(x=>'<div><span>'+x[1].join(", ")+'</span><span>'+x[0]+'</span></div>').join("")+(g.length>2?'<em>'+t("আরও ")+bn(g.length-2)+t("টি সময়...")+'</em>':''):'<div><span>'+t("সময়সূচির জন্য ফোন করুন")+'</span></div>')+'</div>'
+ +'<div class="da'+(dp?'':' one')+'">'+(dp?'<a class="btn" href="tel:'+esc(tel(dp))+'">'+t("📞 কল")+'<span class="lx">'+t(" করে সিরিয়াল")+'</span></a>':'')+'<button class="btn o" data-book="'+esc(d.id)+'">📝 <span class="lx">'+t("অনলাইনে ")+'</span>'+t("সিরিয়াল")+'</button></div></div></div>'}
+function pHome(){let h='<div class="sh"><h2>'+t("আমাদের ডাক্তারগণ")+'</h2>'+(DOCS.length?'<a href="#/doctors">'+t("সব ডাক্তার ›")+'</a>':'')+'</div>';
+ if(DOCS.length){h+='<div class="cf" id="cf"><div class="cft" id="cft">'+DOCS.map(cardS).join("")+'</div>'+(DOCS.length>1?'<button class="cfa l" id="cfl" aria-label="'+t("আগের")+'">‹</button><button class="cfa r" id="cfr" aria-label="'+t("পরের")+'">›</button>':'')+'</div>'+(DOCS.length>1?'<div class="dots" id="dots">'+DOCS.map((_,i)=>'<button data-i="'+i+'" aria-label="'+(i+1)+'"></button>').join("")+'</div>':'')}
  else h+=emptyD();
- h+='<div class="sh" style="margin-top:30px"><h2>ব্লগ ও স্বাস্থ্য পরামর্শ</h2></div><div class="pl">'+(POSTS.length?POSTS.map(postRow).join(""):'<div class="empty">এখনো কোনো পোস্ট নেই।</div>')+'</div>';
+ h+='<div class="sh" style="margin-top:30px"><h2>'+t("ব্লগ ও স্বাস্থ্য পরামর্শ")+'</h2></div><div class="pl">'+(POSTS.length?POSTS.map(postRow).join(""):'<div class="empty">'+t("এখনো কোনো পোস্ট নেই।")+'</div>')+'</div>';
  $("app").innerHTML=h;if(DOCS.length)cfInit()}
 function chips(){const m=new Map();DOCS.forEach(d=>{const c=catOf(d);m.set(c,(m.get(c)||0)+1)});
- return '<div class="cats" id="cats"><button class="cat'+(catSel===""?" on":"")+'" data-c="">সব<small>'+bn(DOCS.length)+'</small></button>'+[...m].map(x=>'<button class="cat'+(catSel===x[0]?" on":"")+'" data-c="'+esc(x[0])+'">'+esc(x[0])+'<small>'+bn(x[1])+'</small></button>').join("")+'</div>'}
+ return '<div class="cats" id="cats"><button class="cat'+(catSel===""?" on":"")+'" data-c="">'+t("সব")+'<small>'+bn(DOCS.length)+'</small></button>'+[...m].map(x=>'<button class="cat'+(catSel===x[0]?" on":"")+'" data-c="'+esc(x[0])+'">'+esc(x[0])+'<small>'+bn(x[1])+'</small></button>').join("")+'</div>'}
 function dlist(){const L=DOCS.filter(d=>!catSel||catOf(d)===catSel);return L.length?L.map(card).join(""):emptyD()}
-function pDocs(){$("app").innerHTML='<div class="sh"><h2>ডাক্তার অ্যাপয়েন্টমেন্ট</h2></div>'+(DOCS.length?chips():"")+'<div class="dl" id="dl">'+dlist()+'</div>'}
-function pServices(){const L=INFO.services||[];$("app").innerHTML='<div class="sh"><h2>সেবাসমূহ</h2></div>'+(L.length?'<div class="sv">'+L.map(x=>'<div>'+esc(x)+'</div>').join("")+'</div>':'<div class="empty">সেবার তালিকা শীঘ্রই যোগ করা হবে।</div>')}
-function pAbout(){$("app").innerHTML='<div class="sh"><h2>আমাদের সম্পর্কে</h2></div><div class="abt"><div class="lg"><div class="logo">'+(LOGO?'<img alt="" src="'+LOGO+'">':'+')+'</div><div><b style="color:var(--navy);font-size:17px">শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</b>'+(INFO.address?'<div style="color:var(--mut);font-size:13.5px">'+esc(INFO.address)+'</div>':'')+'</div></div>'+(INFO.about?'<div class="tx">'+esc(INFO.about)+'</div>':'<div class="tx" style="color:var(--mut)">আমাদের সম্পর্কে তথ্য শীঘ্রই যোগ করা হবে।</div>')+'</div>'}
+function pDocs(){$("app").innerHTML='<div class="sh"><h2>'+t("ডাক্তার অ্যাপয়েন্টমেন্ট")+'</h2></div>'+(DOCS.length?chips():"")+'<div class="dl" id="dl">'+dlist()+'</div>'}
+function pServices(){const L=INFO.services||[];$("app").innerHTML='<div class="sh"><h2>'+t("সেবাসমূহ")+'</h2></div>'+(L.length?'<div class="sv">'+L.map(x=>'<div>'+esc(x)+'</div>').join("")+'</div>':'<div class="empty">'+t("সেবার তালিকা শীঘ্রই যোগ করা হবে।")+'</div>')}
+function pAbout(){$("app").innerHTML='<div class="sh"><h2>'+t("আমাদের সম্পর্কে")+'</h2></div><div class="abt"><div class="lg"><div class="logo">'+(LOGO?'<img alt="" src="'+LOGO+'">':'+')+'</div><div><b style="color:var(--navy);font-size:17px">'+t("শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার")+'</b>'+(INFO.address?'<div style="color:var(--mut);font-size:13.5px">'+esc(INFO.address)+'</div>':'')+'</div></div>'+(INFO.about?'<div class="tx">'+esc(INFO.about)+'</div>':'<div class="tx" style="color:var(--mut)">'+t("আমাদের সম্পর্কে তথ্য শীঘ্রই যোগ করা হবে।")+'</div>')+'</div>'}
 function pContact(){let c="";const row=(i,t,v,extra)=>'<div class="row"><span class="i">'+i+'</span><div><small>'+t+'</small><b>'+v+'</b></div>'+(extra||"")+'</div>';
- if(INFO.address)c+=row("📍","ঠিকানা",esc(INFO.address),INFO.map&&/^https?:\/\//.test(INFO.map)?'<a class="btn o sm" target="_blank" rel="noopener" href="'+esc(INFO.map)+'">ম্যাপ</a>':'');
- (INFO.phones||[]).forEach(p=>{c+=row("📞","ফোন",esc(p),'<a class="btn sm" href="tel:'+esc(tel(p))+'">কল</a>')});
- if(INFO.email)c+=row("✉️","ইমেইল",esc(INFO.email),'<a class="btn o sm" href="mailto:'+esc(INFO.email)+'">মেইল</a>');
- if(INFO.hours)c+=row("🕒","সেবার সময়",esc(INFO.hours));
- $("app").innerHTML='<div class="sh"><h2>যোগাযোগ</h2></div><div class="ctc">'+(c||'<div class="empty">যোগাযোগের তথ্য শীঘ্রই যোগ করা হবে।</div>')+'</div>'}
-function pPost(id){const p=POSTS.find(x=>x.id===id);$("app").innerHTML='<a class="btn o sm" href="#/">← হোম</a>'+(p?'<article class="post" style="margin-top:12px">'+(img(p.image)?'<img alt="" src="'+img(p.image)+'">':'')+'<div class="pb"><h1>'+esc(p.title)+'</h1><small style="color:var(--mut)">'+esc(dfmt(p.date))+'</small><div class="tx">'+esc(p.body)+'</div></div></article>':'<div class="empty" style="margin-top:12px">পোস্টটি পাওয়া যায়নি।</div>');document.title=(p?p.title+" — ":"")+"শাহ সুলতান হসপিটাল"}
+ if(INFO.address)c+=row("📍",t("ঠিকানা"),esc(INFO.address),INFO.map&&/^https?:\/\//.test(INFO.map)?'<a class="btn o sm" target="_blank" rel="noopener" href="'+esc(INFO.map)+'">'+t("ম্যাপ")+'</a>':'');
+ (INFO.phones||[]).forEach(p=>{c+=row("📞",t("ফোন"),esc(p),'<a class="btn sm" href="tel:'+esc(tel(p))+'">'+t("কল")+'</a>')});
+ if(INFO.email)c+=row("✉️",t("ইমেইল"),esc(INFO.email),'<a class="btn o sm" href="mailto:'+esc(INFO.email)+'">'+t("মেইল")+'</a>');
+ if(INFO.hours)c+=row("🕒",t("সেবার সময়"),esc(INFO.hours));
+ $("app").innerHTML='<div class="sh"><h2>'+t("যোগাযোগ")+'</h2></div><div class="ctc">'+(c||'<div class="empty">'+t("যোগাযোগের তথ্য শীঘ্রই যোগ করা হবে।")+'</div>')+'</div>'}
+function pPost(id){const p=POSTS.find(x=>x.id===id);$("app").innerHTML='<a class="btn o sm" href="#/">'+t("← হোম")+'</a>'+(p?'<article class="post" style="margin-top:12px">'+(img(p.image)?'<img alt="" src="'+img(p.image)+'">':'')+'<div class="pb"><h1>'+esc(p.title)+'</h1><small style="color:var(--mut)">'+esc(dfmt(p.date))+'</small><div class="tx">'+esc(p.body)+'</div></div></article>':'<div class="empty" style="margin-top:12px">'+t("পোস্টটি পাওয়া যায়নি।")+'</div>');document.title=(p?p.title+" — ":"")+t("শাহ সুলতান হসপিটাল")}
 const TT={home:"",doctors:"ডাক্তার অ্যাপয়েন্টমেন্ট — ",services:"সেবাসমূহ — ",about:"আমাদের সম্পর্কে — ",contact:"যোগাযোগ — "};
 function route(){clearInterval(cfT);if(!loaded)return;const p=(location.hash||"#/").replace(/^#\/?/,"").split("/"),r=p[0]||"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(r==="post"?"home":r)));
- document.title=(TT[r]||"")+"শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার";
+ document.title=t(TT[r]||"")+t("শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার");
  if(r==="doctors")pDocs();else if(r==="services")pServices();else if(r==="about")pAbout();else if(r==="contact")pContact();else if(r==="post")pPost(p.slice(1).join("/"));else pHome();
  window.scrollTo(0,0);const a=document.querySelector("#nav a.on");if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}
 window.addEventListener("hashchange",route);
@@ -221,23 +234,29 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if
 function openBook(id){bd=DOCS.find(x=>x.id===id);if(!bd)return;$("bdoc").textContent=bd.name+(bd.desig?" — "+bd.desig:"");
  const sl=bd.slots||[],opts=[];const now=new Date();
  for(let i=0;i<30&&opts.length<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),s=sl.find(x=>x.d===d.getDay());if(sl.length&&!s)continue;
-  opts.push('<option value="'+ymd(d)+'">'+(i===0?"আজ — ":i===1?"আগামীকাল — ":"")+d.toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"})+(s?" ("+tb(s.f)+" – "+tb(s.t)+")":"")+'</option>')}
+  opts.push('<option value="'+ymd(d)+'">'+(i===0?t("আজ — "):i===1?t("আগামীকাল — "):"")+d.toLocaleDateString(LANG==="en"?"en-GB":"bn-BD",{weekday:"long",day:"numeric",month:"long"})+(s?" ("+tb(s.f)+" – "+tb(s.t)+")":"")+'</option>')}
  $("bdate").innerHTML=opts.join("");$("berr").textContent="";$("bform").style.display="";$("bok").style.display="none";$("bsend").disabled=false;$("bov").className="ovl"}
 $("bcancel").onclick=$("bclose").onclick=()=>{$("bov").className="ovl hide"};
 $("bov").addEventListener("click",e=>{if(e.target===$("bov"))$("bov").className="ovl hide"});
 $("bsend").onclick=async()=>{const er=$("berr");er.textContent="";if($("bhp").value)return;
  const name=$("bname").value.trim(),mob=en($("bmob").value).replace(/[\s-]/g,""),age=en($("bage").value).trim();
- if(name.length<2){er.textContent="রোগীর নাম লিখুন";return}
- if(!/^(\+?88)?01[3-9]\d{8}$/.test(mob)){er.textContent="সঠিক মোবাইল নম্বর দিন (যেমন 01712345678)";return}
+ if(name.length<2){er.textContent=t("রোগীর নাম লিখুন");return}
+ if(!/^(\+?88)?01[3-9]\d{8}$/.test(mob)){er.textContent=t("সঠিক মোবাইল নম্বর দিন (যেমন 01712345678)");return}
  let last=0;try{last=+localStorage.getItem("vb_last")||0}catch(x){}
- if(Date.now()-last<60000){er.textContent="একটু অপেক্ষা করে আবার চেষ্টা করুন";return}
+ if(Date.now()-last<60000){er.textContent=t("একটু অপেক্ষা করে আবার চেষ্টা করুন");return}
  if(!bd)return;$("bsend").disabled=true;
  const data={doctorId:bd.id.slice(0,40),doctorName:String(bd.name||"").slice(0,100),pname:name.slice(0,80),age:age.slice(0,10),mobile:mob.slice(0,20),address:$("badr").value.trim().slice(0,200),note:$("bnote").value.trim().slice(0,300),date:$("bdate").value||"",status:"new",createdAt:Date.now()};
  try{await setDoc(doc(collection(db,"bookings")),data);try{localStorage.setItem("vb_last",String(Date.now()))}catch(x){}
   $("bform").style.display="none";$("bok").style.display="";["bname","bmob","bage","badr","bnote"].forEach(i=>$(i).value="")}
- catch(e){er.textContent="পাঠানো যায়নি। ইন্টারনেট দেখুন বা সরাসরি ফোন করুন।";$("bsend").disabled=false}};
+ catch(e){er.textContent=t("পাঠানো যায়নি। ইন্টারনেট দেখুন বা সরাসরি ফোন করুন।");$("bsend").disabled=false}};
 
 
+const ORG=new WeakMap();
+function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){let o=ORG.get(n);if(o===undefined){o=n.nodeValue;ORG.set(n,o)}const k=o.trim();if(k&&TR[k])n.nodeValue=o.replace(k,t(k))}}
+function applyLang(){document.documentElement.lang=LANG;["nav","bov","app"].forEach(i=>walk($(i)));walk(document.querySelector("header h1"));walk(document.querySelector("footer"));
+ $("badr").placeholder=t("গ্রাম/এলাকা, উপজেলা");$("lg").textContent=LANG==="en"?"বাংলা":"EN";if(!INFO.address)$("addrTop").textContent=t("শেরপুর, বগুড়া")}
+$("lg").onclick=()=>{LANG=LANG==="en"?"bn":"en";try{localStorage.setItem("vl",LANG)}catch(e){}catSel="";applyLang();if(loaded)route();cfLayout()};
+applyLang();
 load();
 </script>
 </body>
