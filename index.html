@@ -262,7 +262,8 @@ body.home .hmb{position:relative;z-index:2}
 </div>
 <div id="vdoc" class="hide"><h2 class="vt">🩺 ডাক্তার</h2><div id="dbody"></div></div>
 <div id="vblog" class="hide"><h2 class="vt">📰 ব্লগ ও তথ্য</h2>
-<div class="sec">হাসপাতালের তথ্য (ভিজিটর সাইটে দেখাবে)</div>
+<div id="pbody"></div>
+<details class="set" id="infod" style="margin-top:14px"><summary>🏥 প্রতিষ্ঠানের তথ্য (ভিজিটর সাইটে দেখাবে) — এডিট করতে ক্লিক করুন</summary>
 <div class="ibox set2" id="ibox"><label>সংক্ষিপ্ত পরিচিতি</label><textarea id="i_about" rows="3" placeholder="আমাদের সম্পর্কে কয়েক লাইন"></textarea>
 <label>ঠিকানা</label><textarea id="i_addr" rows="2" placeholder="গ্রাম/এলাকা, উপজেলা, জেলা"></textarea>
 <label>ফোন নম্বর (প্রতি লাইনে একটা — প্রথমটা "কল করুন" বাটনে যাবে)</label><textarea id="i_ph" rows="2" placeholder="01XXXXXXXXX"></textarea>
@@ -271,7 +272,7 @@ body.home .hmb{position:relative;z-index:2}
 <label>সেবার সময় (ঐচ্ছিক)</label><input id="i_hrs" placeholder="যেমন: ২৪ ঘণ্টা জরুরি সেবা">
 <label>সেবাসমূহ (প্রতি লাইনে একটা)</label><textarea id="i_svc" rows="5" placeholder="জরুরি বিভাগ&#10;ডায়াগনস্টিক ও প্যাথলজি&#10;অপারেশন থিয়েটার"></textarea>
 <div class="pr"><button class="btn" id="i_save">সংরক্ষণ</button><span id="i_st" class="note" style="padding:0"></span></div></div>
-<div id="pbody"></div></div>
+</details></div>
 <div id="vbk" class="hide"><div class="bkscr"><h2 class="vt">📞 সিরিয়াল বুকিং</h2>
 <div class="bkf"><select id="bkdoc"></select><input type="date" id="bkdate"><button class="btn s" id="bkclr" type="button">সব তারিখ</button></div>
 <div class="bkpb"><button class="btn s" id="bkpd" type="button">🖨 সম্পন্ন তালিকা প্রিন্ট</button><button class="btn s" id="bkpa" type="button">🖨 সকল বুকিং প্রিন্ট</button></div>

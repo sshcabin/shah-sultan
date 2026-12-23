@@ -94,6 +94,17 @@ nav a{color:var(--navy);opacity:.75}nav a.on{opacity:1}
 .lx{display:none}.da.one .lx{display:inline}
 .cf .dph .today{left:8px;top:8px}
 @media (min-width:700px){.cf{--ch:340px}.cf .dph{flex-basis:41%}.cf .dbd{padding:20px 24px;gap:8px}.cf .dbd b{font-size:23px}.cf .dbd .ds{font-size:14.5px;padding:3px 11px}.cf .dbd small{font-size:13px}.sg div{font-size:13.5px;padding:5px 10px}.sg em{font-size:12.5px}.cf .da .btn{font-size:14.5px;padding:11px 8px}.lx{display:inline}}
+
+.pl{display:grid!important;grid-template-columns:1fr;gap:14px}
+.pr3{display:block;background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 6px 18px rgba(240,90,40,.08)}
+.pr3 .pim{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#ffd9c7,#ff9d70);display:grid;place-items:center;font-size:42px}
+.pr3 .pim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pr3 .pov{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(to top,rgba(10,15,30,.82),rgba(10,15,30,.45) 55%,transparent);color:#fff}
+.pr3 .pov b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16.5px;line-height:1.35;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.pr3 .pov small{color:rgba(255,255,255,.85);font-size:12px}
+.pr3 p{margin:0;padding:10px 14px 13px;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post img{aspect-ratio:16/9;max-height:none!important;height:auto}
+@media (min-width:700px){.pl{grid-template-columns:1fr 1fr}}@media (min-width:1000px){.pl{grid-template-columns:1fr 1fr 1fr}.pr3 .pov b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -151,7 +162,7 @@ function card(d){const td=new Date().getDay(),sl=(d.slots||[]).slice().sort((a,b
  +'<div class="sl">'+(sl.length?sl.map(s=>'<div class="'+(s.d===td?"t":"")+'"><span>'+DN[s.d]+'</span><span>'+tb(s.f)+' – '+tb(s.t)+'</span></div>').join(""):'<div><span>সময়সূচির জন্য ফোন করুন</span></div>')+'</div>'
  +'<div class="da">'+(dp?'<a class="btn" href="tel:'+esc(tel(dp))+'">📞 কল করে সিরিয়াল</a>':'')+'<button class="btn o" data-book="'+esc(d.id)+'">📝 অনলাইনে সিরিয়াল</button></div></div></div>'}
 const emptyD=()=>'<div class="empty">'+(fail?"তথ্য লোড করা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।":"ডাক্তারের তালিকা শীঘ্রই যোগ করা হবে।")+'</div>';
-function postRow(p){return '<a class="pr2" href="#/post/'+esc(p.id)+'"><div class="th">'+(img(p.image)?'<img alt="" loading="lazy" src="'+img(p.image)+'">':'📰')+'</div><div class="pb"><b>'+esc(p.title)+'</b><small>'+esc(dfmt(p.date))+'</small><p>'+esc((p.body||"").slice(0,180))+'</p></div></a>'}
+function postRow(p){const im=img(p.image);return '<a class="pr3" href="#/post/'+esc(p.id)+'"><div class="pim">'+(im?'<img alt="" loading="lazy" src="'+im+'">':'<span>📰</span>')+'<div class="pov"><b>'+esc(p.title)+'</b><small>'+esc(dfmt(p.date))+'</small></div></div><p>'+esc((p.body||"").slice(0,140))+'</p></a>'}
 const SD=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
 function cardS(d){const td=new Date().getDay(),sl=(d.slots||[]).slice().sort((a,b)=>DORD.indexOf(a.d)-DORD.indexOf(b.d)),sit=sl.some(s=>s.d===td),p=img(d.photo),dp=phone(d),m=new Map();
  sl.forEach(s=>{const k=tb(s.f)+" – "+tb(s.t);if(!m.has(k))m.set(k,[]);m.get(k).push(SD[s.d])});const g=[...m];
