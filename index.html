@@ -597,10 +597,20 @@ $("adentry").innerHTML='<h3>ভর্তি</h3><div class="eh">রোগীর 
 +'<div class="eh">ডাক্তার ও অন্যান্য</div><div class="eg">'+adInp("surgeon","সার্জন ডা.",{l:"dl-sg"})+adInp("anes","অজ্ঞান ডা.",{l:"dl-an"})+adInp("doctor","চিকিৎসক")+adInp("stitch","সেলাইয়ের ধরণ")+'</div>'
 +'<div class="eh">অঙ্গীকার ফরম (২য় পেজ)</div><div class="eg">'+adInp("gname","১ম ঘর: রোগীর সাথে আসা অভিভাবকের নাম",{w:1})+'<div class="wide" style="font-size:12.5px;color:var(--mut)">২য় ঘরে প্রাথমিক রোগ নির্ণয় নিজে থেকে বসবে</div>'+adInp("third","৩য় ঘর: অন্য লেখা",{w:1})+'</div>';
 adFill()}
-function setMode(m){if((m===4||m===5)&&!isMgr)m=0;mode=m;nvSave();document.body.classList.toggle("home",m===0);$("vhome").className=m===0?"":"hide";$("mnav").className=m===0?"mnav hide":(m>3?"mnav one":"mnav");$("vdoc").className=m===4?"":"hide";$("vblog").className=m===5?"":"hide";$("vbk").className=m===6?"":"hide";$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";
+function setMode0(m){if((m===4||m===5)&&!isMgr)m=0;mode=m;nvSave();document.body.classList.toggle("home",m===0);$("vhome").className=m===0?"":"hide";$("mnav").className=m===0?"mnav hide":(m>3?"mnav one":"mnav");$("vdoc").className=m===4?"":"hide";$("vblog").className=m===5?"":"hide";$("vbk").className=m===6?"":"hide";$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";
 ["m1","m2","m3"].forEach((id,k)=>{$(id).className=m===k+1?"on":""});
 if(unsubR&&m!==3){unsubR();unsubR=null}
 if(m===2){fillLists();pv()}else if(m===3){rgSub()}else if(m===1)render(true);if(m>=4)adEnter(m)}
+let navPop=false;const hs=()=>(history.state&&history.state.ss)||0;
+try{history.scrollRestoration="manual";if(history.state==null)history.replaceState({ss:0},"")}catch(e){}
+function setMode(m){if((m===4||m===5)&&!isMgr)m=0;
+ if(!navPop){try{if(m===0&&hs()>0){navPop=true;setMode0(0);navPop=false;history.back();return}
+  if(m!==0&&hs()!==m){if(hs()===0)history.pushState({ss:m},"");else history.replaceState({ss:m},"")}}catch(e){}}
+ setMode0(m)}
+window.addEventListener("popstate",()=>{
+ const ov=[...document.querySelectorAll(".ovl")].find(o=>!o.classList.contains("hide"));
+ if(ov){ov.className="ovl hide";try{history.pushState({ss:mode},"")}catch(e){}return}
+ navPop=true;try{setMode0(((s)=>((s===4||s===5)&&!isMgr)?0:s)(hs()))}finally{navPop=false}});
 $("m0").onclick=()=>setMode(0);$("h1").onclick=()=>setMode(1);$("h2").onclick=()=>setMode(2);$("h3").onclick=()=>setMode(3);
 $("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("m3").onclick=()=>setMode(3);
 $("vadm").addEventListener("input",e=>{const k=e.target.dataset.a;if(k){A[k]=e.target.value;if(k==="atime")A._tauto=false;pv()}});
