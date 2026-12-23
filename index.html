@@ -266,7 +266,7 @@ body.home .hmb{position:relative;z-index:2}
 <div id="vbk" class="hide"><h2 class="vt">📞 সিরিয়াল বুকিং</h2><div id="bkbody"></div></div>
 <div id="dov" class="ovl hide"><div class="ovb"><h3 id="dtitle">নতুন ডাক্তার</h3>
 <div class="ibox"><div class="pvrow"><div class="pvb" id="d_pv"></div><div><label class="btn s fl2">ছবি বাছুন<input type="file" id="d_photo" accept="image/*" hidden></label> <button class="btn s hide" id="d_prm" type="button">ছবি সরান</button></div></div>
-<label>নাম *</label><input id="d_name" placeholder="ডা. মোঃ ..."><label>ডেজিগনেশন</label><input id="d_des" placeholder="যেমন: কনসালটেন্ট, মেডিসিন"><label>ডিগ্রি</label><input id="d_deg" placeholder="MBBS, FCPS (মেডিসিন)">
+<label>নাম *</label><input id="d_name" placeholder="ডা. মোঃ ..."><label>ডেজিগনেশন</label><input id="d_des" placeholder="যেমন: কনসালটেন্ট, মেডিসিন"><label>বিভাগ / ক্যাটাগরি (ভিজিটর সাইটে ফিল্টারে আসবে — ছোট করে লিখুন, যেমন: গাইনি, মেডিসিন, অর্থোপেডিক)</label><input id="d_cat" list="dl-cat" placeholder="যেমন: গাইনি"><datalist id="dl-cat"></datalist><label>ডিগ্রি</label><input id="d_deg" placeholder="MBBS, FCPS (মেডিসিন)">
 <label>সিরিয়ালের ফোন (ঐচ্ছিক — না দিলে হাসপাতালের নম্বর)</label><input id="d_ph" type="tel">
 <label>ক্রম নং (ছোট সংখ্যা আগে দেখাবে, ঐচ্ছিক)</label><input id="d_ord" type="number" min="0">
 <label>কোন বার, কখন বসেন</label><div id="d_sl"></div>
@@ -406,7 +406,7 @@ h+='<div class="dcard'+(d.active===false?" off":"")+'"><div class="dph">'+(d.pho
 +'<div class="dac"><button class="btn s" data-dedit="'+d.id+'">এডিট</button><button class="btn s" data-dtog="'+d.id+'">'+(d.active===false?"দেখান":"লুকান")+'</button><button class="btn s" data-ddel="'+d.id+'" style="color:var(--rel)">মুছুন</button></div></div>'});
 $("dbody").innerHTML=h+'</div>'}
 function dOpen(id){dEd=id||null;const d=id?DOC.find(x=>x.id===id):null;dPhoto=d?(d.photo||""):"";
-$("d_name").value=d?d.name||"":"";$("d_des").value=d?d.desig||"":"";$("d_deg").value=d?d.degree||"":"";$("d_ord").value=d&&d.order?d.order:"";$("d_act").checked=!d||d.active!==false;
+$("d_name").value=d?d.name||"":"";$("d_des").value=d?d.desig||"":"";$("d_cat").value=d?d.cat||"":"";$("dl-cat").innerHTML=[...new Set(DOC.map(x=>x.cat).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join("");$("d_deg").value=d?d.degree||"":"";$("d_ord").value=d&&d.order?d.order:"";$("d_act").checked=!d||d.active!==false;
 $("d_ph").value=d?d.phone||"":"";dPv();
 let h="";DORD.forEach(k=>{const s=d&&(d.slots||[]).find(x=>x.d===k);h+='<div class="sr"><label><input type="checkbox" data-sd="'+k+'"'+(s?" checked":"")+'> '+DN[k]+'</label><input type="time" data-sf="'+k+'" value="'+(s?s.f:"10:00")+'"><span>–</span><input type="time" data-st="'+k+'" value="'+(s?s.t:"13:00")+'"></div>'});
 $("d_sl").innerHTML=h;$("dov").className="ovl";$("dtitle").textContent=d?"ডাক্তারের তথ্য এডিট":"নতুন ডাক্তার"}
@@ -418,7 +418,7 @@ $("dsave").onclick=async()=>{const name=$("d_name").value.trim();if(!name){alert
 const slots=[];let bad=false;$("d_sl").querySelectorAll("[data-sd]").forEach(c=>{if(!c.checked)return;const k=+c.dataset.sd,f=$("d_sl").querySelector('[data-sf="'+k+'"]').value,t=$("d_sl").querySelector('[data-st="'+k+'"]').value;if(!f||!t||f>=t)bad=true;slots.push({d:k,f,t})});
 if(bad){alert("সময় ঠিক করুন: শুরুর সময় শেষের সময়ের আগে হতে হবে");return}
 const old=dEd?DOC.find(x=>x.id===dEd):null;
-const data={name,desig:$("d_des").value.trim(),degree:$("d_deg").value.trim(),phone:$("d_ph").value.trim(),photo:dPhoto,slots,active:$("d_act").checked,order:+$("d_ord").value||0,createdAt:old&&old.createdAt?old.createdAt:Date.now(),updatedAt:Date.now()};
+const data={name,desig:$("d_des").value.trim(),cat:$("d_cat").value.trim(),degree:$("d_deg").value.trim(),phone:$("d_ph").value.trim(),photo:dPhoto,slots,active:$("d_act").checked,order:+$("d_ord").value||0,createdAt:old&&old.createdAt?old.createdAt:Date.now(),updatedAt:Date.now()};
 try{await setDoc(dEd?doc(db,"doctors",dEd):doc(collection(db,"doctors")),data);$("dov").className="ovl hide"}catch(e){alert("সংরক্ষণ হয়নি। ইন্টারনেট ও Firebase Rules দেখুন।")}};
 $("vdoc").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
 if(b.id==="dnew")dOpen();else if(b.dataset.dedit)dOpen(b.dataset.dedit);
