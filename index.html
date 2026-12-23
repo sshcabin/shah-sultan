@@ -327,7 +327,7 @@ const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const SL={o:"ভর্তি",r:"রিলিজ",v:"ফাঁকা"};
-let auth,db,me=null,isMgr=false,CFG=null,cfgOk=false,E={},logo="",cur=new Date(),mo=new Date(),floor="all",st="all",tab=1,unsubE=null,dirty=false,timers={},pend=null,subs=[],mode=0,A={};
+let auth,db,me=null,isMgr=false,CFG=null,cfgOk=false,E={},logo="",cur=new Date(),mo=new Date(),floor="all",st="all",tab=1,unsubE=null,dirty=false,timers={},pend=null,subs=[],mode=0,A={},isCo=false,isStf=false;
 const key=()=>ymd(cur);
 function showLogo(){const w=$("hmwm");if(w)w.innerHTML=logo&&logo.indexOf("data:image/")===0?'<img alt="" src="'+logo+'">':"<i>শাহ সুলতান হসপিটাল<br>অ্যান্ড ডায়াগনস্টিক সেন্টার</i>";document.querySelectorAll(".lgslot").forEach(e=>{if(logo&&logo.indexOf("data:image/")===0){e.innerHTML='<img alt="" src="'+logo+'">'}else e.textContent="+"})}
 function msg(t){const m=$("msg");m.textContent=t||"";m.className="note"+(t?"":" hide")}
@@ -351,8 +351,8 @@ return h+'</div>'}
 const ok=u=>(floor==="all"||floor===u.f)&&(st==="all"||rec(u.id).s===st);
 function render(force){fillLists();
 $("dl").textContent=cur.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
-$("role").textContent=(me?me.email.split("@")[0]+" · ":"")+(isMgr?"ম্যানেজার":"ডেস্ক");
-$("t3").className=isMgr?"":"hide";$("h4").className=isMgr?"":"hide";$("h5").className=isMgr?"":"hide";$("set").className="set"+(isMgr?"":" hide");
+$("role").textContent=(me?me.email.split("@")[0]+" · ":"")+(isMgr?"ম্যানেজার":isCo?"কোঅর্ডিনেটর":"ডেস্ক");
+$("t3").className=isStf?"":"hide";$("h4").className=isStf?"":"hide";$("h5").className=isStf?"":"hide";$("infod").className="set"+(isMgr?"":" hide");$("set").className="set"+(isMgr?"":" hide");
 if(tab===2)report();
 const ae=document.activeElement;if(!force&&ae&&ae.tagName==="INPUT"&&$("units").contains(ae)){dirty=true;return}dirty=false;
 if(cfgOk&&!CFG){msg(isMgr?"এখনো সেটআপ নেই।":"ম্যানেজার এখনো কেবিন ও ওয়ার্ড সেটআপ করেননি।");$("units").innerHTML=isMgr?'<div class="empty"><button class="btn" id="seed">ডিফল্ট কেবিন ও ওয়ার্ড তৈরি করুন</button></div>':"";return}
@@ -389,12 +389,12 @@ else{const g=x=>bn((x/ks.length).toFixed(1));h+='<tr class="tot"><td>মোট</
 $("msheet").innerHTML=h+'</table></div>'}catch(e){$("msheet").innerHTML='<div class="sub">রিপোর্ট লোড করা যায়নি</div>'}}
 function subDay(){occSub();if(unsubE)unsubE();E={};unsubE=onSnapshot(query(collection(db,"entries"),where("date","==",key())),q=>{setStat(true,"লাইভ");q.docs.forEach(d=>{const x=d.data();if(!timers[x.unit])E[x.unit]={s:x.status,b:x.bookings||[]}});render()},()=>setStat(false,"সংযোগ নেই"));render(true)}
 function start(user){me=user;adminStart();$("login").classList.add("hide");$("app").classList.remove("hide");render(true);
-subs.push(onSnapshot(doc(db,"users",user.uid),s=>{isMgr=s.exists()&&s.data().role==="manager";render(true);nvRestore()},()=>{}));
+subs.push(onSnapshot(doc(db,"users",user.uid),s=>{const rl=s.exists()?s.data().role:"";isMgr=rl==="manager";isCo=rl==="coordinator";isStf=isMgr||isCo;render(true);if(mode===4)dRender();else if(mode===5)pRender();else if(mode===6)bkRender();nvRestore()},()=>{}));
 subs.push(onSnapshot(doc(db,"config","main"),s=>{cfgOk=true;CFG=s.exists()?s.data():null;if(CFG&&!CFG.wards)CFG.wards=[];render()},()=>setStat(false,"সংযোগ নেই")));subDay()}
 let nvDone=false;
 function nvSave(){if(!nvDone)return;try{sessionStorage.setItem("ss_nav",JSON.stringify({m:mode,t:tab}))}catch(e){}}
-function nvRestore(){try{localStorage.removeItem("ss_nav")}catch(e){}if(nvDone)return;nvDone=true;try{const o=JSON.parse(sessionStorage.getItem("ss_nav")||"null");if(!o)return;if(o.t&&o.t!==tab&&(o.t!==3||isMgr))setTab(o.t);if(o.m!=null&&o.m!==mode)setMode(o.m)}catch(e){}}
-function stop(){nvDone=false;subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;CFG=null;cfgOk=false;E={};occStop();adminStop();adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
+function nvRestore(){try{localStorage.removeItem("ss_nav")}catch(e){}if(nvDone)return;nvDone=true;try{const o=JSON.parse(sessionStorage.getItem("ss_nav")||"null");if(!o)return;if(o.t&&o.t!==tab&&(o.t!==3||isStf))setTab(o.t);if(o.m!=null&&o.m!==mode)setMode(o.m)}catch(e){}}
+function stop(){nvDone=false;subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;isCo=false;isStf=false;CFG=null;cfgOk=false;E={};occStop();adminStop();adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
 
 // ====== ডাক্তার / ব্লগ ও তথ্য / বুকিং (ভিজিটর সাইটের জন্য)
 const DN=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"],DORD=[6,0,1,2,3,4,5];
@@ -417,7 +417,7 @@ if(!L.length)h+='<div class="empty">এখনো কোনো ডাক্তা
 L.forEach(d=>{const sl=(d.slots||[]).slice().sort((a,b)=>DORD.indexOf(a.d)-DORD.indexOf(b.d));
 h+='<div class="dcard'+(d.active===false?" off":"")+'"><div class="dph">'+(d.photo?'<img alt="" src="'+d.photo+'">':esc((d.name||"?").trim().charAt(0)))+'</div><div class="dtx"><b>'+esc(d.name)+'</b>'+(d.desig?'<span>'+esc(d.desig)+'</span>':'')+(d.degree?'<small>'+esc(d.degree)+'</small>':'')
 +'<div class="dsl">'+(sl.length?sl.map(s=>'<em>'+DN[s.d]+' · '+f12(s.f)+' – '+f12(s.t)+'</em>').join(""):'<em>সময় দেওয়া হয়নি</em>')+'</div>'+(d.active===false?'<small class="offt">ভিজিটরদের সাইটে দেখাচ্ছে না</small>':'')+'</div>'
-+'<div class="dac"><button class="btn s" data-dedit="'+d.id+'">এডিট</button><button class="btn s" data-dtog="'+d.id+'">'+(d.active===false?"দেখান":"লুকান")+'</button><button class="btn s" data-ddel="'+d.id+'" style="color:var(--rel)">মুছুন</button></div></div>'});
++'<div class="dac"><button class="btn s" data-dedit="'+d.id+'">এডিট</button><button class="btn s" data-dtog="'+d.id+'">'+(d.active===false?"দেখান":"লুকান")+'</button>'+(isMgr?'<button class="btn s" data-ddel="'+d.id+'" style="color:var(--rel)">মুছুন</button>':"")+'</div></div>'});
 $("dbody").innerHTML=h+'</div>'}
 function dOpen(id){dEd=id||null;const d=id?DOC.find(x=>x.id===id):null;dPhoto=d?(d.photo||""):"";
 $("d_name").value=d?d.name||"":"";$("d_des").value=d?d.desig||"":"";$("d_res").value=d&&d.reserve!=null?d.reserve:3;$("d_cat").value=d?d.cat||"":"";$("dl-cat").innerHTML=[...new Set(DOC.map(x=>x.cat).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join("");$("d_deg").value=d?d.degree||"":"";$("d_ord").value=d&&d.order?d.order:"";$("d_act").checked=!d||d.active!==false;
@@ -447,7 +447,7 @@ try{await setDoc(doc(db,"public","info"),data);infoDirty=false;$("i_st").textCon
 // ---- ব্লগ
 function pRender(){let h='<div class="sec">ব্লগ পোস্ট<small>'+bn(POSTS.length)+' টি</small></div><button class="btn" id="pnew">＋ নতুন পোস্ট</button><div class="dlist">';
 if(!POSTS.length)h+='<div class="empty">এখনো কোনো পোস্ট নেই।</div>';
-POSTS.forEach(p=>{h+='<div class="dcard'+(p.pub===false?" off":"")+'"><div class="dph sqr">'+(p.image?'<img alt="" src="'+p.image+'">':"📰")+'</div><div class="dtx"><b>'+esc(p.title)+'</b><small>'+esc((p.body||"").slice(0,90))+(p.body&&p.body.length>90?"…":"")+'</small>'+(p.pub===false?'<small class="offt">খসড়া — ভিজিটরদের সাইটে দেখাচ্ছে না</small>':'')+'</div><div class="dac"><button class="btn s" data-pedit="'+p.id+'">এডিট</button><button class="btn s" data-pdel="'+p.id+'" style="color:var(--rel)">মুছুন</button></div></div>'});
+POSTS.forEach(p=>{h+='<div class="dcard'+(p.pub===false?" off":"")+'"><div class="dph sqr">'+(p.image?'<img alt="" src="'+p.image+'">':"📰")+'</div><div class="dtx"><b>'+esc(p.title)+'</b><small>'+esc((p.body||"").slice(0,90))+(p.body&&p.body.length>90?"…":"")+'</small>'+(p.pub===false?'<small class="offt">খসড়া — ভিজিটরদের সাইটে দেখাচ্ছে না</small>':'')+'</div><div class="dac"><button class="btn s" data-pedit="'+p.id+'">এডিট</button>'+(isMgr?'<button class="btn s" data-pdel="'+p.id+'" style="color:var(--rel)">মুছুন</button>':"")+'</div></div>'});
 $("pbody").innerHTML=h+'</div>'}
 function pOpen(id){pEd=id||null;const p=id?POSTS.find(x=>x.id===id):null;pImg=p?(p.image||""):"";$("p_title").value=p?p.title||"":"";$("p_body").value=p?p.body||"":"";$("p_pub").checked=!p||p.pub!==false;pPv();$("pov").className="ovl";$("ptitle").textContent=p?"পোস্ট এডিট":"নতুন পোস্ট"}
 function pPv(){$("p_pv").innerHTML=pImg?'<img alt="" src="'+pImg+'">':"ছবি নেই (ঐচ্ছিক)";$("p_prm").className="btn s"+(pImg?"":" hide")}
@@ -476,7 +476,7 @@ h+='<div class="bkc '+esc(b.status)+'"><div class="bkh"><b>'+esc(b.pname)+(b.age
 +'<div class="bkl">👨‍⚕️ '+esc(b.doctorName||"")+(b.date?' · '+esc(new Date(b.date+"T00:00").toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"})):'')+'</div>'
 +(b.address?'<div class="bkl">📍 '+esc(b.address)+'</div>':'')+(b.note?'<div class="bkl">📝 '+esc(b.note)+'</div>':'')
 +'<div class="bkl"><a href="tel:'+esc(b.mobile)+'">📞 '+esc(b.mobile)+'</a> <small style="color:var(--mut)">· '+t+'</small></div>'
-+'<div class="pr"><a class="btn" href="tel:'+esc(b.mobile)+'">কল করুন</a>'+(b.status!=="done"?'<button class="btn s" data-bs="done" data-id="'+b.id+'">✓ সম্পন্ন</button>':(b.serial?'':'<button class="btn s" data-bs="done" data-id="'+b.id+'">সিরিয়াল দিন</button>'))+(b.status!=="cancel"?'<button class="btn s" data-bs="cancel" data-id="'+b.id+'">বাতিল</button>':'')+(b.status!=="new"?'<button class="btn s" data-bs="new" data-id="'+b.id+'">নতুন করুন</button>':'')+(isMgr?'<button class="btn s" data-bdel="'+b.id+'" style="margin-left:auto;color:var(--rel)">মুছুন</button>':'')+'</div></div>'});
++'<div class="pr"><a class="btn" href="tel:'+esc(b.mobile)+'">কল করুন</a>'+(b.status!=="done"?'<button class="btn s" data-bs="done" data-id="'+b.id+'">✓ সম্পন্ন</button>':(b.serial?'':'<button class="btn s" data-bs="done" data-id="'+b.id+'">সিরিয়াল দিন</button>'))+(b.status!=="cancel"?'<button class="btn s" data-bs="cancel" data-id="'+b.id+'">বাতিল</button>':'')+(b.status!=="new"?'<button class="btn s" data-bs="new" data-id="'+b.id+'">নতুন করুন</button>':'')+(isMgr?''+(isMgr?'<button class="btn s" data-bdel="'+b.id+'" style="margin-left:auto;color:var(--rel)">মুছুন</button>':"")+'':'')+'</div></div>'});
 $("bkbody").innerHTML=h}
 const docRes=id=>{const d=DOC.find(x=>x.id===id);return d&&d.reserve!=null?+d.reserve:3};
 function nextSerial(b){let m=docRes(b.doctorId);BK.forEach(x=>{if(x.id!==b.id&&x.status==="done"&&x.doctorId===b.doctorId&&x.date===b.date&&(x.serial||0)>m)m=x.serial});return m+1}
@@ -597,20 +597,20 @@ $("adentry").innerHTML='<h3>ভর্তি</h3><div class="eh">রোগীর 
 +'<div class="eh">ডাক্তার ও অন্যান্য</div><div class="eg">'+adInp("surgeon","সার্জন ডা.",{l:"dl-sg"})+adInp("anes","অজ্ঞান ডা.",{l:"dl-an"})+adInp("doctor","চিকিৎসক")+adInp("stitch","সেলাইয়ের ধরণ")+'</div>'
 +'<div class="eh">অঙ্গীকার ফরম (২য় পেজ)</div><div class="eg">'+adInp("gname","১ম ঘর: রোগীর সাথে আসা অভিভাবকের নাম",{w:1})+'<div class="wide" style="font-size:12.5px;color:var(--mut)">২য় ঘরে প্রাথমিক রোগ নির্ণয় নিজে থেকে বসবে</div>'+adInp("third","৩য় ঘর: অন্য লেখা",{w:1})+'</div>';
 adFill()}
-function setMode0(m){if((m===4||m===5)&&!isMgr)m=0;mode=m;nvSave();document.body.classList.toggle("home",m===0);$("vhome").className=m===0?"":"hide";$("mnav").className=m===0?"mnav hide":(m>3?"mnav one":"mnav");$("vdoc").className=m===4?"":"hide";$("vblog").className=m===5?"":"hide";$("vbk").className=m===6?"":"hide";$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";
+function setMode0(m){if((m===4||m===5)&&!isStf)m=0;mode=m;nvSave();document.body.classList.toggle("home",m===0);$("vhome").className=m===0?"":"hide";$("mnav").className=m===0?"mnav hide":(m>3?"mnav one":"mnav");$("vdoc").className=m===4?"":"hide";$("vblog").className=m===5?"":"hide";$("vbk").className=m===6?"":"hide";$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";
 ["m1","m2","m3"].forEach((id,k)=>{$(id).className=m===k+1?"on":""});
 if(unsubR&&m!==3){unsubR();unsubR=null}
 if(m===2){fillLists();pv()}else if(m===3){rgSub()}else if(m===1)render(true);if(m>=4)adEnter(m)}
 let navPop=false;const hs=()=>(history.state&&history.state.ss)||0;
 try{history.scrollRestoration="manual";if(history.state==null)history.replaceState({ss:0},"")}catch(e){}
-function setMode(m){if((m===4||m===5)&&!isMgr)m=0;
+function setMode(m){if((m===4||m===5)&&!isStf)m=0;
  if(!navPop){try{if(m===0&&hs()>0){navPop=true;setMode0(0);navPop=false;history.back();return}
   if(m!==0&&hs()!==m){if(hs()===0)history.pushState({ss:m},"");else history.replaceState({ss:m},"")}}catch(e){}}
  setMode0(m)}
 window.addEventListener("popstate",()=>{
  const ov=[...document.querySelectorAll(".ovl")].find(o=>!o.classList.contains("hide"));
  if(ov){ov.className="ovl hide";try{history.pushState({ss:mode},"")}catch(e){}return}
- navPop=true;try{setMode0(((s)=>((s===4||s===5)&&!isMgr)?0:s)(hs()))}finally{navPop=false}});
+ navPop=true;try{setMode0(((s)=>((s===4||s===5)&&!isStf)?0:s)(hs()))}finally{navPop=false}});
 $("m0").onclick=()=>setMode(0);$("h1").onclick=()=>setMode(1);$("h2").onclick=()=>setMode(2);$("h3").onclick=()=>setMode(3);
 $("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("m3").onclick=()=>setMode(3);
 $("vadm").addEventListener("input",e=>{const k=e.target.dataset.a;if(k){A[k]=e.target.value;if(k==="atime")A._tauto=false;pv()}});
