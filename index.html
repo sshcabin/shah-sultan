@@ -152,6 +152,7 @@ select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);borde
 .ovl{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:grid;place-items:center;padding:12px}
 .ovb{background:var(--card);border-radius:14px;padding:14px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
 .ovb h3{margin:0 0 10px;font-size:16px}
+.ovf{position:sticky;bottom:-14px;margin:8px -14px -14px;padding:10px 14px 14px;background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -6px 12px rgba(0,0,0,.06);z-index:2}.ovf label.chk{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:14px;font-weight:600;margin:0 0 8px}.ovf label.chk input{width:auto}.ovf .pr{margin-top:0}
 .rgps{display:none}
 @media print{#vrg .rgscr{display:none!important}#vrg .rgps{display:block!important;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rgps table{min-width:0;width:100%;font-size:8pt;table-layout:auto}.rgps td,.rgps th{padding:1.5mm 1.5mm;border:.2mm solid #333;white-space:normal}.rgps th{background:#eef3f1}.rgps thead{display:table-header-group}.rgps tr{break-inside:avoid}}
 .occ{margin:-3px 0 9px;line-height:1.3;word-break:break-word}.occ b{display:block;font-size:14px;font-weight:600}.occ small{display:block;color:var(--mut);font-size:11.5px}
@@ -283,13 +284,13 @@ body.home .hmb{position:relative;z-index:2}
 <label>সিরিয়ালের ফোন (ঐচ্ছিক — না দিলে হাসপাতালের নম্বর)</label><input id="d_ph" type="tel">
 <label>প্রতিদিন প্রথম কয়টা সিরিয়াল ফাঁকা থাকবে (ভিআইপি/অগ্রাধিকারের জন্য)</label><input id="d_res" type="number" min="0" max="50" placeholder="৩"><label>ক্রম নং (ছোট সংখ্যা আগে দেখাবে, ঐচ্ছিক)</label><input id="d_ord" type="number" min="0">
 <label>কোন বার, কখন বসেন</label><div id="d_sl"></div>
-<label class="chk"><input type="checkbox" id="d_act"> ভিজিটরদের সাইটে দেখান</label></div>
-<div class="pr"><button class="btn" id="dsave">সংরক্ষণ</button><button class="btn s" id="dcancel">বাতিল</button></div></div></div>
+</div>
+<div class="ovf"><label class="chk"><input type="checkbox" id="d_act"> ভিজিটরদের সাইটে দেখান</label><div class="pr"><button class="btn" id="dsave">সংরক্ষণ</button><button class="btn s" id="dcancel">বাতিল</button></div></div></div></div>
 <div id="pov" class="ovl hide"><div class="ovb"><h3 id="ptitle">নতুন পোস্ট</h3><div class="ibox">
 <div class="pvrow"><div class="pvb wide" id="p_pv"></div><div><label class="btn s fl2">ছবি বাছুন<input type="file" id="p_photo" accept="image/*" hidden></label> <button class="btn s hide" id="p_prm" type="button">ছবি সরান</button></div></div>
 <label>শিরোনাম *</label><input id="p_title"><label>লেখা *</label><textarea id="p_body" rows="9"></textarea>
-<label class="chk"><input type="checkbox" id="p_pub"> প্রকাশ করুন (বন্ধ থাকলে খসড়া)</label></div>
-<div class="pr"><button class="btn" id="psave">সংরক্ষণ</button><button class="btn s" id="pcancel">বাতিল</button></div></div></div>
+</div>
+<div class="ovf"><label class="chk"><input type="checkbox" id="p_pub"> প্রকাশ করুন (বন্ধ থাকলে খসড়া)</label><div class="pr"><button class="btn" id="psave">সংরক্ষণ</button><button class="btn s" id="pcancel">বাতিল</button></div></div></div></div>
 <div id="vrg" class="hide">
 <div class="rgscr">
 <div class="rgbar"><div class="date"><button class="ib" data-rgm="-1">‹</button><b id="rgml"></b><button class="ib" data-rgm="1">›</button></div><input id="rgq" placeholder="খুঁজুন: নাম / রেজি / মোবাইল"></div>
