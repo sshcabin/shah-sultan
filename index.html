@@ -193,7 +193,7 @@ textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);bor
 .bkps{display:none}
 @media print{#vbk .bkscr{display:none!important}#vbk .bkps{display:block!important;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11pt}
 .bkps .pg{break-after:page;page-break-after:always}.bkps .pg:last-child{break-after:auto;page-break-after:auto}
-.bkps h2{text-align:center;margin:0 0 2mm;font-size:15pt}.bkps h3{text-align:center;margin:0 0 3mm;font-size:12pt;font-weight:600}
+.bkps .lg{width:17mm;height:17mm;margin:0 auto 1.5mm;display:block;border-radius:3mm;object-fit:cover}.bkps h2{text-align:center;margin:1mm 0 0;font-size:15pt}.bkps .sub{text-align:center;font-size:11pt;color:#555;margin:1mm 0 4mm}
 .bkps .meta{display:flex;justify-content:space-between;margin-bottom:3mm;font-size:11pt}
 .bkps table{width:100%;border-collapse:collapse;table-layout:auto}.bkps td,.bkps th{border:.25mm solid #333;padding:2.2mm 2mm;text-align:left;vertical-align:top;font-size:10pt}.bkps th{background:#eef3f1}.bkps td.n{text-align:center;font-weight:700;width:14mm}.bkps tr{break-inside:avoid}.bkps tr.rv td{height:9mm}.bkps tr.gp td{color:#777}.bkps thead{display:table-header-group}}
 @media print{#vhome{display:none!important}}
@@ -496,7 +496,7 @@ if(kind==="done"){const gs={};L.forEach(b=>{if(!b.serial){(gs[b.date||""]=gs[b.d
   gs[t].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).forEach(b=>{m++;b.serial=m;setDoc(doc(db,"bookings",b.id),{serial:m},{merge:true}).catch(()=>{})})})}
 const dates=[...new Set(L.map(b=>b.date||""))].sort();let h="";
 dates.forEach(t=>{const G=L.filter(b=>(b.date||"")===t);
- h+='<div class="pg"><h2>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h2><h3>'+(kind==="done"?"অ্যাপয়েন্টমেন্ট সিরিয়াল তালিকা":"সকল অনলাইন বুকিংয়ের তালিকা")+'</h3><div class="meta"><span><b>'+esc(dname)+'</b>'+(dd&&dd.desig?' — '+esc(dd.desig):'')+'</span><span>'+esc(dlong(t))+'</span></div>';
+ h+='<div class="pg">'+(logo.indexOf("data:image/")===0?'<img class="lg" alt="" src="'+logo+'">':'')+'<h2>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h2><div class="sub">'+(kind==="done"?"অ্যাপয়েন্টমেন্ট সিরিয়াল তালিকা":"সকল অনলাইন বুকিংয়ের তালিকা")+' · '+esc(dlong(t))+'</div><div class="meta"><span><b>'+esc(dname)+'</b>'+(dd&&dd.desig?' — '+esc(dd.desig):'')+'</span></div>';
  if(kind==="done"){const res=docRes(did),mx=Math.max(res,...G.map(b=>b.serial||0)),by={};G.forEach(b=>{if(b.serial)by[b.serial]=b});
   h+='<table><thead><tr><th>সিরিয়াল</th><th>রোগীর নাম</th><th>বয়স</th><th>মোবাইল</th><th>ঠিকানা</th><th>নোট</th></tr></thead><tbody>';
   for(let n=1;n<=mx;n++){const b=by[n];h+=b?'<tr><td class="n">'+n+'</td><td>'+esc(b.pname)+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(b.note||"")+'</td></tr>':'<tr class="'+(n<=res?"rv":"gp")+'"><td class="n">'+n+'</td><td></td><td></td><td></td><td></td><td></td></tr>'}
