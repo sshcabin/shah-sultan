@@ -309,7 +309,7 @@ body.home .hmb{position:relative;z-index:2}
 <div id="rlnew"><div id="rlsr"><div class="rlq"><input id="rlq" placeholder="রোগী খুঁজুন: নাম / রেজি নং" autocomplete="off"></div><div id="rlres"></div></div>
 <div id="rlform"></div>
 <div class="pr" style="flex-wrap:wrap"><button class="btn" id="rlsave" type="button">💾 সংরক্ষণ ও প্রিন্ট</button><button class="btn s" id="rlreset" type="button">নতুন ফর্ম</button></div><div id="rlst" class="note" style="padding:4px 2px"></div></div>
-<div id="rlsav" class="hide"><div class="rlq"><input id="rlq2" placeholder="সংরক্ষিত বিলে খুঁজুন: নাম / রেজি নং" autocomplete="off"></div><div id="rllist"></div></div>
+<div id="rlsav" class="hide"><div class="rlq"><input id="rlq2" placeholder="সংরক্ষিত বিলে খুঁজুন: নাম / রেজি নং" autocomplete="off"></div><label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin:4px 2px"><input type="checkbox" id="rlshd" style="width:auto"> মুছে ফেলা বিলও দেখান</label><div id="rllist"></div></div>
 </div><div class="rlps" id="rlps"></div></div>
 <div id="vrg" class="hide">
 <div class="rgscr">
@@ -554,13 +554,13 @@ getDocs(query(collection(db,"registry"),where("date",">=",lo))).then(q=>{RLADM=q
 if(!unsubB)unsubB=onSnapshot(collection(db,"bills"),q=>{BILLS=q.docs.map(x=>({id:x.id,...x.data()}));if(rlTab===2)rlList();rlRes()},()=>{})}
 function rlRes(){const q=lat($("rlq").value).trim().toLowerCase(),b=$("rlres");if(!q){b.innerHTML="";return}
 const L=RLADM.filter(a=>lat(a.pname).toLowerCase().includes(q)||lat(a.reg||"").toLowerCase().includes(q)).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0)).slice(0,25);
-b.innerHTML=L.length?L.map(a=>{const bl=BILLS.some(x=>x.admId===a.id);return '<button class="rlit" type="button" data-rid="'+a.id+'">'+(bl?'<span class="tg">বিল হয়েছে</span>':'')+'<b>'+esc(a.pname)+'</b><small>ভর্তি '+dfm(a.date)+(a.place?' · '+esc(a.place):'')+(a.reg?' · রেজি '+esc(a.reg):'')+(a.op?' · '+esc(a.op):'')+'</small></button>'}).join(""):'<div class="empty">কিছু পাওয়া যায়নি</div>'}
+b.innerHTML=L.length?L.map(a=>{const bl=BILLS.some(x=>x.admId===a.id&&!x.deleted);return '<button class="rlit" type="button" data-rid="'+a.id+'">'+(bl?'<span class="tg">বিল হয়েছে</span>':'')+'<b>'+esc(a.pname)+'</b><small>ভর্তি '+dfm(a.date)+(a.place?' · '+esc(a.place):'')+(a.reg?' · রেজি '+esc(a.reg):'')+(a.op?' · '+esc(a.op):'')+'</small></button>'}).join(""):'<div class="empty">কিছু পাওয়া যায়নি</div>'}
 function rlPick(id){const a=RLADM.find(x=>x.id===id);if(!a)return;let ag="";try{ag=JSON.parse(a.form||"{}").age||""}catch(e){}
 V.pname=a.pname||"";V.age=ag;V.op=a.op||"";V.reg=a.reg||"";V.adate=a.date||"";V.unit=a.unit||"";V.admId=a.id;V.id=null;rlForm();$("rlres").innerHTML="";$("rlq").value="";$("rlform").scrollIntoView({behavior:"smooth"});
-$("rlst").textContent=BILLS.some(x=>x.admId===a.id)?"⚠ এই ভর্তির জন্য আগে বিল সংরক্ষণ করা হয়েছে (সংরক্ষিত বিল ট্যাবে দেখুন)":""}
-function rlList(){const q=lat($("rlq2").value).trim().toLowerCase();const L=BILLS.filter(b=>!q||lat(b.pname).toLowerCase().includes(q)||lat(b.reg||"").toLowerCase().includes(q)).sort((a,b)=>(b.rdate||"").localeCompare(a.rdate||"")||(b.createdAt||0)-(a.createdAt||0));
-$("rllist").innerHTML=L.length?L.map(b=>'<div class="rlit"><b>'+esc(b.pname)+' <small style="display:inline">· টাকা '+bn(b.total||0)+'</small></b><small>রিলিজ '+dfm(b.rdate)+(b.reg?' · রেজি '+esc(b.reg):'')+(b.op?' · '+esc(b.op):'')+'</small><div class="pr" style="margin-top:6px"><button class="btn s" data-bopen="'+b.id+'">খুলুন / এডিট</button><button class="btn s" data-bprint="'+b.id+'">🖨 প্রিন্ট</button>'+(isMgr?'<button class="btn s" data-bdelr="'+b.id+'" style="color:var(--rel)">মুছুন</button>':'')+'</div></div>').join(""):'<div class="empty">কোনো সংরক্ষিত বিল নেই</div>'}
-function rlLoad(b){V={id:b.id,title:b.title||"",adate:b.adate||"",rdate:b.rdate||"",pname:b.pname||"",age:b.age||"",op:b.op||"",reg:b.reg||"",unit:b.unit||"",admId:b.admId||"",rows:Array.from({length:10},(_,i)=>b.rows&&b.rows[i]?{l:b.rows[i].l||"",a:b.rows[i].a||""}:{l:"",a:""}),words:b.words||"",wm:!!b.wm};RLM="bill";rlTabSet(1);V.id=b.id;rlForm();$("rlst").textContent="সংরক্ষিত বিল খোলা হয়েছে — বদলে আবার সংরক্ষণ করলে আপডেট হবে";window.scrollTo(0,0)}
+$("rlst").textContent=BILLS.some(x=>x.admId===a.id&&!x.deleted)?"⚠ এই ভর্তির জন্য আগে বিল সংরক্ষণ করা হয়েছে (সংরক্ষিত বিল ট্যাবে দেখুন)":""}
+function rlList(){const q=lat($("rlq2").value).trim().toLowerCase(),sd=$("rlshd")&&$("rlshd").checked;const L=BILLS.filter(b=>(sd||!b.deleted)&&(!q||lat(b.pname).toLowerCase().includes(q)||lat(b.reg||"").toLowerCase().includes(q))).sort((a,b)=>(b.rdate||"").localeCompare(a.rdate||"")||(b.createdAt||0)-(a.createdAt||0));
+$("rllist").innerHTML=L.length?L.map(b=>'<div class="rlit" style="'+(b.deleted?'opacity:.6':'')+'"><b>'+esc(b.pname)+' <small style="display:inline">· টাকা '+bn(b.total||0)+'</small></b><small>রিলিজ '+dfm(b.rdate)+(b.reg?' · রেজি '+esc(b.reg):'')+(b.op?' · '+esc(b.op):'')+'</small><small style="line-height:1.5">'+whoL(b)+'</small><div class="pr" style="margin-top:6px">'+(b.deleted?(isMgr?'<button class="btn s" data-brest="'+b.id+'">↩ ফিরিয়ে আনুন</button>':''):'<button class="btn s" data-bopen="'+b.id+'">খুলুন / এডিট</button><button class="btn s" data-bprint="'+b.id+'">🖨 প্রিন্ট</button>'+(isMgr?'<button class="btn s" data-bdelr="'+b.id+'" style="color:var(--rel)">মুছুন</button>':''))+'</div></div>').join(""):'<div class="empty">কোনো সংরক্ষিত বিল নেই</div>'}
+function rlLoad(b){V={id:b.id,title:b.title||"",adate:b.adate||"",rdate:b.rdate||"",pname:b.pname||"",age:b.age||"",op:b.op||"",reg:b.reg||"",unit:b.unit||"",admId:b.admId||"",rows:Array.from({length:10},(_,i)=>b.rows&&b.rows[i]?{l:b.rows[i].l||"",a:b.rows[i].a||""}:{l:"",a:""}),words:b.words||"",wm:!!b.wm};RLM="bill";rlTabSet(1);V.id=b.id;rlForm();$("rlst").innerHTML="সংরক্ষিত বিল খোলা হয়েছে — বদলে আবার সংরক্ষণ করলে আপডেট হবে<br>"+whoL(b);window.scrollTo(0,0)}
 function rlPrint(){const v=V,rows=v.rows.filter(r=>r.l.trim()||r.a.trim()),tot=rlTot();let n=0;
 let h='<div class="rlp"><h3>'+esc(v.title)+'</h3><div class="dts">'+(v.adate?'ভর্তির তারিখঃ '+dfm(v.adate)+'<br>':'')+(v.rdate?'রিলিজ তারিখঃ '+dfm(v.rdate):'')+'</div>'
 +'<div class="g2"><span>রোগীর নামঃ '+esc(v.pname)+'</span><span>'+(v.age.trim()?'বয়সঃ '+esc(bn(v.age)):'')+'</span></div>'
@@ -570,22 +570,25 @@ rows.forEach(r=>{n++;const a=amt(r.a);h+='<tr><td class="c">'+bn(String(n).padSt
 h+='<tr><td colspan="2" class="r">সর্বমোট বিল</td><td class="m">'+bn(tot)+'/-</td></tr><tr><td colspan="3">কথায়ঃ '+esc(v.words)+'</td></tr></table>'
 +'<div class="sg">ম্যানেজার<br>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</div></div>';
 $("rlps").innerHTML=h;setTimeout(()=>window.print(),50)}
+const nm0=()=>me?me.email.split("@")[0]:"",rl0=()=>isMgr?"ম্যানেজার":isCo?"কোঅর্ডিনেটর":"ডেস্ক";
+const tmf=ts=>ts?new Date(ts).toLocaleString("bn-BD",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const whoL=b=>{let s="রিলিজ করেছেন: <strong>"+esc(b.byName||"অজানা")+"</strong>"+(b.byRole?" ("+b.byRole+")":"")+" · "+tmf(b.createdAt);if(b.upName&&b.updatedAt&&b.updatedAt-(b.createdAt||0)>60000)s+="<br>শেষ এডিট: <strong>"+esc(b.upName)+"</strong>"+(b.upRole?" ("+b.upRole+")":"")+" · "+tmf(b.updatedAt);if(b.deleted)s+="<br>🗑 মুছেছেন: <strong>"+esc(b.delName||"অজানা")+"</strong>"+(b.delRole?" ("+b.delRole+")":"")+" · "+tmf(b.delAt);return s};
 async function rlSave(){const st=$("rlst"),say=(m,bad)=>{st.textContent=m;st.style.color=bad?"var(--rel)":"var(--pri)"};
 if(!(V.pname||"").trim()){say("আগে রোগীর নাম লিখুন",1);return}
 if(RLM==="demo"){rlPrint();return}
 if(!me)return;const rows=V.rows.filter(r=>r.l.trim()||r.a.trim()),total=rlTot(),neu=!V.id;if(neu)V.id=doc(collection(db,"bills")).id;
-const o={title:V.title,adate:V.adate,rdate:V.rdate,pname:V.pname.trim(),age:V.age,op:V.op,reg:V.reg,unit:V.unit,admId:V.admId,rows,total,words:V.words,wm:V.wm,updatedBy:me.uid,updatedAt:Date.now()};if(neu){o.createdAt=Date.now();o.createdBy=me.uid}
+const o={title:V.title,adate:V.adate,rdate:V.rdate,pname:V.pname.trim(),age:V.age,op:V.op,reg:V.reg,unit:V.unit,admId:V.admId,rows,total,words:V.words,wm:V.wm,updatedBy:me.uid,updatedAt:Date.now()};if(neu){o.createdAt=Date.now();o.createdBy=me.uid;o.byName=nm0();o.byRole=rl0()}o.upName=nm0();o.upRole=rl0();
 try{await setDoc(doc(db,"bills",V.id),o,{merge:true})}catch(e){if(neu)V.id=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ bills কালেকশনের অনুমতি দিন।",1);return}
 let note=neu?"✓ বিল সংরক্ষিত":"✓ বিল আপডেট হয়েছে";
 if(neu&&V.unit&&/^\d{4}-\d{2}-\d{2}$/.test(V.rdate||"")){try{const me0=RLADM.find(x=>x.id===V.admId),nw2=RLADM.find(x=>x.unit===V.unit&&x.id!==V.admId&&((x.date||"")>(V.adate||"")||((x.date||"")===(V.adate||"")&&(x.createdAt||0)>((me0&&me0.createdAt)||0))));
 if(nw2)note+=" · কেবিনে নতুন রোগী ভর্তি আছে, তাই কেবিনের অবস্থা বদলানো হয়নি";else{const rf=doc(db,"entries",V.rdate+"__"+V.unit),sn=await getDoc(rf),bk=sn.exists()?(sn.data().bookings||[]).filter(x=>x&&x.name):[];await setDoc(rf,{date:V.rdate,unit:V.unit,status:bk.length?"r":"v",bookings:bk,updatedBy:me.uid,updatedAt:Date.now()});note+=bk.length?" · কেবিন রিলিজ হয়েছে":" · কেবিন ফাঁকা হয়েছে"}}catch(e){note+=" · কেবিনের অবস্থা বদলানো যায়নি"}}
 say(note);rlPrint()}
 $("rlt1").onclick=()=>rlTabSet(1);$("rlt2").onclick=()=>rlTabSet(2);$("rlt3").onclick=()=>rlTabSet(3);
-$("rlq").oninput=rlRes;$("rlq2").oninput=rlList;$("rlsave").onclick=rlSave;$("rlreset").onclick=()=>rlNew();
-$("vrl").addEventListener("click",e=>{const b=e.target.closest("[data-rid],[data-bopen],[data-bprint],[data-bdelr],#rlauto");if(!b)return;
+$("rlq").oninput=rlRes;$("rlq2").oninput=rlList;$("rlshd").onchange=rlList;$("rlsave").onclick=rlSave;$("rlreset").onclick=()=>rlNew();
+$("vrl").addEventListener("click",e=>{const b=e.target.closest("[data-rid],[data-bopen],[data-bprint],[data-bdelr],[data-brest],#rlauto");if(!b)return;
 if(b.id==="rlauto"){e.preventDefault();V.wm=false;rlCalc();return}
-if(b.dataset.rid)rlPick(b.dataset.rid);else{const x=BILLS.find(y=>y.id===(b.dataset.bopen||b.dataset.bprint||b.dataset.bdelr));if(!x)return;
-if(b.dataset.bopen)rlLoad(x);else if(b.dataset.bprint){rlLoad(x);setTimeout(rlPrint,100)}else if(confirm(x.pname+" এর বিলটি মুছবেন?"))deleteDoc(doc(db,"bills",x.id)).catch(()=>alert("মোছা যায়নি"))}});
+if(b.dataset.rid)rlPick(b.dataset.rid);else{const x=BILLS.find(y=>y.id===(b.dataset.bopen||b.dataset.bprint||b.dataset.bdelr||b.dataset.brest));if(!x)return;
+if(b.dataset.bopen)rlLoad(x);else if(b.dataset.bprint){rlLoad(x);setTimeout(rlPrint,100)}else if(b.dataset.brest)setDoc(doc(db,"bills",x.id),{deleted:false,delName:"",delRole:"",delAt:0,updatedBy:me.uid,updatedAt:Date.now()},{merge:true}).catch(()=>alert("হয়নি"));else if(confirm(x.pname+" এর বিলটি মুছবেন?\n(তালিকা থেকে সরে যাবে, কে মুছলেন সেই তথ্য থাকবে)"))setDoc(doc(db,"bills",x.id),{deleted:true,delName:nm0(),delRole:rl0(),delBy:me.uid,delAt:Date.now()},{merge:true}).catch(()=>alert("মোছা যায়নি"))}});
 $("vrl").addEventListener("input",e=>{const d=e.target.dataset;if(!V)return;if(d.k){V[d.k]=e.target.value}else if(d.rl!=null)V.rows[+d.rl].l=e.target.value;else if(d.ra!=null){V.rows[+d.ra].a=e.target.value;rlCalc()}else if(e.target.id==="rlw"){V.words=e.target.value;V.wm=true}});
 $("h7").onclick=()=>setMode(7);$("h4").onclick=()=>setMode(4);$("h5").onclick=()=>setMode(5);$("h6").onclick=()=>setMode(6);
 
