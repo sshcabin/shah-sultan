@@ -412,8 +412,8 @@ function start(user){me=user;adminStart();$("login").classList.add("hide");$("ap
 subs.push(onSnapshot(doc(db,"users",user.uid),s=>{const rl=s.exists()?s.data().role:"";isMgr=rl==="manager";isCo=rl==="coordinator";isStf=isMgr||isCo;render(true);if(mode===4)dRender();else if(mode===5)pRender();else if(mode===6)bkRender();nvRestore()},()=>{}));
 subs.push(onSnapshot(doc(db,"config","main"),s=>{cfgOk=true;CFG=s.exists()?s.data():null;if(CFG&&!CFG.wards)CFG.wards=[];render()},()=>setStat(false,"সংযোগ নেই")));subDay()}
 let nvDone=false;
-function nvSave(){if(!nvDone)return;try{sessionStorage.setItem("ss_nav",JSON.stringify({m:mode,t:tab}))}catch(e){}}
-function nvRestore(){try{localStorage.removeItem("ss_nav")}catch(e){}if(nvDone)return;nvDone=true;try{const o=JSON.parse(sessionStorage.getItem("ss_nav")||"null");if(!o)return;if(o.t&&o.t!==tab&&(o.t!==3||isStf))setTab(o.t);if(o.m!=null&&o.m!==mode)setMode(o.m)}catch(e){}}
+function nvSave(){if(!nvDone)return;try{sessionStorage.setItem("ss_nav",JSON.stringify({m:mode,t:tab,r:rlTab}))}catch(e){}}
+function nvRestore(){try{localStorage.removeItem("ss_nav")}catch(e){}if(nvDone)return;nvDone=true;try{const o=JSON.parse(sessionStorage.getItem("ss_nav")||"null");if(!o)return;if(o.t&&o.t!==tab&&(o.t!==3||isStf))setTab(o.t);if(o.r>=1&&o.r<=3)rlTab=o.r;if(o.m!=null&&o.m!==mode)setMode(o.m)}catch(e){}}
 function stop(){nvDone=false;subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;isCo=false;isStf=false;if(unsubB){unsubB();unsubB=null}BILLS=[];CFG=null;cfgOk=false;E={};occStop();adminStop();adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
 
 // ====== ডাক্তার / ব্লগ ও তথ্য / বুকিং (ভিজিটর সাইটের জন্য)
@@ -547,7 +547,7 @@ V.rows.forEach((r,i)=>{h+='<div class="rlr"><span>'+bn(i+1)+'</span><input data-
 h+='<div class="rltt"><span>সর্বমোট বিল</span><span id="rltot">০</span></div><label>কথায় (এডিট করা যায়) <a href="#" id="rlauto" style="float:right">↻ স্বয়ংক্রিয়</a></label><textarea id="rlw" rows="2"></textarea></div>';
 $("rlform").innerHTML=h;rlCalc();$("rlsave").textContent=RLM==="demo"?"🖨 প্রিন্ট (সংরক্ষণ হবে না)":"💾 সংরক্ষণ ও প্রিন্ট"}
 function rlCalc(){const s=rlTot();$("rltot").textContent=bn(s);if(!V.wm)V.words=s>0?nw(s)+" টাকা মাত্র।":"";$("rlw").value=V.words}
-function rlTabSet(n){rlTab=n;[1,2,3].forEach(i=>$("rlt"+i).className=i===n?"on":"");$("rlnew").className=n===2?"hide":"";$("rlsav").className=n===2?"":"hide";$("rlsr").className=n===3?"hide":"";
+function rlTabSet(n){rlTab=n;nvSave();[1,2,3].forEach(i=>$("rlt"+i).className=i===n?"on":"");$("rlnew").className=n===2?"hide":"";$("rlsav").className=n===2?"":"hide";$("rlsr").className=n===3?"hide":"";
 if(n!==2){const m=n===3?"demo":"bill";if(m!==RLM||!V){RLM=m;rlNew()}else{rlForm()}}else rlList()}
 function rlEnter(){rlTabSet(rlTab);const lo=ymd(new Date(Date.now()-400*864e5));
 getDocs(query(collection(db,"registry"),where("date",">=",lo))).then(q=>{RLADM=q.docs.map(x=>({id:x.id,...x.data()}));rlRes()}).catch(()=>{});
