@@ -192,6 +192,18 @@ textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);bor
 .bkf{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}.bkf select,.bkf input{min-width:0}
 .bkpb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .bkser{display:inline-block;background:var(--pri);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:14px;margin-left:6px}
+.rlps{display:none}
+.rlscr{padding-bottom:30px}.rlq{margin:8px 0}.rlq input{width:100%}
+.rlit{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;margin:6px 0;font:inherit;color:inherit;cursor:pointer}
+.rlit b{display:block;font-size:15px}.rlit small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.rlit .tg{float:right;font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px;background:rgba(15,118,110,.14);color:#0f766e}.rlit .tg.w{background:rgba(217,119,6,.15);color:#b45309}
+.rlf{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:10px}.rlf label{display:block;font-size:12px;color:var(--mut);margin:9px 0 3px}.rlf .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rlf input,.rlf textarea{width:100%}
+.rlr{display:grid;grid-template-columns:22px 1fr 96px;gap:6px;align-items:center;margin:5px 0}.rlr span{font-size:12px;color:var(--mut);text-align:center}
+.rltt{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-top:10px;padding:8px 10px;background:rgba(15,118,110,.1);border-radius:10px}
+@media print{#vrl .rlscr{display:none!important}#vrl .rlps{display:block!important;color:#000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rlp{padding:64mm 18mm 0;font-size:12pt;line-height:1.55;font-family:inherit}.rlp h3{text-align:center;margin:0 0 6mm;font-size:15pt;text-decoration:underline;font-weight:700}
+.rlp .dts{text-align:right;margin-bottom:9mm;padding-right:12mm}.rlp .g2{display:flex;justify-content:space-between;margin:3mm 0}.rlp .g2 span:last-child{padding-right:20mm}
+.rlp table{width:100%;border-collapse:collapse;margin-top:8mm;font-size:12pt}.rlp td,.rlp th{border:.3mm solid #000;padding:1mm 3mm}.rlp th{font-weight:500;background:none!important;color:#000!important}.rlp td.c{text-align:center;width:24mm}.rlp td.m{text-align:right;width:36mm;white-space:nowrap}.rlp td.r{text-align:right}
+.rlp .sg{margin-top:26mm;line-height:1.6}}
 .bkps{display:none}
 @media print{#vbk .bkscr{display:none!important}#vbk .bkps{display:block!important;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11pt}
 .bkps .pg{break-after:page;page-break-after:always}.bkps .pg:last-child{break-after:auto;page-break-after:auto}
@@ -236,7 +248,7 @@ body.home .hmb{position:relative;z-index:2}
 <div id="app" class="hide">
 <header><div class="brand"><div class="logo lgslot">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p>কেবিন ও ওয়ার্ড ডেইলি শিট</p></div><div class="who"><b id="role">—</b><span><i class="dot" id="dot"></i><span id="sync">সংযোগ…</span></span><a id="out">বের হন</a></div></div></header>
 <main>
-<div id="vhome"><div class="hmw"><div class="hmb"><button id="h1"><span>🛏</span><b>কেবিন</b></button><button id="h2"><span>📝</span><b>ভর্তি</b></button><button id="h3"><span>📖</span><b>রেজি বই</b></button><button id="h4"><span>🩺</span><b>ডাক্তার</b></button><button id="h5"><span>📰</span><b>ব্লগ ও তথ্য</b></button><button id="h6"><span>📞</span><b>বুকিং</b><u class="bdg hide" id="bkb"></u></button></div></div>
+<div id="vhome"><div class="hmw"><div class="hmb"><button id="h1"><span>🛏</span><b>কেবিন</b></button><button id="h2"><span>📝</span><b>ভর্তি</b></button><button id="h3"><span>📖</span><b>রেজি বই</b></button><button id="h4"><span>🩺</span><b>ডাক্তার</b></button><button id="h5"><span>📰</span><b>ব্লগ ও তথ্য</b></button><button id="h7" class="hide"><span>🧾</span><b>রিলিজ বিল</b></button><button id="h6"><span>📞</span><b>বুকিং</b><u class="bdg hide" id="bkb"></u></button></div></div>
 <details class="set hide" id="set"><summary>⚙ সেটিংস (ম্যানেজার)</summary>
 <h4>লোগো</h4><div class="lgrow"><div class="logo lgslot">+</div><label class="btn s" style="cursor:pointer">লোগো পরিবর্তন করুন<input type="file" id="lf" accept="image/png,image/jpeg,image/webp" class="hide"></label><button class="btn s" id="lrm">লোগো সরান</button></div>
 <h4>কেবিন</h4><div class="l"><input id="nc" placeholder="নতুন কেবিন নম্বর" inputmode="numeric"><button class="btn" id="ac">যোগ</button></div><div class="cl" id="cl"></div>
@@ -292,6 +304,13 @@ body.home .hmb{position:relative;z-index:2}
 <label>শিরোনাম *</label><input id="p_title"><label>লেখা *</label><textarea id="p_body" rows="9"></textarea>
 </div>
 <div class="ovf"><label class="chk"><input type="checkbox" id="p_pub"> প্রকাশ করুন (বন্ধ থাকলে খসড়া)</label><div class="pr"><button class="btn" id="psave">সংরক্ষণ</button><button class="btn s" id="pcancel">বাতিল</button></div></div></div></div>
+<div id="vrl" class="hide"><div class="rlscr"><h2 class="vt">🧾 রিলিজ বিল</h2>
+<div class="tabs" id="rlt"><button id="rlt1" class="on">রিলিজ বিল</button><button id="rlt2">সংরক্ষিত বিল</button><button id="rlt3">ডেমো ভাউচার</button></div>
+<div id="rlnew"><div id="rlsr"><div class="rlq"><input id="rlq" placeholder="রোগী খুঁজুন: নাম / রেজি নং" autocomplete="off"></div><div id="rlres"></div></div>
+<div id="rlform"></div>
+<div class="pr" style="flex-wrap:wrap"><button class="btn" id="rlsave" type="button">💾 সংরক্ষণ ও প্রিন্ট</button><button class="btn s" id="rlreset" type="button">নতুন ফর্ম</button></div><div id="rlst" class="note" style="padding:4px 2px"></div></div>
+<div id="rlsav" class="hide"><div class="rlq"><input id="rlq2" placeholder="সংরক্ষিত বিলে খুঁজুন: নাম / রেজি নং" autocomplete="off"></div><div id="rllist"></div></div>
+</div><div class="rlps" id="rlps"></div></div>
 <div id="vrg" class="hide">
 <div class="rgscr">
 <div class="rgbar"><div class="date"><button class="ib" data-rgm="-1">‹</button><b id="rgml"></b><button class="ib" data-rgm="1">›</button></div><input id="rgq" placeholder="খুঁজুন: নাম / রেজি / মোবাইল"></div>
@@ -328,7 +347,7 @@ const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const SL={o:"ভর্তি",r:"রিলিজ",v:"ফাঁকা"};
-let auth,db,me=null,isMgr=false,CFG=null,cfgOk=false,E={},logo="",cur=new Date(),mo=new Date(),floor="all",st="all",tab=1,unsubE=null,dirty=false,timers={},pend=null,subs=[],mode=0,A={},isCo=false,isStf=false;
+let auth,db,me=null,isMgr=false,CFG=null,cfgOk=false,E={},logo="",cur=new Date(),mo=new Date(),floor="all",st="all",tab=1,unsubE=null,dirty=false,timers={},pend=null,subs=[],mode=0,A={},isCo=false,isStf=false,unsubB=null,BILLS=[];
 const key=()=>ymd(cur);
 function showLogo(){const w=$("hmwm");if(w)w.innerHTML=logo&&logo.indexOf("data:image/")===0?'<img alt="" src="'+logo+'">':"<i>শাহ সুলতান হসপিটাল<br>অ্যান্ড ডায়াগনস্টিক সেন্টার</i>";document.querySelectorAll(".lgslot").forEach(e=>{if(logo&&logo.indexOf("data:image/")===0){e.innerHTML='<img alt="" src="'+logo+'">'}else e.textContent="+"})}
 function msg(t){const m=$("msg");m.textContent=t||"";m.className="note"+(t?"":" hide")}
@@ -353,7 +372,7 @@ const ok=u=>(floor==="all"||floor===u.f)&&(st==="all"||rec(u.id).s===st);
 function render(force){fillLists();
 $("dl").textContent=cur.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
 $("role").textContent=(me?me.email.split("@")[0]+" · ":"")+(isMgr?"ম্যানেজার":isCo?"কোঅর্ডিনেটর":"ডেস্ক");
-$("t3").className=isStf?"":"hide";$("h4").className=isStf?"":"hide";$("h5").className=isStf?"":"hide";$("infod").className="set"+(isMgr?"":" hide");$("set").className="set"+(isMgr?"":" hide");
+$("t3").className=isStf?"":"hide";$("h4").className=isStf?"":"hide";$("h7").className=isStf?"":"hide";$("h5").className=isStf?"":"hide";$("infod").className="set"+(isMgr?"":" hide");$("set").className="set"+(isMgr?"":" hide");
 if(tab===2)report();
 const ae=document.activeElement;if(!force&&ae&&ae.tagName==="INPUT"&&$("units").contains(ae)){dirty=true;return}dirty=false;
 if(cfgOk&&!CFG){msg(isMgr?"এখনো সেটআপ নেই।":"ম্যানেজার এখনো কেবিন ও ওয়ার্ড সেটআপ করেননি।");$("units").innerHTML=isMgr?'<div class="empty"><button class="btn" id="seed">ডিফল্ট কেবিন ও ওয়ার্ড তৈরি করুন</button></div>':"";return}
@@ -395,7 +414,7 @@ subs.push(onSnapshot(doc(db,"config","main"),s=>{cfgOk=true;CFG=s.exists()?s.dat
 let nvDone=false;
 function nvSave(){if(!nvDone)return;try{sessionStorage.setItem("ss_nav",JSON.stringify({m:mode,t:tab}))}catch(e){}}
 function nvRestore(){try{localStorage.removeItem("ss_nav")}catch(e){}if(nvDone)return;nvDone=true;try{const o=JSON.parse(sessionStorage.getItem("ss_nav")||"null");if(!o)return;if(o.t&&o.t!==tab&&(o.t!==3||isStf))setTab(o.t);if(o.m!=null&&o.m!==mode)setMode(o.m)}catch(e){}}
-function stop(){nvDone=false;subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;isCo=false;isStf=false;CFG=null;cfgOk=false;E={};occStop();adminStop();adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
+function stop(){nvDone=false;subs.forEach(f=>f());subs=[];if(unsubE)unsubE();unsubE=null;me=null;isMgr=false;isCo=false;isStf=false;if(unsubB){unsubB();unsubB=null}BILLS=[];CFG=null;cfgOk=false;E={};occStop();adminStop();adReset();$("app").classList.add("hide");$("login").classList.remove("hide")}
 
 // ====== ডাক্তার / ব্লগ ও তথ্য / বুকিং (ভিজিটর সাইটের জন্য)
 const DN=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"],DORD=[6,0,1,2,3,4,5];
@@ -411,7 +430,7 @@ unsubAd.push(onSnapshot(collection(db,"doctors"),s=>{DOC=s.docs.map(d=>Object.as
 unsubAd.push(onSnapshot(collection(db,"posts"),s=>{POSTS=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(mode===5)pRender()},er));
 unsubAd.push(onSnapshot(doc(db,"public","info"),s=>{INFO=s.exists()?s.data():{};if(mode===5&&!infoDirty)iFill()},er))}
 function adminStop(){unsubAd.forEach(f=>f());unsubAd=[];BK=[];DOC=[];POSTS=[];INFO={};bkBadge()}
-function adEnter(m){if(m===4)dRender();else if(m===5){iFill();pRender()}else if(m===6)bkRender()}
+function adEnter(m){if(m===7)rlEnter();else if(m===4)dRender();else if(m===5){iFill();pRender()}else if(m===6)bkRender()}
 // ---- ডাক্তার
 function dRender(){const L=dSorted();let h='<div class="sec">ডাক্তার তালিকা<small>'+bn(L.length)+' জন</small></div><button class="btn" id="dnew">＋ নতুন ডাক্তার</button><div class="dlist">';
 if(!L.length)h+='<div class="empty">এখনো কোনো ডাক্তার যোগ করা হয়নি।</div>';
@@ -509,7 +528,66 @@ dates.forEach(t=>{const G=L.filter(b=>(b.date||"")===t);
  h+='</div>'});
 $("bkps").innerHTML=h;setTimeout(()=>window.print(),80)}
 $("bkpd").onclick=()=>bkPrint("done");$("bkpa").onclick=()=>bkPrint("all");
-$("h4").onclick=()=>setMode(4);$("h5").onclick=()=>setMode(5);$("h6").onclick=()=>setMode(6);
+
+/* ===== রিলিজ বিল ===== */
+const RLR=["সার্জন ফি","সহকারী সার্জন ফি","অজ্ঞান ডাক্তার ফি","ডিউটি ডাক্তার ফি","ওটি চার্জ","সার্ভিস চার্জ","বেড ভাড়া, কেবিন","ঔষধ বিল, অপারেশন"];
+const WD="শূন্য,এক,দুই,তিন,চার,পাঁচ,ছয়,সাত,আট,নয়,দশ,এগারো,বারো,তেরো,চৌদ্দ,পনেরো,ষোল,সতেরো,আঠারো,উনিশ,বিশ,একুশ,বাইশ,তেইশ,চব্বিশ,পঁচিশ,ছাব্বিশ,সাতাশ,আটাশ,ঊনত্রিশ,ত্রিশ,একত্রিশ,বত্রিশ,তেত্রিশ,চৌত্রিশ,পঁয়ত্রিশ,ছত্রিশ,সাঁইত্রিশ,আটত্রিশ,ঊনচল্লিশ,চল্লিশ,একচল্লিশ,বিয়াল্লিশ,তেতাল্লিশ,চুয়াল্লিশ,পঁয়তাল্লিশ,ছেচল্লিশ,সাতচল্লিশ,আটচল্লিশ,ঊনপঞ্চাশ,পঞ্চাশ,একান্ন,বাহান্ন,তিপ্পান্ন,চুয়ান্ন,পঞ্চান্ন,ছাপ্পান্ন,সাতান্ন,আটান্ন,ঊনষাট,ষাট,একষট্টি,বাষট্টি,তেষট্টি,চৌষট্টি,পঁয়ষট্টি,ছেষট্টি,সাতষট্টি,আটষট্টি,ঊনসত্তর,সত্তর,একাত্তর,বাহাত্তর,তিয়াত্তর,চুয়াত্তর,পঁচাত্তর,ছিয়াত্তর,সাতাত্তর,আটাত্তর,ঊনআশি,আশি,একাশি,বিরাশি,তিরাশি,চুরাশি,পঁচাশি,ছিয়াশি,সাতাশি,অষ্টাশি,ঊননব্বই,নব্বই,একানব্বই,বিরানব্বই,তিরানব্বই,চুরানব্বই,পঁচানব্বই,ছিয়ানব্বই,সাতানব্বই,আটানব্বই,নিরানব্বই".split(",");
+function nw(n){n=Math.floor(n);if(!n)return"শূন্য";const p=[],cr=Math.floor(n/1e7),lk=Math.floor(n/1e5)%100,th=Math.floor(n/1e3)%100,hu=Math.floor(n/100)%10,rm=n%100;
+if(cr)p.push((cr>99?nw(cr):WD[cr])+" কোটি");if(lk)p.push(WD[lk]+" লক্ষ");if(th)p.push(WD[th]+" হাজার");if(hu)p.push(WD[hu]+"শত");if(rm)p.push(WD[rm]);return p.join(" ")}
+let V=null,RLM="bill",RLADM=[],rlTab=1;
+const dfm=d=>d?bn(String(d).split("-").reverse().join("/")):"";
+const amt=s=>{const n=parseFloat(lat(s).replace(/[^\d.]/g,""));return isNaN(n)?0:n};
+const rlTot=()=>V.rows.reduce((s,r)=>s+amt(r.a),0);
+function rlNew(){V={id:null,title:"অপারেশনের বিল",adate:"",rdate:ymd(new Date()),pname:"",age:"",op:"",reg:"",unit:"",admId:"",rows:Array.from({length:10},(_,i)=>({l:RLR[i]||"",a:""})),words:"",wm:false};rlForm();$("rlst").textContent=""}
+function rlForm(){const f=(k,l,ph,ex)=>'<label>'+l+'</label><input data-k="'+k+'" value="'+esc(V[k])+'" placeholder="'+(ph||"")+'" '+(ex||"")+'>';
+let h='<div class="rlf">'+f("title","বিলের শিরোনাম (এডিট করা যায়)")+'<div class="g2"><div>'+f("adate","ভর্তির তারিখ","","type=date")+'</div><div>'+f("rdate","রিলিজ তারিখ","","type=date")+'</div></div>'
++f("pname","রোগীর নাম")+'<div class="g2"><div>'+f("age","বয়স","যেমন ৩৫ বছর")+'</div><div>'+f("reg","রেজি নং")+'</div></div>'+f("op","অপারেশনের নাম")
++'<label>বিবরণ ও টাকা (ফাঁকা সারি প্রিন্টে আসবে না)</label>';
+V.rows.forEach((r,i)=>{h+='<div class="rlr"><span>'+bn(i+1)+'</span><input data-rl="'+i+'" value="'+esc(r.l)+'" placeholder="বিবরণ"><input data-ra="'+i+'" inputmode="decimal" value="'+esc(r.a)+'" placeholder="টাকা"></div>'});
+h+='<div class="rltt"><span>সর্বমোট বিল</span><span id="rltot">০</span></div><label>কথায় (এডিট করা যায়) <a href="#" id="rlauto" style="float:right">↻ স্বয়ংক্রিয়</a></label><textarea id="rlw" rows="2"></textarea></div>';
+$("rlform").innerHTML=h;rlCalc();$("rlsave").textContent=RLM==="demo"?"🖨 প্রিন্ট (সংরক্ষণ হবে না)":"💾 সংরক্ষণ ও প্রিন্ট"}
+function rlCalc(){const s=rlTot();$("rltot").textContent=bn(s);if(!V.wm)V.words=s>0?nw(s)+" টাকা মাত্র।":"";$("rlw").value=V.words}
+function rlTabSet(n){rlTab=n;[1,2,3].forEach(i=>$("rlt"+i).className=i===n?"on":"");$("rlnew").className=n===2?"hide":"";$("rlsav").className=n===2?"":"hide";$("rlsr").className=n===3?"hide":"";
+if(n!==2){const m=n===3?"demo":"bill";if(m!==RLM||!V){RLM=m;rlNew()}else{rlForm()}}else rlList()}
+function rlEnter(){rlTabSet(rlTab);const lo=ymd(new Date(Date.now()-400*864e5));
+getDocs(query(collection(db,"registry"),where("date",">=",lo))).then(q=>{RLADM=q.docs.map(x=>({id:x.id,...x.data()}));rlRes()}).catch(()=>{});
+if(!unsubB)unsubB=onSnapshot(collection(db,"bills"),q=>{BILLS=q.docs.map(x=>({id:x.id,...x.data()}));if(rlTab===2)rlList();rlRes()},()=>{})}
+function rlRes(){const q=lat($("rlq").value).trim().toLowerCase(),b=$("rlres");if(!q){b.innerHTML="";return}
+const L=RLADM.filter(a=>lat(a.pname).toLowerCase().includes(q)||lat(a.reg||"").toLowerCase().includes(q)).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0)).slice(0,25);
+b.innerHTML=L.length?L.map(a=>{const bl=BILLS.some(x=>x.admId===a.id);return '<button class="rlit" type="button" data-rid="'+a.id+'">'+(bl?'<span class="tg">বিল হয়েছে</span>':'')+'<b>'+esc(a.pname)+'</b><small>ভর্তি '+dfm(a.date)+(a.place?' · '+esc(a.place):'')+(a.reg?' · রেজি '+esc(a.reg):'')+(a.op?' · '+esc(a.op):'')+'</small></button>'}).join(""):'<div class="empty">কিছু পাওয়া যায়নি</div>'}
+function rlPick(id){const a=RLADM.find(x=>x.id===id);if(!a)return;let ag="";try{ag=JSON.parse(a.form||"{}").age||""}catch(e){}
+V.pname=a.pname||"";V.age=ag;V.op=a.op||"";V.reg=a.reg||"";V.adate=a.date||"";V.unit=a.unit||"";V.admId=a.id;V.id=null;rlForm();$("rlres").innerHTML="";$("rlq").value="";$("rlform").scrollIntoView({behavior:"smooth"});
+$("rlst").textContent=BILLS.some(x=>x.admId===a.id)?"⚠ এই ভর্তির জন্য আগে বিল সংরক্ষণ করা হয়েছে (সংরক্ষিত বিল ট্যাবে দেখুন)":""}
+function rlList(){const q=lat($("rlq2").value).trim().toLowerCase();const L=BILLS.filter(b=>!q||lat(b.pname).toLowerCase().includes(q)||lat(b.reg||"").toLowerCase().includes(q)).sort((a,b)=>(b.rdate||"").localeCompare(a.rdate||"")||(b.createdAt||0)-(a.createdAt||0));
+$("rllist").innerHTML=L.length?L.map(b=>'<div class="rlit"><b>'+esc(b.pname)+' <small style="display:inline">· টাকা '+bn(b.total||0)+'</small></b><small>রিলিজ '+dfm(b.rdate)+(b.reg?' · রেজি '+esc(b.reg):'')+(b.op?' · '+esc(b.op):'')+'</small><div class="pr" style="margin-top:6px"><button class="btn s" data-bopen="'+b.id+'">খুলুন / এডিট</button><button class="btn s" data-bprint="'+b.id+'">🖨 প্রিন্ট</button>'+(isMgr?'<button class="btn s" data-bdelr="'+b.id+'" style="color:var(--rel)">মুছুন</button>':'')+'</div></div>').join(""):'<div class="empty">কোনো সংরক্ষিত বিল নেই</div>'}
+function rlLoad(b){V={id:b.id,title:b.title||"",adate:b.adate||"",rdate:b.rdate||"",pname:b.pname||"",age:b.age||"",op:b.op||"",reg:b.reg||"",unit:b.unit||"",admId:b.admId||"",rows:Array.from({length:10},(_,i)=>b.rows&&b.rows[i]?{l:b.rows[i].l||"",a:b.rows[i].a||""}:{l:"",a:""}),words:b.words||"",wm:!!b.wm};RLM="bill";rlTabSet(1);V.id=b.id;rlForm();$("rlst").textContent="সংরক্ষিত বিল খোলা হয়েছে — বদলে আবার সংরক্ষণ করলে আপডেট হবে";window.scrollTo(0,0)}
+function rlPrint(){const v=V,rows=v.rows.filter(r=>r.l.trim()||r.a.trim()),tot=rlTot();let n=0;
+let h='<div class="rlp"><h3>'+esc(v.title)+'</h3><div class="dts">'+(v.adate?'ভর্তির তারিখঃ '+dfm(v.adate)+'<br>':'')+(v.rdate?'রিলিজ তারিখঃ '+dfm(v.rdate):'')+'</div>'
++'<div class="g2"><span>রোগীর নামঃ '+esc(v.pname)+'</span><span>'+(v.age.trim()?'বয়সঃ '+esc(bn(v.age)):'')+'</span></div>'
++((v.op.trim()||v.reg.trim())?'<div class="g2"><span>'+(v.op.trim()?'অপারেশনের নামঃ <b>'+esc(v.op)+'</b>':'')+'</span><span>'+(v.reg.trim()?'রেজি:নং-'+esc(bn(v.reg)):'')+'</span></div>':'')
++'<table><tr><th class="c">ক্রমিক নং</th><th>বিবরণ</th><th class="m" style="text-align:center">টাকা</th></tr>';
+rows.forEach(r=>{n++;const a=amt(r.a);h+='<tr><td class="c">'+bn(String(n).padStart(2,"0"))+'</td><td>'+esc(r.l)+'</td><td class="m">'+(a?bn(a)+'/-':'')+'</td></tr>'});
+h+='<tr><td colspan="2" class="r">সর্বমোট বিল</td><td class="m">'+bn(tot)+'/-</td></tr><tr><td colspan="3">কথায়ঃ '+esc(v.words)+'</td></tr></table>'
++'<div class="sg">ম্যানেজার<br>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</div></div>';
+$("rlps").innerHTML=h;setTimeout(()=>window.print(),50)}
+async function rlSave(){const st=$("rlst"),say=(m,bad)=>{st.textContent=m;st.style.color=bad?"var(--rel)":"var(--pri)"};
+if(!(V.pname||"").trim()){say("আগে রোগীর নাম লিখুন",1);return}
+if(RLM==="demo"){rlPrint();return}
+if(!me)return;const rows=V.rows.filter(r=>r.l.trim()||r.a.trim()),total=rlTot(),neu=!V.id;if(neu)V.id=doc(collection(db,"bills")).id;
+const o={title:V.title,adate:V.adate,rdate:V.rdate,pname:V.pname.trim(),age:V.age,op:V.op,reg:V.reg,unit:V.unit,admId:V.admId,rows,total,words:V.words,wm:V.wm,updatedBy:me.uid,updatedAt:Date.now()};if(neu){o.createdAt=Date.now();o.createdBy=me.uid}
+try{await setDoc(doc(db,"bills",V.id),o,{merge:true})}catch(e){if(neu)V.id=null;say("সংরক্ষণ হয়নি। Firestore Rules-এ bills কালেকশনের অনুমতি দিন।",1);return}
+let note=neu?"✓ বিল সংরক্ষিত":"✓ বিল আপডেট হয়েছে";
+if(neu&&V.unit&&/^\d{4}-\d{2}-\d{2}$/.test(V.rdate||"")){try{const me0=RLADM.find(x=>x.id===V.admId),nw2=RLADM.find(x=>x.unit===V.unit&&x.id!==V.admId&&((x.date||"")>(V.adate||"")||((x.date||"")===(V.adate||"")&&(x.createdAt||0)>((me0&&me0.createdAt)||0))));
+if(nw2)note+=" · কেবিনে নতুন রোগী ভর্তি আছে, তাই কেবিনের অবস্থা বদলানো হয়নি";else{const rf=doc(db,"entries",V.rdate+"__"+V.unit),sn=await getDoc(rf),bk=sn.exists()?(sn.data().bookings||[]).filter(x=>x&&x.name):[];await setDoc(rf,{date:V.rdate,unit:V.unit,status:bk.length?"r":"v",bookings:bk,updatedBy:me.uid,updatedAt:Date.now()});note+=bk.length?" · কেবিন রিলিজ হয়েছে":" · কেবিন ফাঁকা হয়েছে"}}catch(e){note+=" · কেবিনের অবস্থা বদলানো যায়নি"}}
+say(note);rlPrint()}
+$("rlt1").onclick=()=>rlTabSet(1);$("rlt2").onclick=()=>rlTabSet(2);$("rlt3").onclick=()=>rlTabSet(3);
+$("rlq").oninput=rlRes;$("rlq2").oninput=rlList;$("rlsave").onclick=rlSave;$("rlreset").onclick=()=>rlNew();
+$("vrl").addEventListener("click",e=>{const b=e.target.closest("[data-rid],[data-bopen],[data-bprint],[data-bdelr],#rlauto");if(!b)return;
+if(b.id==="rlauto"){e.preventDefault();V.wm=false;rlCalc();return}
+if(b.dataset.rid)rlPick(b.dataset.rid);else{const x=BILLS.find(y=>y.id===(b.dataset.bopen||b.dataset.bprint||b.dataset.bdelr));if(!x)return;
+if(b.dataset.bopen)rlLoad(x);else if(b.dataset.bprint){rlLoad(x);setTimeout(rlPrint,100)}else if(confirm(x.pname+" এর বিলটি মুছবেন?"))deleteDoc(doc(db,"bills",x.id)).catch(()=>alert("মোছা যায়নি"))}});
+$("vrl").addEventListener("input",e=>{const d=e.target.dataset;if(!V)return;if(d.k){V[d.k]=e.target.value}else if(d.rl!=null)V.rows[+d.rl].l=e.target.value;else if(d.ra!=null){V.rows[+d.ra].a=e.target.value;rlCalc()}else if(e.target.id==="rlw"){V.words=e.target.value;V.wm=true}});
+$("h7").onclick=()=>setMode(7);$("h4").onclick=()=>setMode(4);$("h5").onclick=()=>setMode(5);$("h6").onclick=()=>setMode(6);
 
 onAuthStateChanged(auth,u=>{u?start(u):stop()});
 async function doLogin(){const un=$("un").value.trim().toLowerCase().replace(/\s/g,""),pw=$("pw").value;if(!un||!pw){$("lerr").textContent="ইউজারনেম ও পাসওয়ার্ড দিন";return}
@@ -598,20 +676,20 @@ $("adentry").innerHTML='<h3>ভর্তি</h3><div class="eh">রোগীর 
 +'<div class="eh">ডাক্তার ও অন্যান্য</div><div class="eg">'+adInp("surgeon","সার্জন ডা.",{l:"dl-sg"})+adInp("anes","অজ্ঞান ডা.",{l:"dl-an"})+adInp("doctor","চিকিৎসক")+adInp("stitch","সেলাইয়ের ধরণ")+'</div>'
 +'<div class="eh">অঙ্গীকার ফরম (২য় পেজ)</div><div class="eg">'+adInp("gname","১ম ঘর: রোগীর সাথে আসা অভিভাবকের নাম",{w:1})+'<div class="wide" style="font-size:12.5px;color:var(--mut)">২য় ঘরে প্রাথমিক রোগ নির্ণয় নিজে থেকে বসবে</div>'+adInp("third","৩য় ঘর: অন্য লেখা",{w:1})+'</div>';
 adFill()}
-function setMode0(m){if((m===4||m===5)&&!isStf)m=0;mode=m;nvSave();document.body.classList.toggle("home",m===0);$("vhome").className=m===0?"":"hide";$("mnav").className=m===0?"mnav hide":(m>3?"mnav one":"mnav");$("vdoc").className=m===4?"":"hide";$("vblog").className=m===5?"":"hide";$("vbk").className=m===6?"":"hide";$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";
+function setMode0(m){if((m===4||m===5||m===7)&&!isStf)m=0;mode=m;nvSave();document.body.classList.toggle("home",m===0);$("vhome").className=m===0?"":"hide";$("mnav").className=m===0?"mnav hide":(m>3?"mnav one":"mnav");$("vdoc").className=m===4?"":"hide";$("vblog").className=m===5?"":"hide";$("vbk").className=m===6?"":"hide";$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";$("vrl").className=m===7?"":"hide";if(m!==7&&unsubB){unsubB();unsubB=null}
 ["m1","m2","m3"].forEach((id,k)=>{$(id).className=m===k+1?"on":""});
 if(unsubR&&m!==3){unsubR();unsubR=null}
 if(m===2){fillLists();pv()}else if(m===3){rgSub()}else if(m===1)render(true);if(m>=4)adEnter(m)}
 let navPop=false;const hs=()=>(history.state&&history.state.ss)||0;
 try{history.scrollRestoration="manual";if(history.state==null)history.replaceState({ss:0},"")}catch(e){}
-function setMode(m){if((m===4||m===5)&&!isStf)m=0;
+function setMode(m){if((m===4||m===5||m===7)&&!isStf)m=0;
  if(!navPop){try{if(m===0&&hs()>0){navPop=true;setMode0(0);navPop=false;history.back();return}
   if(m!==0&&hs()!==m){if(hs()===0)history.pushState({ss:m},"");else history.replaceState({ss:m},"")}}catch(e){}}
  setMode0(m)}
 window.addEventListener("popstate",()=>{
  const ov=[...document.querySelectorAll(".ovl")].find(o=>!o.classList.contains("hide"));
  if(ov){ov.className="ovl hide";try{history.pushState({ss:mode},"")}catch(e){}return}
- navPop=true;try{setMode0(((s)=>((s===4||s===5)&&!isStf)?0:s)(hs()))}finally{navPop=false}});
+ navPop=true;try{setMode0(((s)=>((s===4||s===5||s===7)&&!isStf)?0:s)(hs()))}finally{navPop=false}});
 $("m0").onclick=()=>setMode(0);$("h1").onclick=()=>setMode(1);$("h2").onclick=()=>setMode(2);$("h3").onclick=()=>setMode(3);
 $("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("m3").onclick=()=>setMode(3);
 $("vadm").addEventListener("input",e=>{const k=e.target.dataset.a;if(k){A[k]=e.target.value;if(k==="atime")A._tauto=false;pv()}});
@@ -621,7 +699,7 @@ if(e.target.closest("#adsubmit")){adSubmit();return}
 if(e.target.closest("#adprint")){window.print();return}
 if(e.target.closest("#adclear")&&confirm("ফর্মের সব তথ্য মুছে নতুন ফর্ম শুরু করবেন?")){A=adDef();adFill();pv()}});
 window.addEventListener("resize",()=>{if(mode===2)adFit()});
-window.addEventListener("beforeprint",()=>{if(mode===2||mode===3||mode===6){const e=document.createElement("style");e.id="adps";e.textContent=mode===2?"@page{size:A4;margin:0}":mode===3?"@page{size:A4 landscape;margin:8mm}":"@page{size:A4;margin:12mm}";document.head.appendChild(e)}});
+window.addEventListener("beforeprint",()=>{if(mode===2||mode===3||mode===6||mode===7){const e=document.createElement("style");e.id="adps";e.textContent=(mode===2||mode===7)?"@page{size:A4;margin:0}":mode===3?"@page{size:A4 landscape;margin:8mm}":"@page{size:A4;margin:12mm}";document.head.appendChild(e)}});
 window.addEventListener("afterprint",()=>{const e=document.getElementById("adps");if(e)e.remove();if(mode===3)rgRender()});
 
 // ====== রেজি বই ======
