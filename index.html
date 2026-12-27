@@ -84,7 +84,7 @@ td,th{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top}t
 .no{font-size:19px}.badge{font-size:10.5px;padding:2px 7px}.seg{gap:3px}.seg button{font-size:12px;padding:7px 0;border-radius:8px}
 .row input{font-size:13px;padding:6px 7px}.date b{min-width:115px;font-size:14.5px}.brand h1{font-size:14.5px}.brand p{display:none}
 .tabs button{padding:7px 9px;font-size:13.5px}.who{font-size:11px}}
-.mnav{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.mnav{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}.mnav::-webkit-scrollbar{display:none}.mnav button{flex:0 0 auto;padding-left:18px!important;padding-right:18px!important;white-space:nowrap;scroll-snap-align:center}
 .mnav button{border:1.5px solid var(--bd);background:var(--card);border-radius:14px;padding:12px 0;font-size:16px;font-weight:700;color:var(--mut)}
 .mnav button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .entry{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
@@ -187,8 +187,8 @@ textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);bor
 .bkh{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}.bkh b{font-size:16px}.bkl{font-size:13.5px;margin:3px 0}.bkl a{color:var(--pri);font-weight:600;text-decoration:none}
 .bkc .pr{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.bkc .btn{padding:6px 12px;font-size:13px;text-decoration:none;display:inline-block}
 .hmb button{position:relative}.bdg{position:absolute;top:10px;right:12px;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:#fff;color:#dc2626;font-style:normal;font-weight:800;font-size:14px;display:grid;place-items:center;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-#h4{background:linear-gradient(135deg,#15803d,#0d9488)}#h5{background:linear-gradient(135deg,#a16207,#dc2626)}#h6{background:linear-gradient(135deg,#0369a1,#0891b2)}
-#mnav.one{grid-template-columns:auto}#mnav.one #m1,#mnav.one #m2,#mnav.one #m3{display:none}
+#h4{background:linear-gradient(135deg,#15803d,#0d9488)}#h5{background:linear-gradient(135deg,#a16207,#dc2626)}#h7{background:linear-gradient(135deg,#be123c,#e11d48 45%,#f59e0b)}#h6{background:linear-gradient(135deg,#0369a1,#0891b2)}
+#m4{background:linear-gradient(135deg,#15803d,#0d9488)}#m5{background:linear-gradient(135deg,#a16207,#dc2626)}#m6{background:linear-gradient(135deg,#0369a1,#0891b2)}#m7{background:linear-gradient(135deg,#be123c,#e11d48 45%,#f59e0b)}
 .bkf{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}.bkf select,.bkf input{min-width:0}
 .bkpb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .bkser{display:inline-block;background:var(--pri);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:14px;margin-left:6px}
@@ -248,7 +248,7 @@ body.home .hmb{position:relative;z-index:2}
 <div id="app" class="hide">
 <header><div class="brand"><div class="logo lgslot">+</div><div><h1>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h1><p>কেবিন ও ওয়ার্ড ডেইলি শিট</p></div><div class="who"><b id="role">—</b><span><i class="dot" id="dot"></i><span id="sync">সংযোগ…</span></span><a id="out">বের হন</a></div></div></header>
 <main>
-<div id="vhome"><div class="hmw"><div class="hmb"><button id="h1"><span>🛏</span><b>কেবিন</b></button><button id="h2"><span>📝</span><b>ভর্তি</b></button><button id="h3"><span>📖</span><b>রেজি বই</b></button><button id="h4"><span>🩺</span><b>ডাক্তার</b></button><button id="h5"><span>📰</span><b>ব্লগ ও তথ্য</b></button><button id="h7" class="hide"><span>🧾</span><b>রিলিজ বিল</b></button><button id="h6"><span>📞</span><b>বুকিং</b><u class="bdg hide" id="bkb"></u></button></div></div>
+<div id="vhome"><div class="hmw"><div class="hmb"><button id="h1"><span>🛏</span><b>কেবিন</b></button><button id="h2"><span>📝</span><b>ভর্তি</b></button><button id="h3"><span>📖</span><b>রেজি বই</b></button><button id="h6"><span>📞</span><b>বুকিং</b><u class="bdg hide" id="bkb"></u></button><button id="h7" class="hide"><span>🧾</span><b>রিলিজ বিল</b></button><button id="h4"><span>🩺</span><b>ডাক্তার</b></button><button id="h5"><span>📰</span><b>ব্লগ ও তথ্য</b></button></div></div>
 <details class="set hide" id="set"><summary>⚙ সেটিংস (ম্যানেজার)</summary>
 <h4>লোগো</h4><div class="lgrow"><div class="logo lgslot">+</div><label class="btn s" style="cursor:pointer">লোগো পরিবর্তন করুন<input type="file" id="lf" accept="image/png,image/jpeg,image/webp" class="hide"></label><button class="btn s" id="lrm">লোগো সরান</button></div>
 <h4>কেবিন</h4><div class="l"><input id="nc" placeholder="নতুন কেবিন নম্বর" inputmode="numeric"><button class="btn" id="ac">যোগ</button></div><div class="cl" id="cl"></div>
@@ -256,7 +256,7 @@ body.home .hmb{position:relative;z-index:2}
 <h4>অজ্ঞান ডাক্তার</h4><div class="l"><input id="na" placeholder="অজ্ঞান ডাক্তারের নাম"><button class="btn" id="aa">যোগ</button></div><div class="cl" id="anl"></div>
 <h4>ওয়ার্ড ও বেড সংখ্যা</h4><div id="wl"></div><div class="l"><input id="nw" placeholder="নতুন ওয়ার্ডের নাম"><button class="btn" id="aw">যোগ</button></div></details>
 <div class="hmwm" id="hmwm"></div></div>
-<div class="mnav hide" id="mnav"><button id="m0">🏠 হোম</button><button id="m1">কেবিন</button><button id="m2">ভর্তি</button><button id="m3">রেজি বই</button></div>
+<div class="mnav hide" id="mnav"><button id="m0">🏠 হোম</button><button id="m1">কেবিন</button><button id="m2">ভর্তি</button><button id="m3">রেজি বই</button><button id="m6">বুকিং</button><button id="m7" class="hide">রিলিজ বিল</button><button id="m4" class="hide">ডাক্তার</button><button id="m5" class="hide">ব্লগ ও তথ্য</button></div>
 <div id="cv" class="hide">
 <div class="bar"><div class="date"><button class="ib" id="prev">‹</button><b id="dl"></b><button class="ib" id="next">›</button></div>
 <div class="tabs"><button id="t1" class="on">চেক</button><button id="t4">এক নজরে</button><button id="t2">রিপোর্ট</button><button id="t3" class="hide">মাসিক</button></div></div>
@@ -372,7 +372,7 @@ const ok=u=>(floor==="all"||floor===u.f)&&(st==="all"||rec(u.id).s===st);
 function render(force){fillLists();
 $("dl").textContent=cur.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
 $("role").textContent=(me?me.email.split("@")[0]+" · ":"")+(isMgr?"ম্যানেজার":isCo?"কোঅর্ডিনেটর":"ডেস্ক");
-$("t3").className=isStf?"":"hide";$("h4").className=isStf?"":"hide";$("h7").className=isStf?"":"hide";$("h5").className=isStf?"":"hide";$("infod").className="set"+(isMgr?"":" hide");$("set").className="set"+(isMgr?"":" hide");
+$("t3").className=isStf?"":"hide";$("h4").className=isStf?"":"hide";$("h7").className=isStf?"":"hide";navOn(mode,1);$("h5").className=isStf?"":"hide";$("infod").className="set"+(isMgr?"":" hide");$("set").className="set"+(isMgr?"":" hide");
 if(tab===2)report();
 const ae=document.activeElement;if(!force&&ae&&ae.tagName==="INPUT"&&$("units").contains(ae)){dirty=true;return}dirty=false;
 if(cfgOk&&!CFG){msg(isMgr?"এখনো সেটআপ নেই।":"ম্যানেজার এখনো কেবিন ও ওয়ার্ড সেটআপ করেননি।");$("units").innerHTML=isMgr?'<div class="empty"><button class="btn" id="seed">ডিফল্ট কেবিন ও ওয়ার্ড তৈরি করুন</button></div>':"";return}
@@ -676,8 +676,9 @@ $("adentry").innerHTML='<h3>ভর্তি</h3><div class="eh">রোগীর 
 +'<div class="eh">ডাক্তার ও অন্যান্য</div><div class="eg">'+adInp("surgeon","সার্জন ডা.",{l:"dl-sg"})+adInp("anes","অজ্ঞান ডা.",{l:"dl-an"})+adInp("doctor","চিকিৎসক")+adInp("stitch","সেলাইয়ের ধরণ")+'</div>'
 +'<div class="eh">অঙ্গীকার ফরম (২য় পেজ)</div><div class="eg">'+adInp("gname","১ম ঘর: রোগীর সাথে আসা অভিভাবকের নাম",{w:1})+'<div class="wide" style="font-size:12.5px;color:var(--mut)">২য় ঘরে প্রাথমিক রোগ নির্ণয় নিজে থেকে বসবে</div>'+adInp("third","৩য় ঘর: অন্য লেখা",{w:1})+'</div>';
 adFill()}
-function setMode0(m){if((m===4||m===5||m===7)&&!isStf)m=0;mode=m;nvSave();document.body.classList.toggle("home",m===0);$("vhome").className=m===0?"":"hide";$("mnav").className=m===0?"mnav hide":(m>3?"mnav one":"mnav");$("vdoc").className=m===4?"":"hide";$("vblog").className=m===5?"":"hide";$("vbk").className=m===6?"":"hide";$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";$("vrl").className=m===7?"":"hide";if(m!==7&&unsubB){unsubB();unsubB=null}
-["m1","m2","m3"].forEach((id,k)=>{$(id).className=m===k+1?"on":""});
+function navOn(m,ns){for(let i=1;i<=7;i++)$("m"+i).className=(m===i?"on":"")+((i===4||i===5||i===7)&&!isStf?" hide":"");const n=$("mnav"),b=m>0?$("m"+m):$("m0");if(b&&!ns)setTimeout(()=>{n.scrollTo({left:Math.max(0,b.offsetLeft-(n.clientWidth-b.offsetWidth)/2),behavior:"smooth"})},30)}
+function setMode0(m){if((m===4||m===5||m===7)&&!isStf)m=0;mode=m;nvSave();document.body.classList.toggle("home",m===0);$("vhome").className=m===0?"":"hide";$("mnav").className=m===0?"mnav hide":"mnav";$("vdoc").className=m===4?"":"hide";$("vblog").className=m===5?"":"hide";$("vbk").className=m===6?"":"hide";$("cv").className=m===1?"":"hide";$("vadm").className=m===2?"":"hide";$("vrg").className=m===3?"":"hide";$("vrl").className=m===7?"":"hide";if(m!==7&&unsubB){unsubB();unsubB=null}
+navOn(m);
 if(unsubR&&m!==3){unsubR();unsubR=null}
 if(m===2){fillLists();pv()}else if(m===3){rgSub()}else if(m===1)render(true);if(m>=4)adEnter(m)}
 let navPop=false;const hs=()=>(history.state&&history.state.ss)||0;
@@ -691,7 +692,7 @@ window.addEventListener("popstate",()=>{
  if(ov){ov.className="ovl hide";try{history.pushState({ss:mode},"")}catch(e){}return}
  navPop=true;try{setMode0(((s)=>((s===4||s===5||s===7)&&!isStf)?0:s)(hs()))}finally{navPop=false}});
 $("m0").onclick=()=>setMode(0);$("h1").onclick=()=>setMode(1);$("h2").onclick=()=>setMode(2);$("h3").onclick=()=>setMode(3);
-$("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("m3").onclick=()=>setMode(3);
+$("m1").onclick=()=>setMode(1);$("m2").onclick=()=>setMode(2);$("m3").onclick=()=>setMode(3);$("m4").onclick=()=>setMode(4);$("m5").onclick=()=>setMode(5);$("m6").onclick=()=>setMode(6);$("m7").onclick=()=>setMode(7);
 $("vadm").addEventListener("input",e=>{const k=e.target.dataset.a;if(k){A[k]=e.target.value;if(k==="atime")A._tauto=false;pv()}});
 $("vadm").addEventListener("click",e=>{const t=e.target.closest("[data-opt]");
 if(t){const k=t.dataset.opt;A[k]=A[k]===t.dataset.v?"":t.dataset.v;adChips();pv();return}
@@ -710,7 +711,7 @@ const lat=t=>String(t||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮�
 const rgCols=["ক্রমিক নং","রেজি. নং","তারিখ","রোগীর নাম","স্বামী/পিতার নাম","ঠিকানা","অপারেশনের ধরন","সার্জনের নাম","অজ্ঞান ডাক্তার","কেবিন/ওয়ার্ড","মেডিসিন সহ/ছাড়া","মোবাইল","C/O","মন্তব্য"];
 const rgCells=(r,i)=>[String(i+1),r.reg||"",rgD(r.date),r.pname||"",r.guard||"",r.addr||"",r.op||"",r.surgeon||"",r.anes||"",r.place||"",r.med||"",r.mobile||"",r.co||"",r.remark||""];
 function rgmsg(t){const m=$("rgmsg");m.textContent=t||"";m.className="note"+(t?"":" hide")}
-function adReset(){mode=0;["vdoc","vblog","vbk"].forEach(i=>$(i).className="hide");document.body.classList.add("home");$("vhome").className="";$("mnav").className="mnav hide";$("cv").className="hide";$("vadm").className="hide";$("vrg").className="hide";["m1","m2","m3"].forEach(id=>{$(id).className=""});if(unsubR){unsubR();unsubR=null}RG=[]}
+function adReset(){mode=0;["vdoc","vblog","vbk"].forEach(i=>$(i).className="hide");document.body.classList.add("home");$("vhome").className="";$("mnav").className="mnav hide";$("cv").className="hide";$("vadm").className="hide";$("vrg").className="hide";navOn(-1);if(unsubR){unsubR();unsubR=null}RG=[]}
 function rgSub(){if(unsubR)unsubR();RG=[];rgRender();
 unsubR=onSnapshot(query(collection(db,"registry"),where("ym","==",rgYm())),q=>{RG=q.docs.map(d=>Object.assign({id:d.id},d.data()));
 RG.sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt||0)-(b.createdAt||0));rgRender()},()=>rgmsg("রেজি বই লোড করা যায়নি। ইন্টারনেট ও Firestore Rules (registry) দেখুন।"))}
