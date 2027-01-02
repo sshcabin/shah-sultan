@@ -204,7 +204,7 @@ textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);bor
 .rlp .dts{text-align:right;margin-bottom:9mm;padding-right:12mm}.rlp .g2{display:flex;justify-content:space-between;margin:3mm 0}.rlp .g2 span:last-child{padding-right:20mm}
 .rlp table{width:100%;border-collapse:collapse;margin-top:8mm;font-size:12pt}.rlp td,.rlp th{border:.3mm solid #000;padding:1mm 3mm}.rlp th{font-weight:500;background:none!important;color:#000!important}.rlp td.c{text-align:center;width:24mm}.rlp td.m{text-align:right;width:36mm;white-space:nowrap}.rlp td.r{text-align:right}
 .rlp .sg{margin-top:26mm;line-height:1.6}}
-.bkps{display:none}
+.bkps{display:none}.rpt{width:100%;border-collapse:collapse;font-size:13.5px}.rpt th,.rpt td{border:1px solid var(--bd);padding:6px 7px;text-align:left}.rpt td.n{text-align:right}.rpt .tt td{font-weight:700;background:var(--card)}
 @media print{#vbk .bkscr{display:none!important}#vbk .bkps{display:block!important;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11pt}
 .bkps .pg{break-after:page;page-break-after:always}.bkps .pg:last-child{break-after:auto;page-break-after:auto}
 .bkps .lg{width:17mm;height:17mm;margin:0 auto 1.5mm;display:block;border-radius:3mm;object-fit:cover}.bkps h2{text-align:center;margin:1mm 0 0;font-size:15pt}.bkps .sub{text-align:center;font-size:11pt;color:#555;margin:1mm 0 4mm}
@@ -288,9 +288,11 @@ body.home .hmb{position:relative;z-index:2}
 <div class="pr"><button class="btn" id="i_save">সংরক্ষণ</button><span id="i_st" class="note" style="padding:0"></span></div></div>
 </details></div>
 <div id="vbk" class="hide"><div class="bkscr"><h2 class="vt">📞 সিরিয়াল বুকিং</h2>
-<div class="bkf"><select id="bkdoc"></select><input type="date" id="bkdate"><button class="btn s" id="bkclr" type="button">সব তারিখ</button></div>
-<div class="bkpb"><button class="btn s" id="bkpd" type="button">🖨 সম্পন্ন তালিকা প্রিন্ট</button><button class="btn s" id="bkpa" type="button">🖨 সকল বুকিং প্রিন্ট</button></div>
-<div id="bkbody"></div></div><div class="bkps" id="bkps"></div></div>
+<div class="filters" id="bkt"><button class="chip on" data-bt="0" type="button">📋 বুকিং</button><button class="chip" data-bt="1" type="button">👨‍⚕️ ডাক্তার রিপোর্ট</button><button class="chip" data-bt="2" type="button">📊 মাসিক সারসংক্ষেপ</button></div>
+<div id="bkmain"><div class="bkf"><select id="bkdoc"></select><input type="date" id="bkdate"><button class="btn s" id="bkclr" type="button">সব তারিখ</button></div>
+<div class="bkpb"><button class="btn s" id="bkpd" type="button">🖨 সম্পন্ন তালিকা প্রিন্ট</button><button class="btn s" id="bkpa" type="button">🖨 সকল বুকিং প্রিন্ট</button><button class="btn s" id="bkman" type="button">✍ হাতে এন্ট্রি</button></div>
+<div id="bkbody"></div></div><div id="bkrep" class="hide"></div></div><div class="bkps" id="bkps"></div></div>
+<div id="bkov" class="ovl hide"><div class="ovb" id="bkovb"></div></div>
 <div id="dov" class="ovl hide"><div class="ovb"><h3 id="dtitle">নতুন ডাক্তার</h3>
 <div class="ibox"><div class="pvrow"><div class="pvb" id="d_pv"></div><div><label class="btn s fl2">ছবি বাছুন<input type="file" id="d_photo" accept="image/*" hidden></label> <button class="btn s hide" id="d_prm" type="button">ছবি সরান</button></div></div>
 <label>নাম *</label><input id="d_name" placeholder="ডা. মোঃ ..."><label>ডেজিগনেশন</label><input id="d_des" placeholder="যেমন: কনসালটেন্ট, মেডিসিন"><label>বিভাগ / ক্যাটাগরি (ভিজিটর সাইটে ফিল্টারে আসবে — ছোট করে লিখুন, যেমন: গাইনি, মেডিসিন, অর্থোপেডিক)</label><input id="d_cat" list="dl-cat" placeholder="যেমন: গাইনি"><datalist id="dl-cat"></datalist><label>ডিগ্রি</label><input id="d_deg" placeholder="MBBS, FCPS (মেডিসিন)">
@@ -425,7 +427,7 @@ function imgData(file,max,q,sq){return new Promise((res,rej)=>{const img=new Ima
 const s=Math.min(1,max/Math.max(sw,sh)),cv=document.createElement("canvas");cv.width=Math.round(sw*s);cv.height=Math.round(sh*s);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,sx,sy,sw,sh,0,0,cv.width,cv.height);URL.revokeObjectURL(url);res(cv.toDataURL("image/jpeg",q))};img.onerror=()=>rej();img.src=url})}
 function adminStart(){adminStop();
 const er=()=>{};
-unsubAd.push(onSnapshot(query(collection(db,"bookings"),where("createdAt",">=",Date.now()-120*864e5)),s=>{BK=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));bkBadge();if(mode===6)bkRender()},er));
+unsubAd.push(onSnapshot(query(collection(db,"bookings"),where("createdAt",">=",Date.now()-400*864e5)),s=>{BK=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));bkBadge();if(mode===6)bkRender()},er));
 unsubAd.push(onSnapshot(collection(db,"doctors"),s=>{DOC=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(mode===4)dRender()},er));
 unsubAd.push(onSnapshot(collection(db,"posts"),s=>{POSTS=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));if(mode===5)pRender()},er));
 unsubAd.push(onSnapshot(doc(db,"public","info"),s=>{INFO=s.exists()?s.data():{};if(mode===5&&!infoDirty)iFill()},er))}
@@ -483,29 +485,89 @@ else if(b.dataset.pdel){const p=POSTS.find(x=>x.id===b.dataset.pdel);if(p&&confi
 const BS={new:"নতুন",done:"সম্পন্ন",cancel:"বাতিল"};
 function bkBadge(){const n=BK.filter(b=>b.status==="new").length,e=$("bkb");if(e){e.textContent=n?bn(n):"";e.className=n?"bdg":"bdg hide"}}
 let bkDocSig="";
-function bkOpts(){const m=new Map();DOC.forEach(d=>m.set(d.id,d.name));BK.forEach(b=>{if(b.doctorId&&!m.has(b.doctorId))m.set(b.doctorId,b.doctorName||"ডাক্তার")});
+const docMap=()=>{const m=new Map();DOC.forEach(d=>m.set(d.id,d.name));BK.forEach(b=>{if(b.doctorId&&!m.has(b.doctorId))m.set(b.doctorId,b.doctorName||"ডাক্তার")});return m};
+function bkOpts(){const m=docMap();
 const sig=[...m].join("|");if(sig===bkDocSig)return;bkDocSig=sig;const cur=$("bkdoc").value;$("bkdoc").innerHTML='<option value="">সব ডাক্তার</option>'+[...m].map(x=>'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join("");$("bkdoc").value=m.has(cur)?cur:""}
+const bamt=b=>{const n=+b.amount;return isFinite(n)&&n>0?n:0};
+const taka=n=>"৳"+bn(n);
+const mobOf=b=>/^-+$/.test(b.mobile||"")?"":(b.mobile||"");
 const bkBase=()=>{const d=$("bkdoc").value,t=$("bkdate").value;return BK.filter(b=>(!d||b.doctorId===d)&&(!t||b.date===t))};
-function bkRender(){bkOpts();const base=bkBase(),c={new:0,done:0,cancel:0};base.forEach(b=>{if(c[b.status]!=null)c[b.status]++});
+let bkTab=0,bkRD="",bkRM="";
+function bkRender(){bkOpts();if(bkTab){repRender();return}
+const base=bkBase(),c={new:0,done:0,cancel:0};base.forEach(b=>{if(c[b.status]!=null)c[b.status]++});
 let h='<div class="filters">'+[["new","নতুন"],["done","সম্পন্ন"],["cancel","বাতিল"],["all","সব"]].map(x=>'<button class="chip'+(bkF===x[0]?" on":"")+'" data-bf="'+x[0]+'">'+x[1]+(x[0]==="all"?"":" ("+bn(c[x[0]])+")")+'</button>').join("")+'</div>';
 let L=base.filter(b=>bkF==="all"||b.status===bkF);
 if(bkF==="done")L=L.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.doctorName||"").localeCompare(b.doctorName||"")||(a.serial||0)-(b.serial||0));
 if(!L.length)h+='<div class="empty">এই তালিকায় কোনো বুকিং নেই।</div>';
-L.forEach(b=>{const t=new Date(b.createdAt||0).toLocaleString("bn-BD",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
-h+='<div class="bkc '+esc(b.status)+'"><div class="bkh"><b>'+esc(b.pname)+(b.age?' <small>· '+esc(b.age)+'</small>':'')+'</b><span>'+(b.status==="done"&&b.serial?'<span class="bkser">সিরিয়াল '+b.serial+'</span>':'')+'<span class="badge">'+esc(BS[b.status]||b.status)+'</span></span></div>'
-+'<div class="bkl">👨‍⚕️ '+esc(b.doctorName||"")+(b.date?' · '+esc(new Date(b.date+"T00:00").toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"})):'')+'</div>'
+L.forEach(b=>{const t=new Date(b.createdAt||0).toLocaleString("bn-BD",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}),mb=mobOf(b);
+h+='<div class="bkc '+esc(b.status)+'"><div class="bkh"><b>'+esc(b.pname)+' <small>· বয়স '+(esc(b.age)||"—")+'</small></b><span>'+(b.status==="done"&&b.serial?'<span class="bkser">সিরিয়াল '+b.serial+'</span>':'')+(b.status==="done"?'<span class="bkser">'+taka(bamt(b))+'</span>':'')+'<span class="badge">'+esc(BS[b.status]||b.status)+'</span></span></div>'
++'<div class="bkl">👨‍⚕️ '+esc(b.doctorName||"")+(b.date?' · '+esc(new Date(b.date+"T00:00").toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"})):'')+(b.manual?' · <small>হাতে এন্ট্রি</small>':'')+'</div>'
 +(b.address?'<div class="bkl">📍 '+esc(b.address)+'</div>':'')+(b.note?'<div class="bkl">📝 '+esc(b.note)+'</div>':'')
-+'<div class="bkl"><a href="tel:'+esc(b.mobile)+'">📞 '+esc(b.mobile)+'</a> <small style="color:var(--mut)">· '+t+'</small></div>'
-+'<div class="pr"><a class="btn" href="tel:'+esc(b.mobile)+'">কল করুন</a>'+(b.status!=="done"?'<button class="btn s" data-bs="done" data-id="'+b.id+'">✓ সম্পন্ন</button>':(b.serial?'':'<button class="btn s" data-bs="done" data-id="'+b.id+'">সিরিয়াল দিন</button>'))+(b.status!=="cancel"?'<button class="btn s" data-bs="cancel" data-id="'+b.id+'">বাতিল</button>':'')+(b.status!=="new"?'<button class="btn s" data-bs="new" data-id="'+b.id+'">নতুন করুন</button>':'')+(isMgr?''+(isMgr?'<button class="btn s" data-bdel="'+b.id+'" style="margin-left:auto;color:var(--rel)">মুছুন</button>':"")+'':'')+'</div></div>'});
++'<div class="bkl">'+(mb?'<a href="tel:'+esc(mb)+'">📞 '+esc(mb)+'</a> ':'')+'<small style="color:var(--mut)">'+(b.manual?'':'· '+t)+'</small></div>'
++'<div class="pr">'+(mb?'<button class="btn" data-call="'+b.id+'">কল করুন</button>':'')+(b.status!=="done"?'<button class="btn s" data-bs="done" data-id="'+b.id+'">✓ সম্পন্ন</button>':(b.serial?'':'<button class="btn s" data-bs="serial" data-id="'+b.id+'">সিরিয়াল দিন</button>')+'<button class="btn s" data-bamt="'+b.id+'">৳ টাকা বদলান</button>')+(b.status!=="cancel"?'<button class="btn s" data-bs="cancel" data-id="'+b.id+'">বাতিল</button>':'')+(b.status!=="new"?'<button class="btn s" data-bs="new" data-id="'+b.id+'">নতুন করুন</button>':'')+(isMgr?'<button class="btn s" data-bdel="'+b.id+'" style="margin-left:auto;color:var(--rel)">মুছুন</button>':'')+'</div></div>'});
 $("bkbody").innerHTML=h}
 const docRes=id=>{const d=DOC.find(x=>x.id===id);return d&&d.reserve!=null?+d.reserve:3};
 function nextSerial(b){let m=docRes(b.doctorId);BK.forEach(x=>{if(x.id!==b.id&&x.status==="done"&&x.doctorId===b.doctorId&&x.date===b.date&&(x.serial||0)>m)m=x.serial});return m+1}
+const bkClose=()=>{$("bkov").className="ovl hide"};
+function bkAmt(bk){$("bkovb").innerHTML='<h3>টাকার পরিমাণ</h3><div class="ibox"><div class="bkl"><b>'+esc(bk.pname)+'</b> · '+esc(bk.doctorName||"")+'</div><label>টাকা * (ফ্রি হলে ০ লিখুন)</label><input id="ba_amt" type="number" inputmode="numeric" min="0" step="1" value="'+(bk.status==="done"?bamt(bk):"")+'" placeholder="যেমন: ৫০০"><div id="ba_err" style="color:var(--rel);font-size:13px;min-height:18px"></div></div><div class="pr"><button class="btn" id="ba_ok" type="button">ঠিক আছে</button><button class="btn s" id="ba_no" type="button">বাতিল</button></div>';
+$("bkov").className="ovl";setTimeout(()=>$("ba_amt").focus(),50);$("ba_no").onclick=bkClose;
+$("ba_ok").onclick=()=>{const v=$("ba_amt").value.trim(),n=Number(v);if(v===""){$("ba_err").textContent="টাকা লিখতেই হবে (ফ্রি হলে ০)";return}
+ if(!isFinite(n)||n<0){$("ba_err").textContent="সঠিক সংখ্যা লিখুন";return}
+ const up={amount:Math.round(n)};if(bk.status!=="done"){up.status="done";up.serial=nextSerial(bk)}
+ setDoc(doc(db,"bookings",bk.id),up,{merge:true}).then(bkClose).catch(()=>alert("হয়নি"))}}
+function bkManual(){const did=$("bkdoc").value;if(!did){alert("আগে উপরের তালিকা থেকে একজন ডাক্তার বাছুন");return}
+const dm=docMap(),dn=dm.get(did)||"",res=docRes(did);
+$("bkovb").innerHTML='<h3>হাতে এন্ট্রি</h3><div class="ibox"><div class="bkl"><b>'+esc(dn)+'</b></div><label>ডাক্তার যেদিন দেখবেন *</label><input id="bm_date" type="date" value="'+esc($("bkdate").value||"")+'"><label>সিরিয়াল নম্বর *</label><select id="bm_ser"></select><label>রোগীর নাম *</label><input id="bm_name" maxlength="80"><label>বয়স</label><input id="bm_age" maxlength="10"><label>ঠিকানা</label><input id="bm_adr" maxlength="200"><label>মোবাইল</label><input id="bm_mob" inputmode="tel" maxlength="20"><label>টাকা * (ফ্রি হলে ০)</label><input id="bm_amt" type="number" inputmode="numeric" min="0" step="1"><div id="bm_err" style="color:var(--rel);font-size:13px;min-height:18px"></div></div><div class="pr"><button class="btn" id="bm_ok" type="button">সংরক্ষণ</button><button class="btn s" id="bm_no" type="button">বাতিল</button></div>';
+const fill=()=>{const t=$("bm_date").value,used=new Set(BK.filter(x=>x.status==="done"&&x.doctorId===did&&x.date===t).map(x=>x.serial));const fr=[];for(let n=1;n<=res;n++)if(!used.has(n))fr.push(n);
+ $("bm_ser").innerHTML=fr.length?fr.map(n=>'<option value="'+n+'">'+bn(n)+' নম্বর</option>').join(""):'<option value="">ফাঁকা সিরিয়াল নেই</option>'};
+fill();$("bm_date").onchange=fill;$("bkov").className="ovl";$("bm_no").onclick=bkClose;
+$("bm_ok").onclick=async()=>{const E=m=>{$("bm_err").textContent=m},t=$("bm_date").value,name=$("bm_name").value.trim(),mob=$("bm_mob").value.trim(),v=$("bm_amt").value.trim(),n=Number(v),ser=+$("bm_ser").value;
+ if(!t)return E("তারিখ বাছুন");if(!ser)return E("এই তারিখে ফাঁকা সিরিয়াল নেই");if(name.length<2)return E("রোগীর নাম লিখুন");
+ if(mob&&mob.length<6)return E("মোবাইল নম্বর ঠিক নয়");if(v===""||!isFinite(n)||n<0)return E("টাকা লিখতেই হবে (ফ্রি হলে ০)");
+ $("bm_ok").disabled=true;
+ try{const ref=doc(collection(db,"bookings"));
+  await setDoc(ref,{doctorId:did.slice(0,40),doctorName:dn.slice(0,100),pname:name.slice(0,80),age:$("bm_age").value.trim().slice(0,10),mobile:(mob||"------").slice(0,20),address:$("bm_adr").value.trim().slice(0,200),note:"",date:t,status:"new",createdAt:Date.now()});
+  await setDoc(ref,{status:"done",serial:ser,amount:Math.round(n),manual:true},{merge:true});bkClose()}
+ catch(e){$("bm_ok").disabled=false;E("সংরক্ষণ হয়নি। ইন্টারনেট দেখুন।")}}}
+const bkMonths=()=>{const s=new Set();BK.forEach(b=>{if(b.date)s.add(b.date.slice(0,7))});return s};
+function repData(){if(!bkRM)bkRM=ymd(new Date()).slice(0,7);return BK.filter(b=>b.date&&b.date.slice(0,7)===bkRM)}
+function repStat(L){const r={tot:0,done:0,cancel:0,money:0};L.forEach(b=>{r.tot++;if(b.status==="done"){r.done++;r.money+=bamt(b)}else if(b.status==="cancel")r.cancel++});return r}
+const MN="জানুয়ারি,ফেব্রুয়ারি,মার্চ,এপ্রিল,মে,জুন,জুলাই,আগস্ট,সেপ্টেম্বর,অক্টোবর,নভেম্বর,ডিসেম্বর".split(",");
+const mlab=m=>MN[+m.slice(5,7)-1]+" "+bn(m.slice(0,4));
+function repRows(){const L=repData();
+ if(bkTab===1){const L1=L.filter(b=>b.doctorId===bkRD),by={};L1.forEach(b=>{(by[b.date]=by[b.date]||[]).push(b)});
+  const rows=Object.keys(by).sort().map(t=>[dlong(t)].concat(((r)=>[r.tot,r.done,r.cancel,r.money])(repStat(by[t]))));return{head:["তারিখ","মোট বুকিং","সম্পন্ন","বাতিল","টাকা"],rows,tot:repStat(L1),label:"তারিখ অনুযায়ী"}}
+ const by={};L.forEach(b=>{const k=b.doctorId||"";(by[k]=by[k]||[]).push(b)});const dm=docMap();
+ const rows=Object.keys(by).map(k=>[dm.get(k)||by[k][0].doctorName||"—"].concat(((r)=>[r.tot,r.done,r.cancel,r.money])(repStat(by[k])))).sort((a,b)=>a[0].localeCompare(b[0]));
+ return{head:["ডাক্তার","মোট বুকিং","সম্পন্ন","বাতিল","টাকা"],rows,tot:repStat(L),label:"সব ডাক্তার"}}
+function repRender(){const dm=docMap();if(!bkRD||!dm.has(bkRD))bkRD=[...dm.keys()][0]||"";if(!bkRM)bkRM=ymd(new Date()).slice(0,7);
+let h='<div class="bkf">'+(bkTab===1?'<select id="rdoc">'+[...dm].map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===bkRD?" selected":"")+'>'+esc(x[1])+'</option>').join("")+'</select>':'')+'<input type="month" id="rmon" value="'+esc(bkRM)+'"></div>';
+const R=repRows(),T=R.tot;
+h+='<div class="bkc done"><div class="bkh"><b>'+(bkTab===1?esc(dm.get(bkRD)||""):"সব ডাক্তার")+' · '+esc(mlab(bkRM))+'</b></div><div class="bkl">মোট বুকিং: <b>'+bn(T.tot)+'</b> · সম্পন্ন: <b>'+bn(T.done)+'</b> · বাতিল: <b>'+bn(T.cancel)+'</b></div><div class="bkl">মোট টাকা: <b>'+taka(T.money)+'</b></div></div>';
+if(!R.rows.length)h+='<div class="empty">এই মাসে কোনো বুকিং নেই।</div>';
+else{h+='<div style="overflow-x:auto"><table class="rpt"><thead><tr>'+R.head.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+R.rows.map(r=>'<tr><td>'+esc(r[0])+'</td>'+r.slice(1).map((v,i)=>'<td class="n">'+(i===3?taka(v):bn(v))+'</td>').join("")+'</tr>').join("")+'<tr class="tt"><td>মোট</td><td class="n">'+bn(T.tot)+'</td><td class="n">'+bn(T.done)+'</td><td class="n">'+bn(T.cancel)+'</td><td class="n">'+taka(T.money)+'</td></tr></tbody></table></div>';
+ h+='<div class="pr" style="margin-top:10px"><button class="btn s" id="rprint" type="button">🖨 প্রিন্ট</button></div>'}
+$("bkrep").innerHTML=h}
+function repPrint(){const R=repRows(),T=R.tot,dm=docMap();if(!R.rows.length)return;
+$("bkps").innerHTML='<div class="pg">'+(logo.indexOf("data:image/")===0?'<img class="lg" alt="" src="'+logo+'">':'')+'<h2>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h2><div class="sub">'+(bkTab===1?"ডাক্তার মাসিক রিপোর্ট":"মাসিক সারসংক্ষেপ")+' · '+esc(mlab(bkRM))+'</div>'+(bkTab===1?'<div class="meta"><span><b>'+esc(dm.get(bkRD)||"")+'</b></span></div>':'')
++'<div class="meta"><span>মোট বুকিং: <b>'+bn(T.tot)+'</b> · সম্পন্ন: <b>'+bn(T.done)+'</b> · বাতিল: <b>'+bn(T.cancel)+'</b></span><span>মোট টাকা: <b>'+taka(T.money)+'</b></span></div><table><thead><tr>'+R.head.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+R.rows.map(r=>'<tr><td>'+esc(r[0])+'</td>'+r.slice(1).map((v,i)=>'<td class="n">'+(i===3?taka(v):bn(v))+'</td>').join("")+'</tr>').join("")+'<tr><td><b>মোট</b></td><td class="n"><b>'+bn(T.tot)+'</b></td><td class="n"><b>'+bn(T.done)+'</b></td><td class="n"><b>'+bn(T.cancel)+'</b></td><td class="n"><b>'+taka(T.money)+'</b></td></tr></tbody></table></div>';
+setTimeout(()=>window.print(),80)}
+function bkSetTab(n){bkTab=n;document.querySelectorAll("#bkt [data-bt]").forEach(x=>x.classList.toggle("on",+x.dataset.bt===n));$("bkmain").className=n?"hide":"";$("bkrep").className=n?"":"hide";bkRender()}
 $("vbk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-if(b.dataset.bf){bkF=b.dataset.bf;bkRender()}
-else if(b.dataset.bs){const bk=BK.find(x=>x.id===b.dataset.id);if(!bk)return;const st=b.dataset.bs,up={status:st,serial:st==="done"?nextSerial(bk):null};
- if(st==="done"&&!bk.doctorId){alert("এই বুকিংয়ে ডাক্তারের তথ্য নেই");return}
- setDoc(doc(db,"bookings",bk.id),up,{merge:true}).catch(()=>alert("হয়নি"))}
+if(b.dataset.bt!=null)bkSetTab(+b.dataset.bt);
+else if(b.id==="bkman")bkManual();
+else if(b.id==="rprint")repPrint();
+else if(b.dataset.bf){bkF=b.dataset.bf;bkRender()}
+else if(b.dataset.call){const bk=BK.find(x=>x.id===b.dataset.call);if(bk&&confirm(bk.pname+" কে কল করবেন?"))location.href="tel:"+mobOf(bk)}
+else if(b.dataset.bamt){const bk=BK.find(x=>x.id===b.dataset.bamt);if(bk)bkAmt(bk)}
+else if(b.dataset.bs){const bk=BK.find(x=>x.id===b.dataset.id);if(!bk)return;const st=b.dataset.bs;
+ if((st==="done"||st==="serial")&&!bk.doctorId){alert("এই বুকিংয়ে ডাক্তারের তথ্য নেই");return}
+ if(st==="done"){bkAmt(bk);return}
+ if(st==="serial"){setDoc(doc(db,"bookings",bk.id),{serial:nextSerial(bk)},{merge:true}).catch(()=>alert("হয়নি"));return}
+ if(!confirm(st==="cancel"?bk.pname+" এর বুকিং বাতিল করবেন?":bk.pname+" এর বুকিং আবার নতুন করবেন?"))return;
+ setDoc(doc(db,"bookings",bk.id),{status:st,serial:null},{merge:true}).catch(()=>alert("হয়নি"))}
 else if(b.dataset.bdel&&confirm("এই বুকিংটি মুছবেন?"))deleteDoc(doc(db,"bookings",b.dataset.bdel)).catch(()=>alert("মোছা যায়নি"))});
+$("bkrep").addEventListener("change",e=>{if(e.target.id==="rdoc")bkRD=e.target.value;else if(e.target.id==="rmon")bkRM=e.target.value||bkRM;else return;repRender()});
 $("bkdoc").onchange=bkRender;$("bkdate").onchange=bkRender;$("bkclr").onclick=()=>{$("bkdate").value="";bkRender()};
 const dmy=t=>{const p=(t||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:""};
 const dlong=t=>t?DN[new Date(t+"T00:00").getDay()]+", "+dmy(t):"তারিখ নির্দিষ্ট নয়";
@@ -517,14 +579,14 @@ if(kind==="done"){const gs={};L.forEach(b=>{if(!b.serial){(gs[b.date||""]=gs[b.d
  Object.keys(gs).forEach(t=>{let m=docRes(did);BK.forEach(x=>{if(x.status==="done"&&x.doctorId===did&&(x.date||"")===t&&(x.serial||0)>m)m=x.serial});
   gs[t].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).forEach(b=>{m++;b.serial=m;setDoc(doc(db,"bookings",b.id),{serial:m},{merge:true}).catch(()=>{})})})}
 const dates=[...new Set(L.map(b=>b.date||""))].sort();let h="";
-dates.forEach(t=>{const G=L.filter(b=>(b.date||"")===t);
- h+='<div class="pg">'+(logo.indexOf("data:image/")===0?'<img class="lg" alt="" src="'+logo+'">':'')+'<h2>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h2><div class="sub">'+(kind==="done"?"অ্যাপয়েন্টমেন্ট সিরিয়াল তালিকা":"সকল অনলাইন বুকিংয়ের তালিকা")+' · '+esc(dlong(t))+'</div><div class="meta"><span><b>'+esc(dname)+'</b>'+(dd&&dd.desig?' — '+esc(dd.desig):'')+'</span></div>';
- if(kind==="done"){const res=docRes(did),mx=Math.max(res,...G.map(b=>b.serial||0)),by={};G.forEach(b=>{if(b.serial)by[b.serial]=b});
-  h+='<table><thead><tr><th>সিরিয়াল</th><th>রোগীর নাম</th><th>বয়স</th><th>মোবাইল</th><th>ঠিকানা</th><th>নোট</th></tr></thead><tbody>';
-  for(let n=1;n<=mx;n++){const b=by[n];h+=b?'<tr><td class="n">'+n+'</td><td>'+esc(b.pname)+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(b.note||"")+'</td></tr>':'<tr class="'+(n<=res?"rv":"gp")+'"><td class="n">'+n+'</td><td></td><td></td><td></td><td></td><td></td></tr>'}
-  h+='</tbody></table>'}
- else{const S=G.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-  h+='<table><thead><tr><th>ক্রম</th><th>অবস্থা</th><th>সিরিয়াল</th><th>রোগীর নাম</th><th>বয়স</th><th>মোবাইল</th><th>ঠিকানা</th><th>বুকিংয়ের সময়</th></tr></thead><tbody>'+Array.from({length:docRes(did)},(_,k)=>'<tr class="rv"><td class="n">'+(k+1)+'</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>').join("")+S.map((b,i)=>'<tr><td class="n">'+(docRes(did)+i+1)+'</td><td>'+esc(BS[b.status]||b.status)+'</td><td class="n">'+(b.status==="done"&&b.serial?b.serial:"")+'</td><td>'+esc(b.pname)+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(new Date(b.createdAt||0).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:true}))+'</td></tr>').join("")+'</tbody></table>'}
+dates.forEach(t=>{const G=L.filter(b=>(b.date||"")===t),res=docRes(did);
+ h+='<div class="pg">'+(logo.indexOf("data:image/")===0?'<img class="lg" alt="" src="'+logo+'">':'')+'<h2>শাহ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার</h2><div class="sub">'+(kind==="done"?"সম্পন্ন রোগীর তালিকা":"সম্পূর্ণ বুকিং তালিকা")+'</div><div class="meta"><span><b>'+esc(dname)+'</b>'+(dd&&dd.desig?' — '+esc(dd.desig):'')+'</span><span><b>'+esc(dlong(t))+'</b></span></div>';
+ if(kind==="done"){const S=G.slice().sort((a,b)=>(a.serial||0)-(b.serial||0)),sum=S.reduce((s,b)=>s+bamt(b),0);
+  h+='<div class="meta"><span>মোট সম্পন্ন রোগী: <b>'+bn(S.length)+'</b></span><span>মোট টাকা: <b>'+taka(sum)+'</b></span></div>'
+  +'<table><thead><tr><th>ক্রমিক নং</th><th>নাম</th><th>বয়স</th><th>ঠিকানা</th><th>মোবাইল</th><th>টাকা</th></tr></thead><tbody>'+S.map(b=>'<tr><td class="n">'+bn(b.serial||"")+'</td><td>'+esc(b.pname)+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(mobOf(b))+'</td><td class="n">'+bn(bamt(b))+'</td></tr>').join("")+'<tr><td colspan="5" style="text-align:right"><b>মোট টাকা</b></td><td class="n"><b>'+bn(sum)+'</b></td></tr></tbody></table>'}
+ else{const S=G.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)),fixed={};S.forEach(b=>{if(b.status==="done"&&b.serial&&b.serial<=res)fixed[b.serial]=b});const rest=S.filter(b=>fixed[b.serial]!==b||b.status!=="done");
+  const row=(n,b)=>b?'<tr><td class="n">'+bn(n)+'</td><td>'+esc(b.pname)+(b.status==="cancel"?' <small>(বাতিল)</small>':'')+'</td><td>'+esc(b.age||"")+'</td><td>'+esc(b.address||"")+'</td><td>'+esc(mobOf(b))+'</td></tr>':'<tr class="rv"><td class="n">'+bn(n)+'</td><td></td><td></td><td></td><td></td></tr>';
+  h+='<div class="meta"><span>মোট বুকিং: <b>'+bn(S.length)+'</b></span></div><table><thead><tr><th>ক্রমিক নং</th><th>নাম</th><th>বয়স</th><th>ঠিকানা</th><th>মোবাইল</th></tr></thead><tbody>'+Array.from({length:res},(_,k)=>row(k+1,fixed[k+1])).join("")+rest.map((b,i)=>row(res+i+1,b)).join("")+'</tbody></table>'}
  h+='</div>'});
 $("bkps").innerHTML=h;setTimeout(()=>window.print(),80)}
 $("bkpd").onclick=()=>bkPrint("done");$("bkpa").onclick=()=>bkPrint("all");
